@@ -628,7 +628,7 @@ html { scroll-behavior: smooth; }
 .rvx__count b { color: var(--text); font-weight: 600; }
 .rvx__btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--text);
   background: rgba(242,239,234,.04); border: 1px solid var(--line); transition: background .3s, border-color .3s, transform .3s var(--ease); }
-.rvx__btn:hover { background: var(--accent); border-color: var(--accent); }
+.rvx__btn:hover { background: var(--accent); color: #0A0A0A; border-color: var(--accent); }
 .rvx__btn:active { transform: scale(.94); }
 .rvx__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rvx__bars { display: flex; gap: 4px; margin: 0 -48px; padding: 0 48px 26px; }
