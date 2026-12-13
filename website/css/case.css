@@ -188,7 +188,7 @@
 .cs-quote blockquote { max-width: 22ch; margin: 26px 0 30px; font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.03em; }
 .cs-quote__who { display: flex; align-items: center; gap: 12px; margin: 0; text-align: left; font-size: 15px; color: var(--muted); line-height: 1.35; }
 .cs-quote__who b { color: var(--text); font-weight: 500; }
-.cs-quote .rcard__ava { width: 44px; height: 44px; background: linear-gradient(140deg, #FFFFFF, #5A5A5A); }
+.cs-quote .rcard__ava { width: 44px; height: 44px; font-size: 15px; }
 
 @media (max-width: 1000px) { .figma { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .elig { padding: 18px; } .elig__steps { gap: 6px; } .elig__tab { font-size: 12.5px; gap: 6px; } .elig__answers, .elig__fields { grid-template-columns: 1fr; } }

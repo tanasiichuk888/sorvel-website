@@ -616,9 +616,11 @@ html { scroll-behavior: smooth; }
 .rvx__q p { margin: 0; max-width: 30ch; font: 500 clamp(24px, 2.5vw, 34px)/1.28 var(--font-head); letter-spacing: -.022em; color: var(--text); text-wrap: pretty; }
 .rvx__foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: auto; padding: 34px 0 28px; }
 .rvx__by { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.rvx__ava { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 600 13px var(--font-head); color: #fff;
-  background: linear-gradient(140deg, #4A4A4A, #262626); }
-.rvx__ava--lg { width: 46px; height: 46px; font-size: 16px; }
+.rvx__ava { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 600 15px var(--font-head); color: #fff;
+  background: radial-gradient(120% 120% at 30% 0%, #2A2A2B 0%, #121213 55%, #0A0A0A 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 3px var(--bg), 0 0 0 4px rgba(255,255,255,.07);
+  letter-spacing: -.01em; font-weight: 500; color: #F5F4F1; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.rvx__ava--lg { width: 52px; height: 52px; font-size: 19px; }
 .rvx__who { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
 .rvx__who b { font-size: 16px; font-weight: 600; }
 .rvx__who span { font-size: 13.5px; color: var(--muted); }
@@ -712,8 +714,10 @@ html { scroll-behavior: smooth; }
 .rcard { margin: 0; padding: 22px; border-radius: 14px; background: #121318; border: 1px solid var(--line); transition: border-color .4s, background .4s, transform .6s var(--ease); }
 .rcard:hover { border-color: rgba(255,255,255,0.225); background: #14161C; transform: translateY(-2px); }
 .rcard__top { display: flex; align-items: center; gap: 12px; }
-.rcard__ava { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 600 13px var(--font-head); color: #fff;
-  background: linear-gradient(140deg, #4A4A4A, #262626); }
+.rcard__ava { width: 42px; height: 42px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 600 15px var(--font-head); color: #fff;
+  background: radial-gradient(120% 120% at 30% 0%, #2A2A2B 0%, #121213 55%, #0A0A0A 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 3px var(--bg), 0 0 0 4px rgba(255,255,255,.07);
+  letter-spacing: -.01em; font-weight: 500; color: #F5F4F1; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
 .rcard__who { display: flex; flex-direction: column; line-height: 1.3; }
 .rcard__who b { font-size: 14.5px; font-weight: 500; }
 .rcard__who span { font-size: 12.5px; color: var(--muted); }
