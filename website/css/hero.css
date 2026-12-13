@@ -7,7 +7,7 @@
   transform: translate3d(calc(var(--px) * var(--d, 8px)), calc(var(--py) * var(--d, 8px)), 0); }
 
 .bld__glow { position: absolute; inset: 6% 2% 0 8%; z-index: 0; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255,255,255,0.16), rgba(255,255,255,0.04) 55%, transparent 75%); filter: blur(30px);
+  background: radial-gradient(closest-side, rgba(255,255,255,0.048), rgba(255,255,255,0.012) 55%, transparent 75%); filter: blur(30px);
   animation: bldBreath 7s ease-in-out infinite alternate; }
 @keyframes bldBreath { from { transform: scale(.92); opacity: .75; } to { transform: scale(1.06); opacity: 1; } }
 
@@ -229,7 +229,7 @@
 .hero__inner:has(.hwall) .hero__title { font-size: clamp(40px, 4.9vw, 76px); }
 .hwall { position: relative; margin: -60px calc((100vw - min(1240px, 100vw - 2 * var(--gutter))) / -2) -60px 0; height: clamp(520px, 50vw, 760px); perspective: 1800px; overflow: hidden; overflow: clip;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent), linear-gradient(to right, transparent, #000 14%, #000 92%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent), linear-gradient(to right, transparent, #000 14%, #000 92%, transparent); mask-composite: intersect; }
-.hwall::before { content: ""; position: absolute; inset: 20% 14%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.19), transparent 70%); filter: blur(46px); }
+.hwall::before { content: ""; position: absolute; inset: 20% 14%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.057), transparent 70%); filter: blur(46px); }
 .hw-plane { position: absolute; inset: -34% -16% -34% -4%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; transform: rotateX(22deg) rotateZ(-13deg) scale(1.02); transform-style: preserve-3d; }
 .hw-col { min-width: 0; }
 .hw-track { display: flex; flex-direction: column; gap: 16px; animation: hwUp 58s linear infinite; will-change: transform; }

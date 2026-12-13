@@ -38,7 +38,7 @@ else document.querySelectorAll(".hero__dots").forEach(function (canvas) {
     // soft spotlight under the cursor
     if (active) {
       const g = ctx.createRadialGradient(mx, my, 0, mx, my, R * 1.6);
-      g.addColorStop(0, "rgba(255,255,255,0.05)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      g.addColorStop(0, "rgba(255,255,255,0.02)"); g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g; ctx.fillRect(mx - R * 1.6, my - R * 1.6, R * 3.2, R * 3.2);
     }
 
@@ -68,10 +68,10 @@ else document.querySelectorAll(".hero__dots").forEach(function (canvas) {
           ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
         } else {
           const hot = Math.min(1, e * 1.5);
-          const r = Math.round(242 + (124 - 242) * hot), gg = Math.round(239 + (155 - 239) * hot), b = Math.round(234 + (255 - 234) * hot);
-          const s = 0.9 + e * 1.7;
-          if (e > 0.3) { ctx.fillStyle = `rgba(59,107,255,${(e - 0.3) * 0.32})`; ctx.beginPath(); ctx.arc(x, y, s * 3, 0, 6.2832); ctx.fill(); }
-          ctx.fillStyle = `rgba(${r},${gg},${b},${0.12 + e * 0.88})`;
+          const r = Math.round(242 + 13 * hot), gg = Math.round(239 + 16 * hot), b = Math.round(234 + 21 * hot);
+          const s = 0.9 + e * 0.9;
+          if (e > 0.3) { ctx.fillStyle = `rgba(255,255,255,${(e - 0.3) * 0.06})`; ctx.beginPath(); ctx.arc(x, y, s * 2.4, 0, 6.2832); ctx.fill(); }
+          ctx.fillStyle = `rgba(${r},${gg},${b},${0.11 + e * 0.4})`;
           ctx.beginPath(); ctx.arc(x, y, s, 0, 6.2832); ctx.fill();
         }
       }

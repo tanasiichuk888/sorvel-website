@@ -12,9 +12,9 @@
 body { background: transparent; }
 .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .amb i { position: absolute; border-radius: 50%; opacity: .5; will-change: transform; }
-.amb i:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: 18vh; background: radial-gradient(circle, rgba(255,255,255,0.225), rgba(255,255,255,0.06) 40%, transparent 70%); animation: ambA 26s ease-in-out infinite alternate; }
-.amb i:nth-child(2) { width: 40vw; height: 40vw; right: -10vw; top: -8vh; background: radial-gradient(circle, rgba(255,255,255,0.175), rgba(255,255,255,0.05) 40%, transparent 70%); animation: ambB 32s ease-in-out infinite alternate; }
-.amb i:nth-child(3) { width: 34vw; height: 34vw; right: 8vw; bottom: -14vh; background: radial-gradient(circle, rgba(255,255,255,0.088), rgba(255,255,255,0.024) 40%, transparent 70%); animation: ambC 28s ease-in-out infinite alternate; }
+.amb i:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: 18vh; background: radial-gradient(circle, rgba(255,255,255,0.068), rgba(255,255,255,0.018) 40%, transparent 70%); animation: ambA 26s ease-in-out infinite alternate; }
+.amb i:nth-child(2) { width: 40vw; height: 40vw; right: -10vw; top: -8vh; background: radial-gradient(circle, rgba(255,255,255,0.052), rgba(255,255,255,0.015) 40%, transparent 70%); animation: ambB 32s ease-in-out infinite alternate; }
+.amb i:nth-child(3) { width: 34vw; height: 34vw; right: 8vw; bottom: -14vh; background: radial-gradient(circle, rgba(255,255,255,0.026), rgba(255,255,255,0.007) 40%, transparent 70%); animation: ambC 28s ease-in-out infinite alternate; }
 @keyframes ambA { to { transform: translate(18vw, 22vh) scale(1.15); } }
 @keyframes ambB { to { transform: translate(-16vw, 30vh) scale(.9); } }
 @keyframes ambC { to { transform: translate(-24vw, -18vh) scale(1.2); } }
@@ -27,18 +27,18 @@ body { background: transparent; }
 :is(.pnote, .cbox, .legal__meta) { border-style: solid !important; }
 :is(.rcard, .ask, .crew__tile, .pnote, .cbox, .legal__meta, .px__box, .fl-card, .plat > div, .trust > div, .step li) { position: relative; background: var(--lg-fill); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
 .rcard:hover { background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.03)); }
-.crew__lead { background: radial-gradient(120% 70% at 0% 0%, rgba(255,255,255,0.13), transparent 60%), var(--lg-fill); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
+.crew__lead { background: radial-gradient(120% 70% at 0% 0%, rgba(255,255,255,0.039), transparent 60%), var(--lg-fill); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
 .crew__tile:hover { box-shadow: var(--lg-shadow), 0 30px 60px -30px rgba(255,255,255,0.25); }
-.crew__vis { background: radial-gradient(80% 90% at 50% 100%, rgba(255,255,255,0.09), transparent 70%), linear-gradient(rgba(235,235,235,0.043) 1px, transparent 1px) 0 0 / 100% 18px, rgba(8,9,13,.35); border-bottom-color: rgba(255,255,255,.06); }
-.letter { background: radial-gradient(60% 80% at 100% 0%, rgba(255,255,255,0.11), transparent 60%), radial-gradient(40% 60% at 0% 100%, rgba(255,255,255,0.05), transparent 70%), var(--lg-fill);
+.crew__vis { background: radial-gradient(80% 90% at 50% 100%, rgba(255,255,255,0.027), transparent 70%), linear-gradient(rgba(235,235,235,0.043) 1px, transparent 1px) 0 0 / 100% 18px, rgba(8,9,13,.35); border-bottom-color: rgba(255,255,255,.06); }
+.letter { background: radial-gradient(60% 80% at 100% 0%, rgba(255,255,255,0.033), transparent 60%), radial-gradient(40% 60% at 0% 100%, rgba(255,255,255,0.015), transparent 70%), var(--lg-fill);
   -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
 .brief { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), rgba(14,15,20,.55); }
-.px__panel { background: radial-gradient(90% 40% at 100% 0%, rgba(255,255,255,0.08), transparent 70%), var(--lg-fill); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
+.px__panel { background: radial-gradient(90% 40% at 100% 0%, rgba(255,255,255,0.024), transparent 70%), var(--lg-fill); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
 .pcard { background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015)), rgba(13,14,18,.6); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); }
 .pcard:hover { box-shadow: var(--lg-shadow), 0 40px 80px -40px color-mix(in srgb, var(--tint) 70%, transparent); }
 .cbox:hover { background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.03)); }
 /* stacked case cards stay nearly opaque so the card underneath doesn't show through */
-.case { background: radial-gradient(70% 60% at 0% 0%, rgba(255,255,255,.05), transparent 60%), linear-gradient(160deg, #191A21, #0E0F13 70%);
+.case { background: radial-gradient(70% 60% at 0% 0%, rgba(255,255,255,0.015), transparent 60%), linear-gradient(160deg, #191A21, #0E0F13 70%);
   box-shadow: inset 0 1px 1px rgba(255,255,255,.07), 0 -14px 24px -20px rgba(0,0,0,.9) !important; }
 .svc__stage { box-shadow: var(--lg-shadow); }
 
@@ -48,16 +48,16 @@ body { background: transparent; }
 :is(.sprice, .cs-cover, .cs-stage)::before {
   content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; padding: 1px; pointer-events: none;
   background:
-    radial-gradient(220px circle at var(--gx, 50%) var(--gy, -60%), rgba(255,255,255,.75), rgba(235,235,235,0.212) 35%, transparent 70%),
+    radial-gradient(220px circle at var(--gx, 50%) var(--gy, -60%), rgba(255,255,255,0.225), rgba(235,235,235,0.064) 35%, transparent 70%),
     linear-gradient(150deg, rgba(255,255,255,.38), rgba(255,255,255,.1) 18%, rgba(255,255,255,.03) 45%, rgba(235,235,235,0.068) 75%, rgba(255,255,255,.24));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .crew__lead::after { background:
-    radial-gradient(220px circle at var(--gx, 50%) var(--gy, -60%), rgba(255,255,255,.8), rgba(235,235,235,0.255) 35%, transparent 70%),
+    radial-gradient(220px circle at var(--gx, 50%) var(--gy, -60%), rgba(255,255,255,0.24), rgba(235,235,235,0.076) 35%, transparent 70%),
     linear-gradient(150deg, rgba(235,235,235,0.595), rgba(255,255,255,0.175) 25%, rgba(255,255,255,.04) 55%, rgba(255,255,255,.22)); }
 
 /* soft interior sheen that follows the pointer */
-:is(.rcard, .ask, .crew__tile, .brief, .cbox, .pnote, .px__box, .plat > div, .trust > div) { background-image: radial-gradient(420px circle at var(--gx, 50%) var(--gy, -80%), rgba(235,235,235,0.06), transparent 60%), var(--lg-fill); }
+:is(.rcard, .ask, .crew__tile, .brief, .cbox, .pnote, .px__box, .plat > div, .trust > div) { background-image: radial-gradient(420px circle at var(--gx, 50%) var(--gy, -80%), rgba(235,235,235,0.018), transparent 60%), var(--lg-fill); }
 
 /* the About globe floats free: no frame */
 .sx.sx-globe { box-shadow: none !important; }
@@ -95,3 +95,6 @@ body { background: transparent; }
 /* deferred decorative images fade in */
 .sx-wall img { transition: opacity .7s; }
 .sx-wall img[data-src] { opacity: 0; }
+
+/* monochrome theme: no ambient light spots */
+.amb, .fx-glow, .fx-amb { display: none !important; }

@@ -3,7 +3,7 @@
    ===================================================================== */
 .xp { margin: 0; --acc: #FFFFFF; --acc2: #EBEBEB; }
 .xp__stage { position: relative; aspect-ratio: 1 / .86; perspective: 2200px; --mx: 0; --my: 0; --gap: 8px; container-type: inline-size; }
-.xp__glow { position: absolute; inset: 8% 4% 4%; border-radius: 50%; background: radial-gradient(50% 50% at 50% 55%, rgba(255,255,255,0.21), rgba(255,255,255,0.04) 55%, transparent 72%); filter: blur(30px); animation: xpBreath 7s ease-in-out infinite; }
+.xp__glow { position: absolute; inset: 8% 4% 4%; border-radius: 50%; background: radial-gradient(50% 50% at 50% 55%, rgba(255,255,255,0.063), rgba(255,255,255,0.012) 55%, transparent 72%); filter: blur(30px); animation: xpBreath 7s ease-in-out infinite; }
 @keyframes xpBreath { 50% { transform: scale(1.08); opacity: .8; } }
 
 /* the tilted plane everything sits on */

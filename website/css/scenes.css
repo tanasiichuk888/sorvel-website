@@ -16,7 +16,7 @@
 
 /* common frame */
 .sx { position: relative; container-type: inline-size; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
-  background: radial-gradient(90% 70% at 70% 0%, rgba(255,255,255,0.09), transparent 60%), linear-gradient(180deg, #121318, #0D0E12);
+  background: radial-gradient(90% 70% at 70% 0%, rgba(255,255,255,0.027), transparent 60%), linear-gradient(180deg, #121318, #0D0E12);
   box-shadow: 0 60px 120px -50px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,0.06); }
 .sx::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(242,239,234,.08) 1px, transparent 1.2px); background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); }
@@ -189,7 +189,7 @@
   .sx-rate { min-height: 420px; }
   .rt-stack { min-height: 150px; }
 }
-.sx-globe { aspect-ratio: 1 / 1; background: radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,0.1), transparent 70%), linear-gradient(180deg, #101116, #0A0B0F); }
+.sx-globe { aspect-ratio: 1 / 1; background: radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,0.03), transparent 70%), linear-gradient(180deg, #101116, #0A0B0F); }
 .gl-a { left: 5%; top: 5%; } .gl-b { right: 5%; top: 5%; animation-delay: -2s; }
 .gl-hint { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%); font-size: max(10px, 1.8cqw); color: rgba(242,239,234,.4); letter-spacing: .04em; pointer-events: none; }
 .gl-hint::before { content: "↔"; margin-right: 6px; color: var(--accent-2); }
@@ -213,7 +213,7 @@
 .sx-wall { position: relative; height: clamp(480px, 46vw, 680px); margin: -40px calc(-1 * clamp(16px, 5vw, 110px)) -40px 0; perspective: 1700px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 20%, #000 80%, transparent 100%);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 20%, #000 80%, transparent 100%); mask-composite: intersect; }
-.sx-wall::before { content: ""; position: absolute; inset: 18% 12%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.175), transparent 70%); filter: blur(40px); }
+.sx-wall::before { content: ""; position: absolute; inset: 18% 12%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.052), transparent 70%); filter: blur(40px); }
 .wl-plane { position: absolute; inset: -30% -14% -30% -6%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; transform: rotateX(24deg) rotateZ(-14deg) scale(1.02); transform-style: preserve-3d; }
 .wl-col { position: relative; min-width: 0; }
 .wl-track { display: flex; flex-direction: column; gap: 18px; animation: wlUp 46s linear infinite; will-change: transform; }
