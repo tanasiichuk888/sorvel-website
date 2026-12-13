@@ -12,8 +12,8 @@ def _win(x, y, w, h, url=""):
             f'<circle class="il-dot" cx="{x + 16}" cy="{y + 16}" r="4"/><circle class="il-dot" cx="{x + 30}" cy="{y + 16}" r="4"/><circle class="il-dot" cx="{x + 44}" cy="{y + 16}" r="4"/>{u}')
 def _wrap(body, label):
     return (f'<svg class="illus" viewBox="0 0 560 420" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">'
-            f'<defs><linearGradient id="ilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#7C9BFF"/></linearGradient>'
-            f'<linearGradient id="ilf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B6BFF" stop-opacity=".35"/><stop offset="1" stop-color="#3B6BFF" stop-opacity="0"/></linearGradient></defs>'
+            f'<defs><linearGradient id="ilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EBEBEB"/></linearGradient>'
+            f'<linearGradient id="ilf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>'
             f'{body}</svg>')
 
 def phone(label="Mobile app screens"):

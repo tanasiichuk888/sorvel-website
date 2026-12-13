@@ -19,10 +19,10 @@ def row(flip, eb, h, p, img, alt):
         </article>
 '''
 
-BODIES = [("Forest", "#1f4a32"), ("Scarlet", "#b51f2e"), ("Navy", "#1b2547"), ("Black", "#151515"),
-          ("Orange", "#d9661f"), ("Royal", "#1f48a6"), ("Gold", "#c3922e"), ("Purple", "#43215c")]
+BODIES = [("Forest", "#1f4a32"), ("Scarlet", "#b51f2e"), ("Navy", "#272727"), ("Black", "#151515"),
+          ("Orange", "#d9661f"), ("Royal", "#5A5A5A"), ("Gold", "#c3922e"), ("Purple", "#43215c")]
 SLEEVES = [("White", "#f1eee7"), ("Cream", "#c8a978"), ("Black", "#171717"), ("Grey", "#a1a4a5"), ("Scarlet", "#b51f2e")]
-RIBS = [("Black", "#151515"), ("Navy", "#1b2547"), ("Scarlet", "#b51f2e"), ("Forest", "#1f4a32"), ("White", "#f1eee7")]
+RIBS = [("Black", "#151515"), ("Navy", "#272727"), ("Scarlet", "#b51f2e"), ("Forest", "#1f4a32"), ("White", "#f1eee7")]
 def sw(group, items, on):
     return "".join(f'<button type="button" class="ccp__sw{" is-on" if n == on else ""}" style="--c:{c}" data-g="{group}" data-c="{c}" data-n="{n}" aria-label="{n} {group}" aria-pressed="{"true" if n == on else "false"}"></button>' for n, c in items)
 

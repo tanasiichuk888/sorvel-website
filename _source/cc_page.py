@@ -28,7 +28,7 @@ def row(flip, eb, h, p, img, alt):
         </article>
 '''
 
-BODIES = [("Royal", "#1f48a6"), ("Navy", "#1b2547"), ("Black", "#151515"), ("Maroon", "#5a1d29"),
+BODIES = [("Royal", "#5A5A5A"), ("Navy", "#272727"), ("Black", "#151515"), ("Maroon", "#5a1d29"),
           ("Bottle green", "#1d4631"), ("Purple", "#43215c"), ("Red", "#a3212c"), ("Gold", "#c3922e")]
 SLEEVES = [("White", "#f1eee7"), ("Cream", "#c8a978"), ("Grey", "#a1a4a5"), ("Black", "#171717")]
 def sw(group, items, on):
@@ -147,7 +147,7 @@ main = f'''  <main class="cs cs--cc">
           <p class="cs-demo__lead">Every colourway is a separate Shopify product with its own photos, URL and stock. On the page they act like one: swatches jump between them instantly, and the collection can be filtered by body or sleeve colour. Shoppers get a simple choice, Google gets 44 indexable pages.</p>
           <p class="cs-demo__try">Try it. This is a simplified version of the swatch picker.</p>
         </div>
-        <div class="ccp" data-reveal style="--d:.1s;--body:#1f48a6;--sleeve:#f1eee7">
+        <div class="ccp" data-reveal style="--d:.1s;--body:#5A5A5A;--sleeve:#f1eee7">
           <div class="ccp__top"><span class="ccp__label">The Varsity Jacket</span><b class="ccp__name" aria-live="polite">Royal / White</b><span class="ccp__price">£245 · one fit, every colour</span></div>
           <div class="ccp__stage">
             {JACKET}

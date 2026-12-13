@@ -15,9 +15,9 @@
 }
 
 /* ---------- chrome: translucent material, scroll-edge fade instead of a hard divider ---------- */
-.nav { background: rgba(11,12,15,.58); border-bottom: 0; backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
+.nav { background: rgba(5, 5, 5,.58); border-bottom: 0; backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
 .nav::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11,12,15,.45), rgba(11,12,15,0)); }
+  background: linear-gradient(180deg, rgba(5, 5, 5,.45), rgba(5, 5, 5,0)); }
 .nav__links { font-size: 14px; letter-spacing: -.005em; gap: 32px; }
 
 /* ---------- buttons: pill, instant press, calm hover ---------- */
@@ -25,7 +25,7 @@
   transition: background-color .4s var(--ap-ease), color .4s var(--ap-ease), border-color .4s var(--ap-ease), box-shadow .6s var(--ap-ease),
               transform .5s var(--ap-ease), translate .7s var(--ap-ease); }
 .btn:active { transform: scale(.97); transition: transform .12s ease-out, translate .7s var(--ap-ease); }
-.btn--primary:hover { transform: none; background: var(--accent-hover, #4C79FF); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 1px rgba(190,205,255,.4) inset, 0 16px 40px -14px rgba(59,107,255,.9); }
+.btn--primary:hover { transform: none; background: var(--accent-hover, #FFFFFF); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 1px rgba(235,235,235,0.34) inset, 0 16px 40px -14px rgba(255,255,255,0.45); }
 /* every inner part of a button eases on the same curve */
 .btn__roll > span, .btn__arrow svg, .btn__plane { transition-duration: .6s !important; transition-timing-function: var(--ap-ease) !important; }
 .btn__fill { transition: transform .7s var(--ap-ease) !important; }
@@ -110,7 +110,7 @@
   .crew__tile:hover { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .nav { background: #0B0C0F; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .nav::after { display: none; }
 }
 @media (prefers-contrast: more) {
@@ -130,11 +130,11 @@
 
 /* ---------- icon tiles: a soft fill, no outline ---------- */
 .cs-ico { border: 0 !important; box-shadow: none !important; }
-.nav__menu i, .cta__steps b { border: 0 !important; box-shadow: none !important; background: rgba(59,107,255,.16); }
-.mnav__svc i { box-shadow: none !important; background: rgba(59,107,255,.16); }
+.nav__menu i, .cta__steps b { border: 0 !important; box-shadow: none !important; background: rgba(255,255,255,0.08); }
+.mnav__svc i { box-shadow: none !important; background: rgba(255,255,255,0.08); }
 .px__ic { border: 0 !important; background: rgba(242,239,234,.06); }
 .px__row.is-on .px__ic { background: var(--accent); }
-.step li::before, .plan__list li::before, .px__list li::before { border: 0 !important; box-shadow: none !important; background-color: rgba(59,107,255,.2); }
+.step li::before, .plan__list li::before, .px__list li::before { border: 0 !important; box-shadow: none !important; background-color: rgba(255,255,255,0.1); }
 
 /* process timeline: the hover card is a desktop-only effect; on phones a tap left it stuck and misaligned */
 @media (hover: none), (max-width: 860px) {

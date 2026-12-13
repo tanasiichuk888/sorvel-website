@@ -20,7 +20,7 @@ def row(flip, eb, h, p, img, alt):
         </article>
 '''
 
-COLORS = [("Ocean", "#3B6BFF", "#fff"), ("Night", "#111216", "#fff"), ("Coral", "#ff6b5b", "#fff"), ("Sand", "#f3ead8", "#14161b"), ("Lime", "#c8f560", "#14161b")]
+COLORS = [("Ocean", "#FFFFFF", "#fff"), ("Night", "#111216", "#fff"), ("Coral", "#ff6b5b", "#fff"), ("Sand", "#f3ead8", "#14161b"), ("Lime", "#c8f560", "#14161b")]
 chips = "".join(f'<button type="button" class="wad__c{" is-on" if i == 0 else ""}" style="--c:{c}" data-bg="{c}" data-fg="{f}" aria-label="{n} banner" aria-pressed="{"true" if i == 0 else "false"}"></button>' for i, (n, c, f) in enumerate(COLORS))
 
 main = f'''  <main class="cs cs--wa">

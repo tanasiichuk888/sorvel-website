@@ -37,8 +37,8 @@ GA_BANNER = (
     '  <div class="ck" id="ck" hidden role="dialog" aria-label="Cookie choice"><p>We use analytics cookies to see which pages help visitors. <a href="/privacy">Privacy</a></p>'
     '<div class="ck__b"><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes" class="ck__ok">Accept</button></div></div>\n'
     '  <style>.ck{position:fixed;left:16px;bottom:16px;z-index:60;max-width:360px;padding:14px 16px;border-radius:16px;background:rgba(20,21,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(242,239,234,.12);color:#F2EFEA;font:14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.4)}'
-    '.ck p{margin:0 0 10px}.ck a{color:#A9BEFF}.ck__b{display:flex;gap:8px}.ck button{flex:1;padding:9px 12px;border-radius:999px;border:1px solid rgba(242,239,234,.2);background:transparent;color:#F2EFEA;font:inherit;font-weight:600;cursor:pointer}'
-    '.ck button.ck__ok{background:#3B6BFF;border-color:#3B6BFF}.ck button:hover{filter:brightness(1.12)}@media (max-width:760px){.ck{left:12px;right:84px;bottom:12px;max-width:none}}</style>\n'
+    '.ck p{margin:0 0 10px}.ck a{color:#EBEBEB}.ck__b{display:flex;gap:8px}.ck button{flex:1;padding:9px 12px;border-radius:999px;border:1px solid rgba(242,239,234,.2);background:transparent;color:#F2EFEA;font:inherit;font-weight:600;cursor:pointer}'
+    '.ck button.ck__ok{background:#FFFFFF;border-color:#FFFFFF}.ck button:hover{filter:brightness(1.12)}@media (max-width:760px){.ck{left:12px;right:84px;bottom:12px;max-width:none}}</style>\n'
     '  <script>(function(){var b=document.getElementById("ck"),c=null;try{c=localStorage.getItem("sv-consent")}catch(e){}if(!b||c)return;b.hidden=false;'
     'b.addEventListener("click",function(e){var v=e.target.getAttribute&&e.target.getAttribute("data-ck");if(!v)return;try{localStorage.setItem("sv-consent",v)}catch(e){}'
     'if(v==="yes"&&window.gtag)gtag("consent","update",{analytics_storage:"granted"});b.remove();});})();</script>\n')
@@ -160,7 +160,7 @@ def process(path):
         tags += [f'<link rel="canonical" href="{url}" />',
                  '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />']
     if '<meta name="theme-color"' not in s:
-        tags.append('<meta name="theme-color" content="#0B0C0F" />')
+        tags.append('<meta name="theme-color" content="#050505" />')
     tags += ['<meta name="author" content="Mykola Tanasiichuk" />',
              f'<meta property="og:type" content="{"article" if is_case or is_post else "website"}" />',
              f'<meta property="og:site_name" content="{BRAND}" />', '<meta property="og:locale" content="en_US" />',

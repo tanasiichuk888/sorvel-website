@@ -105,7 +105,7 @@
         const k1 = Math.sin((1 - t) * d) / s, k2 = Math.sin(t * d) / s, h = 1 + Math.sin(Math.PI * t) * lift * d;
         return [(a[0] * k1 + b[0] * k2) * h, (a[1] * k1 + b[1] * k2) * h, (a[2] * k1 + b[2] * k2) * h]; };
       const pill = (x, y, txt, green) => { const w = ctx.measureText(txt).width + 16 * DPR, h = 20 * DPR;
-        ctx.fillStyle = "rgba(14,15,20,.9)"; ctx.strokeStyle = green ? "rgba(61,220,132,.5)" : "rgba(124,155,255,.5)"; ctx.lineWidth = DPR;
+        ctx.fillStyle = "rgba(14,15,20,.9)"; ctx.strokeStyle = green ? "rgba(61,220,132,.5)" : "rgba(235,235,235,0.425)"; ctx.lineWidth = DPR;
         ctx.beginPath(); ctx.roundRect(x, y - h / 2, w, h, 6 * DPR); ctx.fill(); ctx.stroke(); ctx.fillStyle = "#F2EFEA"; ctx.textBaseline = "middle"; ctx.fillText(txt, x + 8 * DPR, y + .5 * DPR); };
       const ring = (r, close) => { ctx.beginPath(); let vis = 0, f = true; r.forEach((p) => { const q = P(p); if (q[2] > 0) vis++; const [X, Y] = S(q); f ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); f = false; }); if (close) ctx.closePath(); return vis / r.length; };
       let W, H, R, cx, cy; const S = (q) => [cx + q[0] * R, cy - q[1] * R];
@@ -130,20 +130,20 @@
         const dt = Math.min(50, now - last); last = now;
         W = cv.width; H = cv.height; R = Math.min(W, H) * .265; cx = W / 2; cy = H * .5;
         ctx.clearRect(0, 0, W, H);
-        let g = ctx.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.45); g.addColorStop(0, "rgba(59,107,255,.35)"); g.addColorStop(1, "rgba(59,107,255,0)");
+        let g = ctx.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.45); g.addColorStop(0, "rgba(255,255,255,0.175)"); g.addColorStop(1, "rgba(255,255,255,0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.45, 0, 6.283); ctx.fill();
         const orb = (front) => { const a0 = now / 9000, rx = R * 1.32, ry = R * .34, ang = -.32;
           ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
           ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
-          ctx.strokeStyle = front ? "rgba(124,155,255,.45)" : "rgba(124,155,255,.18)"; ctx.lineWidth = DPR; ctx.setLineDash([2 * DPR, 6 * DPR]); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = front ? "rgba(235,235,235,0.383)" : "rgba(235,235,235,0.153)"; ctx.lineWidth = DPR; ctx.setLineDash([2 * DPR, 6 * DPR]); ctx.stroke(); ctx.setLineDash([]);
           for (let k = 0; k < 3; k++) { const t = (a0 + k / 3) % 1 * Math.PI * 2, inFront = Math.sin(t) > 0; if (inFront !== front) continue;
             const X = Math.cos(t) * rx, Y = Math.sin(t) * ry, sg = ctx.createRadialGradient(X, Y, 0, X, Y, 10 * DPR);
-            sg.addColorStop(0, k === 0 ? "rgba(110,240,170,1)" : "rgba(200,215,255,1)"); sg.addColorStop(1, "rgba(91,131,255,0)");
+            sg.addColorStop(0, k === 0 ? "rgba(110,240,170,1)" : "rgba(235,235,235,0.85)"); sg.addColorStop(1, "rgba(255,255,255,0)");
             ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(X, Y, 10 * DPR, 0, 6.283); ctx.fill();
             ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X, Y, 2.2 * DPR, 0, 6.283); ctx.fill(); }
           ctx.restore(); };
         orb(false);
-        g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, "#1A2552"); g.addColorStop(.7, "#0D1330"); g.addColorStop(1, "#080B1C");
+        g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, "#272727"); g.addColorStop(.7, "#141414"); g.addColorStop(1, "#080B1C");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
         // land dots
         for (const [p, code] of land) { const q = P(p); const z = q[2]; const [X, Y] = S(q);
@@ -157,23 +157,23 @@
           ctx.beginPath();
           CO.forEach((c) => { if (c.home) return; c.rings.forEach((r) => { const qs = r.map(P); let vis = 0; for (const q of qs) if (q[2] > 0) vis++; if (vis / qs.length < .95) return;
             qs.forEach((q, i) => { const [X, Y] = S(q); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); }); });
-          ctx.strokeStyle = "rgba(170,192,255,.55)"; ctx.lineWidth = .8 * DPR; ctx.stroke(); ctx.lineWidth = .7 * DPR;
+          ctx.strokeStyle = "rgba(235,235,235,0.468)"; ctx.lineWidth = .8 * DPR; ctx.stroke(); ctx.lineWidth = .7 * DPR;
         }
         CO.forEach((c) => { if (LITE && !c.home) return; c.rings.forEach((r) => { if (ring(r, true) < .95) return;
           if (c.home) { ctx.fillStyle = "rgba(61,220,132,.22)"; ctx.fill(); ctx.strokeStyle = "rgba(61,220,132,.9)"; ctx.lineWidth = 1.1 * DPR; ctx.stroke(); ctx.lineWidth = .7 * DPR; }
-          else { ctx.strokeStyle = "rgba(170,192,255,.6)"; ctx.lineWidth = .9 * DPR; ctx.stroke(); ctx.lineWidth = .7 * DPR; } }); });
+          else { ctx.strokeStyle = "rgba(235,235,235,0.51)"; ctx.lineWidth = .9 * DPR; ctx.stroke(); ctx.lineWidth = .7 * DPR; } }); });
         live.forEach((l) => { const age = (now - l.t) / 1000, a = age < .9 ? 0 : Math.min(1, (age - .9) * 3) * (age > 3.2 ? Math.max(0, 1 - (age - 3.2) * 1.5) : 1); if (!a) return;
           l.c.rings.forEach((r) => { if (ring(r, true) < .9) return; ctx.fillStyle = `rgba(59,107,255,${.42 * a})`; ctx.fill(); ctx.strokeStyle = `rgba(150,175,255,${a})`; ctx.lineWidth = 1.2 * DPR;
-            ctx.shadowColor = "rgba(59,107,255,.9)"; ctx.shadowBlur = 10 * DPR; ctx.stroke(); ctx.shadowBlur = 0; }); });
-        g = ctx.createRadialGradient(cx, cy, R * .82, cx, cy, R); g.addColorStop(0, "rgba(124,155,255,0)"); g.addColorStop(1, "rgba(124,155,255,.28)");
+            ctx.shadowColor = "rgba(255,255,255,0.45)"; ctx.shadowBlur = 10 * DPR; ctx.stroke(); ctx.shadowBlur = 0; }); });
+        g = ctx.createRadialGradient(cx, cy, R * .82, cx, cy, R); g.addColorStop(0, "rgba(235,235,235,0)"); g.addColorStop(1, "rgba(235,235,235,0.238)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
         // live arcs between client countries
         const labels = [];
         live.forEach((l) => { const age = (now - l.t) / 1000, k = Math.min(1, age / .9), fade = age > 3.2 ? Math.max(0, 1 - (age - 3.2) * 1.5) : 1;
           ctx.beginPath(); let f = true; for (let s = 0; s <= 48; s++) { const q = P(slerp(l.f.v, l.c.v, s / 48 * k, .22)); if (q[2] < -.12) { f = true; continue; } const [X, Y] = S(q); f ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); f = false; }
-          ctx.strokeStyle = `rgba(110,145,255,${.75 * fade})`; ctx.lineWidth = 1.4 * DPR; ctx.shadowColor = "rgba(59,107,255,.9)"; ctx.shadowBlur = 8 * DPR; ctx.stroke(); ctx.shadowBlur = 0;
-          const hq = P(slerp(l.f.v, l.c.v, k, .22)); if (hq[2] > -.12 && k < 1) { const [X, Y] = S(hq); const cg = ctx.createRadialGradient(X, Y, 0, X, Y, 8 * DPR); cg.addColorStop(0, "#fff"); cg.addColorStop(1, "rgba(91,131,255,0)"); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(X, Y, 8 * DPR, 0, 6.283); ctx.fill(); }
-          if (l.keep) { const u = (now / 2400) % 1, cq = P(slerp(l.f.v, l.c.v, u, .22)); if (cq[2] > -.12) { const [X, Y] = S(cq); const cg = ctx.createRadialGradient(X, Y, 0, X, Y, 9 * DPR); cg.addColorStop(0, "#fff"); cg.addColorStop(1, "rgba(91,131,255,0)"); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(X, Y, 9 * DPR, 0, 6.283); ctx.fill(); } }
+          ctx.strokeStyle = `rgba(110,145,255,${.75 * fade})`; ctx.lineWidth = 1.4 * DPR; ctx.shadowColor = "rgba(255,255,255,0.45)"; ctx.shadowBlur = 8 * DPR; ctx.stroke(); ctx.shadowBlur = 0;
+          const hq = P(slerp(l.f.v, l.c.v, k, .22)); if (hq[2] > -.12 && k < 1) { const [X, Y] = S(hq); const cg = ctx.createRadialGradient(X, Y, 0, X, Y, 8 * DPR); cg.addColorStop(0, "#fff"); cg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(X, Y, 8 * DPR, 0, 6.283); ctx.fill(); }
+          if (l.keep) { const u = (now / 2400) % 1, cq = P(slerp(l.f.v, l.c.v, u, .22)); if (cq[2] > -.12) { const [X, Y] = S(cq); const cg = ctx.createRadialGradient(X, Y, 0, X, Y, 9 * DPR); cg.addColorStop(0, "#fff"); cg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(X, Y, 9 * DPR, 0, 6.283); ctx.fill(); } }
           if (k < 1) return; const q = P(l.c.v); if (q[2] < .05) return; const [X, Y] = S(q), pu = l.keep ? (now / 1300) % 1 : Math.min(1, (age - .9) / 1.2);
           ctx.beginPath(); ctx.arc(X, Y, (3 + pu * 18) * DPR, 0, 6.283); ctx.strokeStyle = `rgba(170,192,255,${(1 - pu) * fade})`; ctx.lineWidth = 1.2 * DPR; ctx.stroke();
           ctx.beginPath(); ctx.arc(X, Y, 3 * DPR, 0, 6.283); ctx.fillStyle = `rgba(255,255,255,${fade})`; ctx.fill();

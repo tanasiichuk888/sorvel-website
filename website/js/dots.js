@@ -38,7 +38,7 @@ else document.querySelectorAll(".hero__dots").forEach(function (canvas) {
     // soft spotlight under the cursor
     if (active) {
       const g = ctx.createRadialGradient(mx, my, 0, mx, my, R * 1.6);
-      g.addColorStop(0, "rgba(59,107,255,0.10)"); g.addColorStop(1, "rgba(59,107,255,0)");
+      g.addColorStop(0, "rgba(255,255,255,0.05)"); g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g; ctx.fillRect(mx - R * 1.6, my - R * 1.6, R * 3.2, R * 3.2);
     }
 

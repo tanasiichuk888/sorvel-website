@@ -5,7 +5,7 @@
   const canvas = document.querySelector(".hero__shader");
   if (!canvas) return;
   const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" });
-  if (!gl) { canvas.style.background = "radial-gradient(80% 70% at 85% 60%, rgba(59,107,255,.22), transparent 70%)"; return; }
+  if (!gl) { canvas.style.background = "radial-gradient(80% 70% at 85% 60%, rgba(255,255,255,0.11), transparent 70%)"; return; }
 
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MOBILE = matchMedia("(max-width: 760px)").matches;

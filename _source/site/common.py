@@ -127,7 +127,7 @@ def head(title, desc, p, extra_fonts=""):
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content="{desc}" />
-  <meta name="theme-color" content="#0B0C0F" />
+  <meta name="theme-color" content="#050505" />
   <link rel="icon" href="{p}img/brand/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="{p}img/brand/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="{p}img/brand/apple-touch-icon.png" />
@@ -287,21 +287,21 @@ def cta(p, eyebrow="Your project next", title="Tell us what <br>you're building.
 PREVIEW = {
   "valhalla-capital": ("#b08d4a", "valhallacap.com", "valhalla/m-hero.webp"),
   "serverscamp": ("#2fbf71", "serverscamp.com", "serverscamp/m-hero.webp"),
-  "arlowe-baxter": ("#4f7cff", "arlowebaxter.com", "arlowe-baxter/m-hero.webp"),
+  "arlowe-baxter": ("#FFFFFF", "arlowebaxter.com", "arlowe-baxter/m-hero.webp"),
   "salinas-defense": ("#c9a24a", "salinasdefense.com", "salinas/m-hero.webp"),
   "awswrap": ("#e0352b", "awswrap.com", "awswrap/m-hero.webp"),
-  "college-classics": ("#2a55c9", "College Classics · Shopify", "college-classics/m-hero.webp"),
+  "college-classics": ("#5A5A5A", "College Classics · Shopify", "college-classics/m-hero.webp"),
   "vibz": ("#b23cff", "Vibz · Figma", "vibz/m-home.webp"),
   "alma-secret": ("#3f8fa8", "almasecret.tn", "alma-secret/m-product.webp"),
   "ci-isac": ("#e07a1f", "ci-isac.org.au · Figma", None),
   "varsity-city": ("#2f7a4f", "Varsity City · Figma", None),
-  "noir": ("#1c1f4a", "NOIR · Figma", "noir/m-card.webp"),
+  "noir": ("#232323", "NOIR · Figma", "noir/m-card.webp"),
   "skyli": ("#e86a5e", "Skyli · Figma", "skyli/m-card.webp"),
   "open-select": ("#0f9480", "Open Select · Figma", "open-select/m-card.webp"),
   "copliancy": ("#2e9e5b", "Copliancy · Figma", "copliancy/m-card.webp"),
   "visit-pemba": ("#1a8a8a", "Visit Pemba · Figma", "visit-pemba/m-card.webp"),
-  "agentur": ("#5b5bf0", "KI-Agentur · Figma", "agentur/m-card.webp"),
-  "mutmachbuch": ("#6d3ad6", "mutmachbuch.com", "mutmachbuch/m-card.webp"),
+  "agentur": ("#FFFFFF", "KI-Agentur · Figma", "agentur/m-card.webp"),
+  "mutmachbuch": ("#FFFFFF", "mutmachbuch.com", "mutmachbuch/m-card.webp"),
   "wehike": ("#ef5a24", "WeHike · Figma", "wehike/m-card.webp"),
   "waveads": ("#2aa7c9", "advoyage · Miami Beach", None),
 }
@@ -311,7 +311,7 @@ HIDDEN = {"serverscamp"}  # case studies hidden from the site for now (pages sti
 def pcard(slug, p, wide=False, kind=None):
     if slug in HIDDEN: return ""
     c = CASES[slug]
-    tint, url, phone = PREVIEW.get(slug, ("#3B6BFF", c["name"], None))
+    tint, url, phone = PREVIEW.get(slug, ("#FFFFFF", c["name"], None))
     chips = "".join(f"<span>{x}</span>" for x in c["chips"])
     k = f' data-kind="{" ".join(c["kind"])}"' if kind else ""
     ph = (f'<div class="pv-phone"><div class="pv-phone__scr"><img src="{p}img/work/{phone}" alt="" loading="lazy" width="393" height="852"></div><span class="pv-phone__isl"></span></div>') if phone else ""
