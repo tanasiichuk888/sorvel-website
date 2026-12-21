@@ -2941,4 +2941,315 @@ dict(
     ("How do real estate websites get leads?", "Through home valuation requests, saved search alerts, area guide downloads, open house sign-ups and easy click-to-call and messaging on mobile."),
   ],
 ),
+{'slug': 'hire-a-webflow-developer',
+ 'title': 'How to Hire a Webflow Developer in 2027 (Costs, Red Flags, Questions) | Sorvel',
+ 'h1': 'How to hire a Webflow developer in 2027',
+ 'card': 'Where to find a good Webflow developer, what they cost, the questions to ask and the red flags that cost you money later.',
+ 'desc': 'How to hire a Webflow developer: freelancer vs agency, typical costs, what to put in the brief, interview questions and red flags to avoid.',
+ 'cat': 'Hiring',
+ 'date': '2026-12-21',
+ 'svc': ('webflow-agency', 'Webflow design and development'),
+ 'cover': ('c-hire-a-webflow-developer', 'A developer working on a website at a desk with two monitors'),
+ 'lead': 'A good Webflow developer gives you a site your team can edit without fear. A weak one gives you a site that looks fine on launch day and breaks the first time someone changes a heading. '
+         'Here is how to tell them apart before you pay.',
+ 'sections': [('hw-short',
+               'The short answer',
+               '\n'
+               '<p>Hire someone who can show you <b>live Webflow sites</b> (not only Dribbble shots), explains how they <b>structure classes and the CMS</b>, and gives you a <b>fixed scope with a '
+               'clear price</b>. Ask for a short paid first step if the project is large. Most small business and SaaS marketing sites cost roughly <b>$3,000 to $15,000</b> to design and build, '
+               'depending on page count, CMS and animation.</p>\n'),
+              ('hw-who',
+               'Do you need a designer, a developer or both?',
+               '\n'
+               '<p>Webflow blurs the line, but the skills are different:</p>\n'
+               '<ul>\n'
+               '<li><b>You already have a Figma design:</b> you need a Webflow developer who builds it pixel-accurate, responsive and editable.</li>\n'
+               '<li><b>You have no design yet:</b> you need someone who designs first, then builds. Splitting this between two people works, but adds handover risk.</li>\n'
+               '<li><b>You only need edits or new pages:</b> look for someone comfortable working inside an existing class system without rebuilding it.</li>\n'
+               '</ul>\n'
+               '<p>If you are unsure, hire one person or team that does both. Fewer handovers usually means fewer surprises.</p>\n'),
+              ('hw-where',
+               'Where to find Webflow developers',
+               '\n'
+               '<ul>\n'
+               "<li><b>Webflow's own Experts directory:</b> vetted partners, usually agencies, often with higher minimum budgets.</li>\n"
+               '<li><b>Freelance marketplaces (Upwork, Fiverr, Contra):</b> wide range of quality and price. Filter by verified reviews on Webflow projects and look at the sites themselves.</li>\n'
+               '<li><b>Referrals and LinkedIn:</b> ask founders whose site you like who built it. Many sites credit the studio in the footer.</li>\n'
+               '<li><b>Independent studios:</b> a middle ground between a solo freelancer and a large agency, with one point of contact and a fixed process.</li>\n'
+               '</ul>\n'),
+              ('hw-cost',
+               'How much a Webflow developer costs',
+               '\n'
+               '<p>Prices vary a lot by region, experience and scope. As a rough guide:</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Project</th><th>Typical range</th><th>What drives the price</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Landing page (design + build)</td><td>$1,500 – $5,000</td><td>Sections, copy, animation</td></tr>\n'
+               '<tr><td>Small business site, 5–8 pages</td><td>$3,000 – $10,000</td><td>Page count, CMS, integrations</td></tr>\n'
+               '<tr><td>SaaS marketing site with CMS</td><td>$7,000 – $25,000</td><td>Templates, blog, case studies, interactions</td></tr>\n'
+               '<tr><td>Figma-to-Webflow build only</td><td>$1,000 – $8,000</td><td>Number of unique templates</td></tr>\n'
+               '<tr><td>WordPress or Wix migration</td><td>$2,000 – $10,000</td><td>Content volume, redirects, SEO care</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Hourly rates for experienced Webflow developers commonly sit between about $40 and $150 per hour. For most projects a fixed price is easier to compare and budget. For reference, '
+               "Sorvel's Webflow websites start at <b>$4,900</b> for a design and build with CMS and SEO setup.</p>\n"),
+              ('hw-brief',
+               'What to put in your brief',
+               '\n'
+               '<p>A good brief gets you accurate quotes and saves a week of back-and-forth:</p>\n'
+               '<ol>\n'
+               '<li>What the business does and who the site is for, in two sentences.</li>\n'
+               '<li>The main action you want visitors to take (book a demo, request a quote, buy).</li>\n'
+               '<li>A list of pages, and which ones repeat as CMS items (blog, case studies, team, locations).</li>\n'
+               '<li>Whether you have a design, brand guidelines, copy and photos.</li>\n'
+               '<li>Two or three sites you like, and what exactly you like about each.</li>\n'
+               '<li>Integrations: forms, CRM, booking tool, analytics.</li>\n'
+               '<li>Deadline and budget range.</li>\n'
+               '</ol>\n'
+               '<p>Our <a href="../blog/website-brief-template.html">website brief template</a> has all of this in one page.</p>\n'),
+              ('hw-questions',
+               'Questions to ask before you hire',
+               '\n'
+               '<ul>\n'
+               '<li><b>"Can I see three live Webflow sites you built, and edit access to one demo?"</b> Live sites show real responsiveness and speed.</li>\n'
+               '<li><b>"How do you name classes?"</b> Listen for a system (Client-First, a utility approach or their own documented one), not "it depends".</li>\n'
+               '<li><b>"How will my team add a blog post or a case study?"</b> The answer should be CMS collections, not duplicating pages.</li>\n'
+               '<li><b>"What happens to SEO if we are moving from another platform?"</b> They should mention a URL map and 301 redirects.</li>\n'
+               '<li><b>"What is included after launch?"</b> Bug fixing window, training, documentation.</li>\n'
+               '<li><b>"Who owns the site and the Webflow account?"</b> It should be you, from day one.</li>\n'
+               '</ul>\n'),
+              ('hw-red',
+               'Red flags',
+               '\n'
+               '<ul>\n'
+               '<li>Portfolio only on Dribbble or Behance, with no live links.</li>\n'
+               '<li>No questions about your goals before sending a price.</li>\n'
+               '<li>A price that is far below every other quote. Rebuilding a bad site later costs more than doing it once.</li>\n'
+               '<li>Building the site in their own Webflow workspace with no plan to transfer it.</li>\n'
+               '<li>Every page built as a static page, even blog posts and case studies.</li>\n'
+               '<li>Heavy animations everywhere with no thought for load time on phones.</li>\n'
+               '</ul>\n'),
+              ('hw-process',
+               'What a good process looks like',
+               '\n'
+               '<ol>\n'
+               '<li><b>Discovery:</b> goals, pages, content and references agreed in writing.</li>\n'
+               '<li><b>Design:</b> homepage first, then the remaining templates in Figma, with one or two rounds of feedback.</li>\n'
+               '<li><b>Build:</b> responsive Webflow build with a clean class system and CMS collections.</li>\n'
+               '<li><b>SEO and launch:</b> titles, descriptions, redirects, sitemap, analytics and forms tested.</li>\n'
+               '<li><b>Handover:</b> a short video or guide so your team can edit content on their own.</li>\n'
+               '</ol>\n'
+               '<p>Most 5 to 10 page sites take three to six weeks from brief to launch.</p>\n'),
+              ('hw-hire',
+               'Hire Sorvel for your Webflow site',
+               '\n'
+               '<p>Sorvel designs and builds Webflow sites for SaaS, B2B and service businesses, with a fixed price, a clean class system your team can edit and SEO set up from the start. See <a '
+               'href="../services/webflow-agency.html">Webflow design and development</a> or <a href="../contact.html">send a short brief</a> and get a quote.</p>\n')],
+ 'faq': [('How much does it cost to hire a Webflow developer?',
+          'Most small business and SaaS marketing sites cost roughly $3,000 to $15,000 to design and build in Webflow. Larger sites with many templates and custom interactions cost more. Experienced '
+          'Webflow developers commonly charge about $40 to $150 per hour.'),
+         ('Is it better to hire a Webflow freelancer or an agency?',
+          'A freelancer is usually cheaper and faster to talk to; an agency covers more skills and has more capacity. For most small and mid-size sites, an experienced freelancer or small studio '
+          'with a clear process is the best value.'),
+         ('How long does a Webflow website take to build?',
+          'A landing page takes one to two weeks. A 5 to 10 page site with CMS usually takes three to six weeks, depending on how quickly content and feedback arrive.'),
+         ('What should I ask a Webflow developer before hiring?',
+          'Ask to see live Webflow sites, how they name classes, how your team will add CMS content, how they handle SEO and redirects, what support you get after launch and who owns the Webflow '
+          'account.'),
+         ('Can a Webflow developer build from my Figma design?',
+          'Yes. A Figma-to-Webflow build is common. Make sure the Figma file has desktop and mobile versions, or agree that the developer will adapt the layout for tablet and mobile.'),
+         ('Who should own the Webflow account?',
+          'You should. Ask the developer to build in a workspace you own or transfer the site to your account before launch, and keep hosting billed to your business.')]},
+{'slug': 'website-cost',
+ 'title': 'How Much Does a Website Cost in 2027? Real Price Ranges | Sorvel',
+ 'h1': 'How much does a website cost in 2027?',
+ 'card': 'Real price ranges for DIY, freelancer, studio and agency websites, what drives the cost, and the running costs people forget.',
+ 'desc': 'How much a website costs in 2027: DIY, freelancer, studio and agency price ranges, costs by site type, monthly running costs and how to budget.',
+ 'cat': 'Pricing',
+ 'date': '2026-12-21',
+ 'svc': ('websites', 'website design and development'),
+ 'cover': ('c-website-cost', 'A business owner reading notes while planning on a laptop'),
+ 'lead': 'Ask ten web designers what a website costs and you will hear ten different numbers. They are not all wrong: the price depends on who builds it, how many pages it has and how much of the '
+         'content you bring. Here are realistic ranges and what each one gets you.',
+ 'sections': [('wc-short',
+               'The short answer',
+               '\n'
+               '<p>A professionally designed website for a small or mid-size business usually costs <b>$3,000 to $15,000</b> in 2027. A DIY site on a builder can cost under $500 a year, while custom '
+               'sites from larger agencies often start at <b>$20,000</b> and can pass $100,000. On top of the build, plan for <b>$20 to $200 a month</b> in hosting, tools and maintenance.</p>\n'),
+              ('wc-who',
+               'Cost by who builds it',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Option</th><th>Typical cost</th><th>Best for</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>DIY builder (Wix, Squarespace, Framer templates)</td><td>$200 – $600 per year</td><td>Very early stage, tight budget, simple needs</td></tr>\n'
+               '<tr><td>Freelancer</td><td>$1,000 – $8,000</td><td>Small sites with clear scope</td></tr>\n'
+               '<tr><td>Independent studio</td><td>$4,000 – $20,000</td><td>Businesses that want strategy, design and build from one team</td></tr>\n'
+               '<tr><td>Mid-size or large agency</td><td>$20,000 – $100,000+</td><td>Complex sites, many stakeholders, large content volumes</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>The jump in price usually buys more strategy, more custom design, more people and more process, not just more pages.</p>\n'),
+              ('wc-type',
+               'Cost by type of website',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Website type</th><th>Typical range</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>One-page landing page</td><td>$1,500 – $5,000</td></tr>\n'
+               '<tr><td>Small business site (5–8 pages)</td><td>$3,000 – $10,000</td></tr>\n'
+               '<tr><td>SaaS or B2B marketing site with blog and case studies</td><td>$7,000 – $25,000</td></tr>\n'
+               '<tr><td>E-commerce store (Shopify)</td><td>$4,000 – $30,000</td></tr>\n'
+               '<tr><td>Website redesign of an existing site</td><td>$3,000 – $20,000</td></tr>\n'
+               '<tr><td>Web app or customer portal</td><td>$15,000 and up</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>More detail by type: <a href="../blog/landing-page-cost.html">landing page cost</a>, <a href="../blog/saas-website-cost.html">SaaS website cost</a> and <a '
+               'href="../blog/website-redesign-cost.html">redesign cost</a>.</p>\n'),
+              ('wc-drivers',
+               'What drives the price',
+               '\n'
+               '<ul>\n'
+               '<li><b>Number of unique templates.</b> Ten blog posts on one template cost far less than ten pages that each look different.</li>\n'
+               '<li><b>Custom design vs template.</b> A custom design costs more but fits your brand and your buyers.</li>\n'
+               '<li><b>Content.</b> Writing copy, sourcing photos and producing illustrations can add as much as the design itself.</li>\n'
+               '<li><b>CMS and integrations.</b> Blogs, case studies, booking tools, CRMs and payment flows all add build and testing time.</li>\n'
+               '<li><b>Animation.</b> Subtle motion is cheap; complex scroll-driven interactions are not.</li>\n'
+               '<li><b>SEO and migration.</b> Moving an existing site without losing rankings needs a URL map, redirects and checks.</li>\n'
+               '<li><b>Languages.</b> Each extra language adds setup, translation and QA.</li>\n'
+               '</ul>\n'),
+              ('wc-running',
+               'Running costs people forget',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Item</th><th>Typical cost</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Domain</td><td>$10 – $50 per year</td></tr>\n'
+               '<tr><td>Hosting or builder plan</td><td>$15 – $80 per month for most business sites</td></tr>\n'
+               '<tr><td>Email and tools (forms, booking, analytics)</td><td>$0 – $100 per month</td></tr>\n'
+               '<tr><td>Maintenance and small updates</td><td>$0 – $500 per month, or hourly as needed</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Platform prices change often, so check the current plan pages before you budget. Our guides to <a href="../blog/webflow-pricing.html">Webflow pricing</a> and <a '
+               'href="../blog/webflow-vs-wordpress.html">Webflow vs WordPress</a> cover the running costs per platform.</p>\n'),
+              ('wc-budget',
+               'How to budget without overpaying',
+               '\n'
+               '<ol>\n'
+               '<li><b>Start from the goal.</b> A site that needs to bring leads every week deserves more budget than a digital business card.</li>\n'
+               '<li><b>List your pages and mark the repeating ones.</b> This alone makes quotes comparable.</li>\n'
+               '<li><b>Bring your own content where you can.</b> Even rough copy lowers the price and speeds things up.</li>\n'
+               '<li><b>Ask for a fixed price per phase.</b> Design, build and launch as separate milestones protects both sides.</li>\n'
+               '<li><b>Compare scope, not only price.</b> Check what each quote includes: mobile design, CMS, SEO setup, training, support after launch.</li>\n'
+               '</ol>\n'),
+              ('wc-sorvel',
+               'What Sorvel charges',
+               '\n'
+               "<p>Sorvel's website projects are fixed price, with design, build, CMS and SEO setup included:</p>\n"
+               '<ul>\n'
+               '<li><b>Landing page:</b> from $2,400</li>\n'
+               '<li><b>Website, Starter:</b> $4,900</li>\n'
+               '<li><b>Website, Growth:</b> $7,900</li>\n'
+               '<li><b>Website, Custom:</b> from $10,500</li>\n'
+               '</ul>\n'
+               '<p>See the full <a href="../pricing.html">pricing</a> or <a href="../contact.html">send a short brief</a> for a quote within a day.</p>\n')],
+ 'faq': [('How much does a website cost for a small business?',
+          'A professionally designed small business website with 5 to 8 pages usually costs $3,000 to $10,000. A DIY site on a builder can cost a few hundred dollars a year, but takes your own time '
+          'and rarely converts as well.'),
+         ('Why do website quotes vary so much?',
+          'Quotes differ in who does the work, how much custom design and content is included, the number of unique page templates, CMS and integrations, SEO and migration work, and support after '
+          'launch. Compare what is included, not only the total.'),
+         ('How much does it cost to maintain a website?',
+          'Most business sites cost $20 to $200 a month to run, covering hosting or a builder plan, domain, tools and small updates. Larger sites with regular changes may need a monthly retainer.'),
+         ('Is a cheap website worth it?',
+          'A cheap website can work for a very early business. If the site needs to bring in leads or sales, a poorly structured cheap site often costs more later in lost conversions and a rebuild.'),
+         ('How long does it take to build a website?',
+          'A landing page takes one to two weeks. A 5 to 10 page business site usually takes three to six weeks. Larger sites with many templates or integrations can take two to three months.'),
+         ('Do I pay for a website all at once?',
+          'Usually not. Most studios split payment into milestones, for example a deposit before design, a payment after design approval and the rest before or at launch.')]},
+{'slug': 'best-website-builder-for-small-business',
+ 'title': 'Best Website Builder for Small Business in 2027 (Honest Comparison) | Sorvel',
+ 'h1': 'The best website builder for small business in 2027',
+ 'card': 'Webflow, Framer, WordPress, Wix, Squarespace and Shopify compared on cost, ease of editing, SEO, design freedom and who each one suits.',
+ 'desc': 'Best website builder for small business in 2027: Webflow, Framer, WordPress, Wix, Squarespace and Shopify compared on cost, editing, SEO and design.',
+ 'cat': 'Platforms',
+ 'date': '2026-12-21',
+ 'svc': ('websites', 'website design and development'),
+ 'cover': ('c-best-website-builder-for-small-business', 'A person working on a website on a desktop computer in an office'),
+ 'lead': 'There is no single best website builder. There is a best one for your business, your budget and the person who will edit the site every week. Here is an honest comparison from a studio '
+         'that builds on all of them.',
+ 'sections': [('bb-short',
+               'The short answer',
+               '\n'
+               '<ul>\n'
+               '<li><b>Webflow:</b> best for service businesses, SaaS and B2B that want a custom design, strong SEO and a site the team can edit safely.</li>\n'
+               '<li><b>Framer:</b> best for fast, visually rich marketing sites and startups that change pages often.</li>\n'
+               '<li><b>WordPress:</b> best when you need a specific plugin, a very large content library or full control of hosting.</li>\n'
+               '<li><b>Shopify:</b> best if selling products online is the main goal.</li>\n'
+               '<li><b>Wix and Squarespace:</b> best for doing it yourself on a small budget.</li>\n'
+               '</ul>\n'),
+              ('bb-table',
+               'Side-by-side comparison',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Builder</th><th>Design freedom</th><th>Ease of editing</th><th>SEO control</th><th>Best for</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Webflow</td><td>Very high</td><td>High once built</td><td>Very good</td><td>Service, SaaS, B2B sites built by a pro</td></tr>\n'
+               '<tr><td>Framer</td><td>Very high</td><td>High</td><td>Good</td><td>Startups, landing pages, portfolios</td></tr>\n'
+               '<tr><td>WordPress</td><td>High (theme-dependent)</td><td>Medium</td><td>Very good with plugins</td><td>Content-heavy sites, special plugins</td></tr>\n'
+               '<tr><td>Shopify</td><td>Medium to high</td><td>High</td><td>Good</td><td>Online stores</td></tr>\n'
+               '<tr><td>Squarespace</td><td>Medium</td><td>Very high</td><td>Basic to good</td><td>DIY sites for creatives and local services</td></tr>\n'
+               '<tr><td>Wix</td><td>Medium</td><td>Very high</td><td>Basic to good</td><td>DIY sites on a small budget</td></tr>\n'
+               '</tbody></table></div>\n'),
+              ('bb-webflow',
+               'Webflow',
+               '\n'
+               '<p>Webflow gives designers full control of layout while keeping a visual editor for the team. Its CMS handles blogs, case studies and locations cleanly, and hosting, SSL and speed '
+               'are taken care of. The trade-off: it has a learning curve, and a badly structured Webflow build is hard to maintain. It pays off when a professional sets it up. Read more in <a '
+               'href="../blog/webflow-vs-wordpress.html">Webflow vs WordPress</a> and <a href="../blog/webflow-vs-squarespace.html">Webflow vs Squarespace</a>.</p>\n'),
+              ('bb-framer',
+               'Framer',
+               '\n'
+               '<p>Framer is very fast to design and publish in, with smooth animations out of the box. It suits startups and marketing teams that update pages often. Its CMS and SEO controls have '
+               'improved a lot but are still lighter than Webflow\'s for complex content sites. See <a href="../blog/webflow-vs-framer.html">Webflow vs Framer</a>.</p>\n'),
+              ('bb-wp',
+               'WordPress',
+               '\n'
+               '<p>WordPress runs a large share of the web and has a plugin for almost anything. That flexibility comes with upkeep: plugin updates, security and hosting are your responsibility. It '
+               'is a good fit for large content libraries or when you depend on a specific plugin. See <a href="../blog/framer-vs-wordpress.html">Framer vs WordPress</a>.</p>\n'),
+              ('bb-shop',
+               'Shopify',
+               '\n'
+               '<p>If most of your revenue will come from online orders, start with Shopify. Payments, inventory, shipping and apps are built in, and a custom theme can look as premium as any brand '
+               'site. See our <a href="../blog/shopify-store-design.html">Shopify store design guide</a>.</p>\n'),
+              ('bb-diy',
+               'Wix and Squarespace',
+               '\n'
+               '<p>Both are easy to start with and cheap to run, and they are fine for a simple site you build yourself. The limits show when you need custom layouts, a larger CMS or tighter SEO '
+               'control. Many businesses outgrow them and move later; see <a href="../blog/wix-to-webflow-migration.html">Wix to Webflow migration</a>.</p>\n'),
+              ('bb-choose',
+               'How to choose in five minutes',
+               '\n'
+               '<ol>\n'
+               '<li><b>Are you mainly selling products?</b> Choose Shopify.</li>\n'
+               '<li><b>Will you build it yourself on a small budget?</b> Choose Squarespace or Wix.</li>\n'
+               '<li><b>Do you need a specific plugin or have thousands of posts?</b> Choose WordPress.</li>\n'
+               '<li><b>Do you want a fast, animated marketing site you update often?</b> Choose Framer.</li>\n'
+               '<li><b>Do you want a custom, SEO-ready site that brings leads and is safe for your team to edit?</b> Choose Webflow.</li>\n'
+               '</ol>\n'),
+              ('bb-hire',
+               'Not sure? Get a recommendation',
+               '\n'
+               '<p>Sorvel designs and builds on Webflow, Framer, WordPress and Shopify, so the recommendation follows your goals, not one platform. <a href="../contact.html">Send a short brief</a> '
+               'and you will get a platform recommendation and a fixed quote.</p>\n')],
+ 'faq': [('What is the best website builder for a small business?',
+          'It depends on the goal. Webflow suits service, SaaS and B2B businesses that want a custom, SEO-ready site. Shopify suits online stores. Squarespace and Wix suit do-it-yourself sites on a '
+          'small budget. WordPress suits large content libraries or specific plugin needs.'),
+         ('Is Webflow better than Wix for small business?',
+          'Webflow gives more design freedom, cleaner code and stronger SEO control, and works best when a professional builds it. Wix is easier to start with on your own and cheaper, but becomes '
+          'limiting for custom layouts and larger content.'),
+         ('Which website builder is best for SEO?',
+          'Webflow and WordPress give the most SEO control. Framer and Shopify are good for most needs. Wix and Squarespace cover the basics. Content quality and site structure matter more than the '
+          'platform.'),
+         ('Which website builder is cheapest?',
+          'Wix and Squarespace are usually cheapest for a DIY site. Once you include professional design and build, the platform cost is a small part of the total; hosting for most business sites '
+          'ranges from about $15 to $80 a month.'),
+         ('Should I use Framer or Webflow?',
+          'Choose Framer for fast, animated marketing sites that change often. Choose Webflow for larger sites with a structured CMS, many page types and stricter SEO needs.'),
+         ('Can I switch website builders later?', 'Yes. Moving to another platform is common. Plan the move with a URL map and 301 redirects so you keep your search rankings.')]},
 ]

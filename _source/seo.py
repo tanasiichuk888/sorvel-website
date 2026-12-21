@@ -256,8 +256,8 @@ def process(path):
         s = re.sub(r'(<li style="--i:6"><a class="mnav__link" href="[^"]*reviews\.html"[^>]*>.*?</li>)',
                    lambda m: m.group(1) + f'\n        <li style="--i:7"><a class="mnav__link" href="{pre}blog.html"><span class="mnav__n">07</span><span class="mnav__t">Blog</span></a></li>', s, count=1)
     # service pages: "From the blog" cards above the related links
-    GUIDES = {"services/migrations.html": [25, 0], "services/wordpress-to-webflow-migration.html": [1, 0], "services/webflow-agency.html": [19, 5],
-              "services/saas-website-design.html": [2, 3], "services/websites.html": [8, 6], "pricing.html": [5, 8],
+    GUIDES = {"services/migrations.html": [25, 0], "services/wordpress-to-webflow-migration.html": [1, 0], "services/webflow-agency.html": [29, 19],
+              "services/saas-website-design.html": [2, 3], "services/websites.html": [30, 8], "pricing.html": [30, 5],
               "services/seo-aeo.html": [26, 9], "services/shopify-design.html": [15, 8], "services/framer-agency.html": [3, 14], "services/wordpress-development.html": [4, 7],
               "services/cro.html": [13, 8], "services/ux-audit.html": [8, 13], "services/nextjs-development.html": [4, 2], "services/web-app-development.html": [2, 9]}
     if rel in GUIDES and 'class="sec blog-rel"' not in s:
