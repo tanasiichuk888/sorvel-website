@@ -47,43 +47,43 @@ WA_FAB = ('  <a class="wa-fab" href="https://wa.me/34643439737?text=Hi%20Mykola%
           '<span class="wa-fab__tip">Chat on WhatsApp</span></a>')
 IMG_V = 2  # bump after replacing case images (img/ is cached for a week)
 IMG_FRESH = "noir|skyli|open-select|copliancy|visit-pemba|agentur|mutmachbuch|wehike|college-classics"  # bump after editing css/case.css
-PAGES_V = 39
+PAGES_V = 40
 APPLE, APPLE_V = True, 11  # Apple-style layer (css/apple.css); False = roll back
 MOBILE_V = 5  # bump after editing css/mobile.css
 BRAND_V = 2  # bump after replacing logo / favicon files
 # other assets that change: bump the number after editing the file
-ASSET_V = {"css/style.css": 11, "js/main.js": 34, "css/xp.css": 7, "js/scenes.js": 23, "js/xp.js": 10, "js/dots.js": 4, "css/hero.css": 4, "js/case.js": 13, "js/fx.js": 19, "js/svc.js": 17, "css/svc.css": 6}
+ASSET_V = {"css/style.css": 11, "js/main.js": 35, "css/xp.css": 7, "js/scenes.js": 24, "js/xp.js": 10, "js/dots.js": 4, "css/hero.css": 4, "js/case.js": 14, "js/fx.js": 19, "js/svc.js": 18, "css/svc.css": 7}
 
 # Search titles (aim for under ~60 characters). Case studies are generated from the page.
 POPULAR = [("saas-website-design", "SaaS website design"), ("fintech-website-design", "Fintech website design"),
            ("webflow-agency", "Webflow agency"), ("wordpress-to-webflow-migration", "WordPress to Webflow migration")]
 
 TITLES = {
-    "about.html": "About Sorvel | Senior design and development studio",
-    "contact.html": "Start a project | Fixed quote in 24 hours | Sorvel",
-    "pricing.html": "Pricing | Website and product design | Sorvel",
-    "process.html": "Our process | From brief to launch | Sorvel",
-    "reviews.html": "Client reviews | Sorvel Studio",
-    "work.html": "Work | Website and product design case studies | Sorvel",
-    "services/websites.html": "Website design and development | Sorvel Studio",
-    "services/brand-identity.html": "Brand identity design | Sorvel Studio",
-    "services/landing-pages.html": "Landing page design and CRO | Sorvel Studio",
-    "services/migrations.html": "Website migration services | Sorvel Studio",
-    "services/product-design.html": "SaaS product and UI/UX design | Sorvel Studio",
+    "about.html": "About Sorvel | Web Design and Development Studio",
+    "contact.html": "Get a Website Quote in 24 Hours | Sorvel",
+    "pricing.html": "Website Design Pricing | Fixed Project Prices | Sorvel",
+    "process.html": "Website Design Process: From Brief to Launch | Sorvel",
+    "reviews.html": "Client Reviews | Website Design by Sorvel",
+    "work.html": "Website and Product Design Portfolio | Sorvel",
+    "services/websites.html": "Website Design and Development Services | Sorvel",
+    "services/brand-identity.html": "Brand Identity Design Services for Startups | Sorvel",
+    "services/landing-pages.html": "Landing Page Design Services | Fixed Price | Sorvel",
+    "services/migrations.html": "Website Migration Services | Keep Your SEO | Sorvel",
+    "services/product-design.html": "SaaS Product Design and UI/UX Agency | Sorvel",
 }
 
 def clean_url(rel):
     if rel == "index.html": return SITE + "/"
     return SITE + "/" + rel[:-5]
 
-def text(s): return html.unescape(re.sub(r"<[^>]+>", " ", s)).replace("  ", " ").strip()
+def text(s): return re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))).strip()
 
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": ["Sorvel", "Sorvel Agency", "sorvel.agency"], "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/img/brand/logo-512.png", "width": 512, "height": 512},
        "image": SITE + "/img/og/default.jpg",
-       "description": "Design and development studio for startups and growing businesses, across every industry, from SaaS, fintech and e-commerce to real estate, healthcare, legal and travel. Websites, product UI and brand identity, built in Webflow, Framer, WordPress and Shopify.",
+       "description": "Design and development studio for startups and growing businesses, across every industry, from SaaS, fintech and e-commerce to real estate, healthcare, legal and travel. Websites, online stores, web and mobile apps, product UI and brand identity, built in Webflow, Framer, WordPress, Shopify and Next.js.",
        "founder": {"@id": SITE + "/#founder"}, "sameAs": [LINKEDIN, "https://www.upwork.com/freelancers/mykola888", "https://www.fiverr.com/tanasiychuk8", "https://www.behance.net/tanasiichuk8", "https://dribbble.com/koliafree11"],
-       "knowsAbout": ["Web design", "UI/UX design", "Product design", "Brand identity", "Webflow", "Framer", "WordPress", "Shopify", "Figma"],
+       "knowsAbout": ["Web design", "UI/UX design", "Product design", "Brand identity", "Webflow", "Framer", "WordPress", "Shopify", "Next.js", "Web app development", "Mobile app development", "Website migration", "SEO", "Answer engine optimization", "Figma"],
        "areaServed": "Worldwide"}
 PERSON = {"@type": "Person", "@id": SITE + "/#founder", "name": "Mykola Tanasiichuk", "jobTitle": "Founder, Design Lead",
           "image": SITE + "/img/team/mykola.webp", "worksFor": {"@id": SITE + "/#org"},
@@ -147,6 +147,8 @@ def process(path):
     dm = re.search(r'<meta name="description" content="(.*?)"', s)
     desc = html.unescape(dm.group(1)) if dm else ""
     h1m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S); h1 = text(h1m.group(1)) if h1m else title
+    ey = re.search(r'<p class="eyebrow" data-intro[^>]*>(.*?)</p>', s)
+    svc_name = text(ey.group(1)).replace("Service · ", "") if ey and rel.startswith("services/") else ""
     url = clean_url(rel)
     is_case = rel.startswith("work/"); is_service = rel.startswith("services/"); is_post = rel.startswith("blog/")
     slug = os.path.basename(rel)[:-5]
@@ -180,7 +182,7 @@ def process(path):
             crumbs = [("Home", SITE + "/")]
             sec = section_name(rel)
             if sec: crumbs.append(sec)
-            crumbs.append((h1 if len(h1) < 70 else title.split("|")[0].strip(), url))
+            crumbs.append((svc_name if svc_name else h1 if len(h1) < 70 else title.split("|")[0].strip(), url))
             bc = {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
             page["breadcrumb"] = {"@id": url + "#breadcrumb"}; graph.append(bc)
@@ -189,7 +191,7 @@ def process(path):
         graph.append(page)
         if rel in ("index.html", "about.html"): graph.append(PERSON)
         if is_service:
-            graph.append({"@type": "Service", "@id": url + "#service", "name": h1, "serviceType": title.split("|")[0].strip(),
+            graph.append({"@type": "Service", "@id": url + "#service", "name": svc_name or h1, "serviceType": title.split("|")[0].strip(),
                           "description": desc, "provider": {"@id": SITE + "/#org"}, "areaServed": "Worldwide", "url": url})
             pm = re.search(r'sprice__num">(<small>from</small>)?<b>\$([\d,]+)</b><span>([^<]*)</span>', s)
             if pm:
@@ -214,6 +216,7 @@ def process(path):
         if qa:
             graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
                 {"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in qa]})
+    s = re.sub(r'<div class="(svc__stage|sx |hw-plane|pg-hero__vis)(?![^>]*data-nosnippet)', r'<div data-nosnippet class="\1', s)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     tags.append(f'<script type="application/ld+json">{ld}</script>')
     block = START + "\n  " + "\n  ".join(tags) + "\n  " + END + "\n"
@@ -412,14 +415,14 @@ _svc = sorted(f"services/{f}" for f in os.listdir(W + "/services") if f.endswith
 _blog = sorted(f"blog/{f}" for f in os.listdir(W + "/blog") if f.endswith(".html"))
 open(W + "/llms.txt", "w").write(f"""# Sorvel
 
-> Sorvel (sorvel.agency) is a website design and development studio led by Mykola Tanasiichuk. It designs in Figma and builds marketing websites in Webflow, Framer and WordPress, and designs product UI. It works with businesses in every industry: SaaS, fintech, AI, e-commerce, real estate, healthcare, legal, travel, education and local services. Clients are worldwide; work is fully remote.
+> Sorvel (sorvel.agency) is a website design and development studio led by Mykola Tanasiichuk. It designs in Figma and builds marketing websites in Webflow, Framer and WordPress, online stores in Shopify, custom sites in Next.js and Astro, and web and mobile apps. It also does product UI, brand identity, SEO and AI search optimisation. It works with businesses in every industry: SaaS, fintech, AI, e-commerce, real estate, healthcare, legal, travel, education and local services. Clients are worldwide; work is fully remote.
 
 ## Key facts
 
 - Founder and design lead: Mykola Tanasiichuk, 11+ years in web and product design
 - 600+ completed projects and 600+ five-star client reviews on Upwork and Fiverr Pro
 - Top Rated on Upwork and a verified Fiverr Pro seller, 100% Job Success
-- Platforms: Webflow, Framer, WordPress (design and build); Shopify (design); Figma for all design work
+- Platforms: Webflow, Framer, WordPress, Shopify, Next.js and Astro (design and build); Figma for all design work
 - Specialities: company websites for any industry, SaaS and fintech websites, e-commerce and Shopify design, real estate, healthcare, legal and travel websites, WordPress to Webflow migrations, landing pages, product UI and design systems, brand identity
 - Every project gets a written plan with scope, timeline and a fixed price within 24 hours; no call required
 - Prices (USD): website design and build from $4,900 (up to 5 pages), $7,900 (5 to 10 pages with CMS), custom from $10,500; landing page from $2,400; product and mobile app design from $4,800; brand identity from $3,900; website migration from $2,900; UX audit $750; SEO and AEO from $1,500/month; conversion optimisation from $1,500/month; web app development from $17,500; mobile app development from $24,500; custom Next.js or Astro from $9,900; AI MVP cleanup from $2,900; pitch decks from $1,900; monthly design or development plan $4,200/month, both $7,000/month; 25-hour pack $2,250

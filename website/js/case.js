@@ -30,7 +30,7 @@
       if (!e.isIntersecting) return; io.disconnect();
       if (REDUCED) { el.textContent = end.toFixed(dec); return; }
       const t0 = performance.now(), dur = 1500;
-      const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = (end * (1 - Math.pow(1 - k, 4))).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+      const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); el.textContent = (end * (1 - Math.pow(1 - k, 4))).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }, { threshold: .4 });
     io.observe(el);

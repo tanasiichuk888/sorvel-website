@@ -13,7 +13,7 @@ document.querySelectorAll(".svc__stage").forEach((stage) => (function (stage) {
     if (REDUCED) { el.textContent = fmt(to, dec); return; }
     later(() => {
       const t0 = performance.now();
-      const tick = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), dec); if (k < 1 && active) requestAnimationFrame(tick); };
+      const tick = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), dec); if (k < 1 && active) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     }, delay);
   };

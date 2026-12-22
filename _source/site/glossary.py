@@ -63,7 +63,7 @@ def main():
     </section>
 '''
     body += cta(p)
-    page("glossary.html", "Website Design Glossary: Webflow, SEO, Migration and UX Terms | Sorvel",
+    page("glossary.html", "Website Design Glossary: Webflow, SEO and UX Terms | Sorvel",
          "Plain definitions of website design and development terms: Webflow, Framer, CMS, 301 redirects, Core Web Vitals, AEO, design systems, CRO and more.", "", body, p, dock=False)
 
 if __name__ == "__main__":

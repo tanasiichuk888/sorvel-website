@@ -38,10 +38,10 @@ def work():
     <section class="cs-numbers" aria-label="Studio in numbers">
       <div class="wrap">
         <div class="cs-bench">
-          <div data-reveal><b><span data-count="600">0</span>+</b><span>Projects shipped</span><em>Websites, products and brands</em></div>
-          <div data-reveal style="--d:.06s"><b><span data-count="11">0</span>+</b><span>Years in design</span><em>Web, product and brand</em></div>
-          <div data-reveal style="--d:.12s"><b><span data-count="5" data-dec="1">0</span></b><span>Average client rating</span><em>Across every review we share</em></div>
-          <div data-reveal style="--d:.18s"><b><span data-count="24">0</span>h</b><span>To a written plan</span><em>After you send a brief</em></div>
+          <div data-reveal><b><span data-count="600">600</span>+</b><span>Projects shipped</span><em>Websites, products and brands</em></div>
+          <div data-reveal style="--d:.06s"><b><span data-count="11">11</span>+</b><span>Years in design</span><em>Web, product and brand</em></div>
+          <div data-reveal style="--d:.12s"><b><span data-count="5" data-dec="1">5.0</span></b><span>Average client rating</span><em>Across every review we share</em></div>
+          <div data-reveal style="--d:.18s"><b><span data-count="24">24</span>h</b><span>To a written plan</span><em>After you send a brief</em></div>
         </div>
       </div>
     </section>
@@ -329,13 +329,16 @@ def contact():
             <label><input type="checkbox" name="need" value="Product design"><span>Product design</span></label>
             <label><input type="checkbox" name="need" value="Brand identity"><span>Brand identity</span></label>
             <label><input type="checkbox" name="need" value="Migration"><span>Migration</span></label>
+            <label><input type="checkbox" name="need" value="Online store"><span>Online store</span></label>
+            <label><input type="checkbox" name="need" value="Web or mobile app"><span>Web or mobile app</span></label>
+            <label><input type="checkbox" name="need" value="SEO and AI search"><span>SEO and AI search</span></label>
             <label><input type="checkbox" name="need" value="Monthly plan"><span>Monthly plan</span></label>
             <label><input type="checkbox" name="need" value="UX audit"><span>UX audit</span></label>
           </fieldset>
 
           <div class="brief__row">
-            <label class="field"><span>Platform <em>optional</em></span><select name="platform"><option value="">Not sure yet</option><option>Webflow</option><option>Framer</option><option>WordPress</option><option>Figma only</option></select></label>
-            <label class="field"><span>Budget <em>optional</em></span><select name="budget"><option value="">Prefer not to say</option><option>Under $3,000</option><option>$3,000 to $6,000</option><option>$6,000 to $12,000</option><option>$12,000+</option><option>Monthly plan</option></select></label>
+            <label class="field"><span>Platform <em>optional</em></span><select name="platform"><option value="">Not sure yet</option><option>Webflow</option><option>Framer</option><option>WordPress</option><option>Shopify</option><option>Custom code</option><option>Figma only</option></select></label>
+            <label class="field"><span>Budget <em>optional</em></span><select name="budget"><option value="">Prefer not to say</option><option>Under $3,000</option><option>$3,000 to $6,000</option><option>$6,000 to $12,000</option><option>$12,000 to $25,000</option><option>$25,000+</option><option>Monthly plan</option></select></label>
           </div>
 
           <fieldset class="choose choose--one">

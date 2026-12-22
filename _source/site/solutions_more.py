@@ -50,7 +50,7 @@ D2 = {
   title="Pitch Deck Design Agency | Investor and Sales Decks | Sorvel",
   desc="Pitch deck design for startups: investor and sales decks with a clear story, sharp visuals and editable files in Figma, Google Slides, Keynote or PowerPoint.",
   eyebrow="Pitch deck design", visual="brand-identity", need="brand", price="$1,900", note="1 to 2 weeks for a 12 to 20 slide deck",
-  lines=["Decks that", "make the", '<span class="accent">next meeting</span>.'],
+  lines=["Pitch decks that", "win the", '<span class="accent">next meeting</span>.'],
   lead="Investors and buyers skim a deck in minutes. We shape the story slide by slide, design charts and product visuals that are easy to read, and deliver an editable deck your team can update before every round or sales call.",
   who=[("You are raising soon", "The deck has the facts, but not the story. It reads like notes, not like a company worth backing."),
        ("Sales uses ten versions of one deck", "Every rep edits their own copy, and none of them looks like the brand."),
@@ -105,7 +105,7 @@ D2 = {
   related=["webflow-agency", "websites", "landing-pages"]),
 
 "wordpress-development": dict(
-  title="WordPress Development Agency | Custom WordPress Websites | Sorvel",
+  title="WordPress Development Agency | Custom Sites | Sorvel",
   desc="Custom WordPress design and development: fast, secure sites built without bloated page builders, with an editor your team can use. Fixed quote in 24 hours.",
   eyebrow="WordPress development", visual="websites", need="website", price="$4,900", note="2 to 3 weeks for up to 5 pages, 5 to 10 pages from $7,900",
   lines=["WordPress,", "built clean and", '<span class="accent">fast</span>.'],
@@ -134,7 +134,7 @@ D2 = {
   related=["websites", "wordpress-to-webflow-migration", "webflow-agency"]),
 
 "shopify-design": dict(
-  title="Shopify Design and Development Agency | Store Redesign | Sorvel",
+  title="Shopify Design and Development Agency | Sorvel",
   desc="Shopify store design and development: custom themes, product and collection pages built to convert, and a store your team can run. Fixed quote in 24 hours.",
   eyebrow="Shopify design and development", visual="websites", need="website", price="$4,900", note="3 to 6 weeks for a typical store design and build",
   lines=["Shopify stores", "that look like", 'a <span class="accent">real brand</span>.'],
@@ -163,10 +163,10 @@ D2 = {
   related=["websites", "cro", "landing-pages"]),
 
 "nextjs-development": dict(
-  title="Next.js and Astro Development Agency | Custom Websites | Sorvel",
+  title="Next.js and Astro Development Agency | Sorvel",
   desc="Custom website development in Next.js and Astro with a headless CMS: very fast pages, full control and room for complex features. Fixed quote in 24 hours.",
   eyebrow="Custom Next.js and Astro", visual="product-design", need="website", price="$9,900", note="4 to 8 weeks depending on pages, CMS and integrations",
-  lines=["Custom code", "when no-code", '<span class="accent">hits its limits</span>.'],
+  lines=["Next.js sites", "for when no-code", '<span class="accent">hits its limits</span>.'],
   lead="Some sites outgrow website builders: complex logic, many integrations, large content sets or strict performance and security needs. We design in Figma and build in Next.js or Astro with a headless CMS, so you get full control and your marketing team still edits content easily.",
   who=[("You hit the limits of a builder", "Custom logic, gated content or deep integrations keep needing workarounds."),
        ("Speed and scale matter", "Thousands of pages, many languages or very high traffic."),
@@ -253,7 +253,7 @@ D2 = {
   title="AI MVP Cleanup | Fix Lovable, Bolt and v0 Apps | Sorvel",
   desc="AI MVP cleanup: we fix, redesign and harden sites and apps built with Lovable, Bolt, v0 or Cursor, so they are fast, secure and ready for real users.",
   eyebrow="AI MVP cleanup", visual="migrations", need="product", price="$2,900", note="1 to 4 weeks depending on the size and state of the app",
-  lines=["Built with AI.", "Finished by", '<span class="accent">people</span>.'],
+  lines=["AI-built MVP,", "cleaned up by", '<span class="accent">people</span>.'],
   lead="AI builders get you to a working demo fast. Getting from demo to a product people trust is another job: consistent design, clean code, security, speed and the edge cases nobody prompted for. We review what you built, fix what matters and keep what works.",
   who=[("Your MVP works, mostly", "It demos well, but breaks on real data, odd screens or a second user."),
        ("It looks AI-generated", "Generic layouts and inconsistent styles make the product look unfinished to buyers and investors."),
@@ -282,7 +282,7 @@ D2 = {
   title="SEO and AEO Agency | Rank in Google and AI Search | Sorvel",
   desc="SEO and AEO (GEO) for websites: technical SEO, content structure and AI search visibility so you rank in Google and get cited by ChatGPT and Perplexity.",
   eyebrow="SEO and AEO", visual="landing-pages", need="website", price="$1,500", unit="per month", note="Setup in the first month, then monthly improvements and reports",
-  lines=["Found on Google.", "Cited by", '<span class="accent">ChatGPT</span>.'],
+  lines=["SEO for Google,", "AEO for", '<span class="accent">ChatGPT</span>.'],
   lead="Buyers now search in two places: Google and AI assistants like ChatGPT, Perplexity and Google's AI Overviews. We fix the technical side, structure your pages so both can understand and quote them, and publish content that answers the questions your buyers actually ask.",
   who=[("You get traffic, but not from search", "Most visits come from ads or referrals, and organic search barely shows up."),
        ("AI tools don't mention you", "Competitors appear in ChatGPT answers for your service. You don't."),
@@ -308,10 +308,10 @@ D2 = {
   related=["cro", "websites", "ux-audit"]),
 
 "cro": dict(
-  title="CRO Agency | Conversion Rate Optimisation for Websites | Sorvel",
+  title="CRO Agency | Conversion Rate Optimisation | Sorvel",
   desc="Conversion rate optimisation for websites, landing pages and Shopify stores: research, A/B tests and design changes that turn more visitors into leads and sales.",
   eyebrow="Conversion optimisation", visual="landing-pages", need="cro", price="$1,500", unit="per month", note="Monthly plan, one test or round of changes each month",
-  lines=["More leads", "from the traffic", 'you <span class="accent">already have</span>.'],
+  lines=["CRO: more leads", "from the traffic", 'you <span class="accent">already have</span>.'],
   lead="Doubling traffic is expensive. Improving conversion is usually cheaper. We find where visitors drop off, test changes to the offer, copy and layout, and keep the versions that bring more leads, demos or sales.",
   who=[("You pay for traffic that doesn't convert", "Ads and SEO bring visitors, but few become leads or customers."),
        ("Changes are based on opinions", "The team argues about headlines and colours, and nobody measures the result."),
@@ -340,7 +340,7 @@ D2 = {
   title="UX Audit Service | Website and App UX Review | Sorvel",
   desc="A fixed-price UX audit of your website or app: a recorded walkthrough and a written list of issues ranked by impact, with clear fixes. $750, ready in days.",
   eyebrow="UX audit", visual="product-design", need="audit", price="$750", unit="one time", note="Delivered in 3 to 5 working days",
-  lines=["Find what's", "costing you", '<span class="accent">customers</span>.'],
+  lines=["A UX audit that", "finds what costs", 'you <span class="accent">customers</span>.'],
   lead="A senior designer reviews your website or app the way a new customer sees it. You get a recorded walkthrough and a written report with every issue ranked by impact, plus a clear fix for each, so your team knows exactly what to change first.",
   who=[("Conversions are low and you don't know why", "Traffic is fine, results are not, and opinions in the team differ."),
        ("You're planning a redesign", "You want to know what to fix before spending on a new site or app."),

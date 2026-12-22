@@ -4,10 +4,10 @@ import scenes
 
 S = {
 "websites": dict(
-  title="Websites | Sorvel Studio", desc="Marketing websites designed in Figma and built in Webflow, Framer or WordPress for startups and growing businesses, from SaaS and fintech to e-commerce and services.",
-  eyebrow="Service · Websites", lines=["Websites that", 'explain fast and <span class="accent">sell</span>.'],
+  title="Websites | Sorvel Studio", desc="Website design and development in Webflow, Framer or WordPress, for startups and growing businesses. From $4,900, live in 2 to 3 weeks.",
+  eyebrow="Service · Websites", lines=["Website design", "that explains fast", 'and <span class="accent">sells</span>.'],
   lead="A marketing site that says what you do in five seconds and makes the next step obvious. Designed in Figma, built in Webflow, Framer or WordPress, and handed over so your team can run it.",
-  price="$2,900", price_note="2 to 3 weeks for up to 5 pages, 5 to 10 page sites from $7,900", need="Website",
+  price="$4,900", price_note="2 to 3 weeks for up to 5 pages, 5 to 10 page sites from $7,900", need="Website",
   who=[("Your site no longer matches your product", "The company grew, the product changed, but the website still pitches last year's version. Visitors leave before they understand what you sell."),
        ("Leads arrive, then vanish", "Traffic is fine, but few people book a demo or send a form."),
        ("Every change needs a developer", "Simple text edits wait days in a dev queue.")],
@@ -31,7 +31,7 @@ S = {
        ("How long does a website take?", "Usually 3 to 6 weeks for 5 to 10 pages, depending on content and feedback speed.")]),
 "landing-pages": dict(
   title="Landing pages and CRO | Sorvel Studio", desc="High-converting landing pages for ads and launches, plus monthly conversion testing. Designed in Figma and built in Webflow, Framer or WordPress.",
-  eyebrow="Service · Landing pages & CRO", lines=["One page.", 'One <span class="accent">goal</span>.', "Measured."],
+  eyebrow="Service · Landing pages & CRO", lines=["Landing pages", "with one goal,", '<span class="accent">measured</span>.'],
   lead="Landing pages built around a single action: a demo, a sign-up, a call or a sale. Then we keep testing the offer, the layout and the copy, and keep what moves the number.",
   price="$2,400", price_note="1 to 2 weeks per page, CRO from $1,500 a month", need="Landing page",
   who=[("You're paying for clicks that don't convert", "Ads send traffic to a generic home page, and most of it leaves without doing anything."),
@@ -57,7 +57,7 @@ S = {
        ("How fast can a page go live?", "Usually 1 to 2 weeks from brief to launch. Urgent launches can be faster.")]),
 "product-design": dict(
   title="Product design | Sorvel Studio", desc="UI and UX design for SaaS products, dashboards, web apps and mobile apps, with design systems your developers can build from.",
-  eyebrow="Service · Product design", lines=["Products people get", 'on the <span class="accent">first try</span>.'],
+  eyebrow="Service · Product design", lines=["Product design", "people get on", 'the <span class="accent">first try</span>.'],
   lead="Dashboards, web apps and mobile apps designed around how people actually use them. Clear flows, a solid design system and Figma files your engineers can build from without guessing.",
   price="$4,800", price_note="3 to 6 weeks, priced by flows and screens", need="Product design",
   who=[("Users get lost in your product", "Support tickets keep asking where things are, and new users drop off during setup."),
@@ -83,7 +83,7 @@ S = {
        ("How do you price product work?", "By the number of flows and screens. Ongoing product work usually runs best on a monthly design plan.")]),
 "brand-identity": dict(
   title="Brand identity | Sorvel Studio", desc="Brand identity for young companies: logo, colour, type, guidelines and templates that make you look established from day one.",
-  eyebrow="Service · Brand identity", lines=["Look established", 'from <span class="accent">day one</span>.'],
+  eyebrow="Service · Brand identity", lines=["Brand identity", "that looks right", 'from <span class="accent">day one</span>.'],
   lead="An identity that makes a young company look like it's been around for years. Logo, colour, type and the simple rules that keep every page, deck and post consistent.",
   price="$3,900", price_note="2 to 4 weeks", need="Brand identity",
   who=[("You look smaller than you are", "The product is serious, but the logo was a weekend job and it shows in every investor meeting."),
@@ -109,7 +109,7 @@ S = {
        ("Do you name companies?", "Naming isn't part of our standard scope, but we can suggest options as part of the direction phase.")]),
 "migrations": dict(
   title="Website migrations | Sorvel Studio", desc="Move your website from WordPress to Webflow or Framer, or the other way round, without losing rankings, links or content.",
-  eyebrow="Service · Website migrations", lines=["Move platforms.", 'Keep your <span class="accent">rankings</span>.'],
+  eyebrow="Service · Website migrations", lines=["Website migration.", 'Keep your <span class="accent">rankings</span>.'],
   lead="Moving from WordPress to Webflow or Framer, or the other way round, without losing traffic, links or content on the way. Every old URL accounted for, every page checked before launch.",
   price="$2,900", price_note="1 to 3 weeks, depending on pages and CMS items", need="Migration",
   who=[("Your current platform slows you down", "Plugin updates break things, edits need a developer and the site keeps getting slower."),

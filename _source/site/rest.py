@@ -41,9 +41,9 @@ def about():
     <section class="sec" data-chapter="Numbers" style="padding-top:0;border-top:0">
       <div class="wrap">
         <div class="tstats" data-reveal style="margin-bottom:0">
-          <div><b><span data-count="11">0</span>+</b><span>years designing for the web</span></div>
-          <div><b><span data-count="600">0</span>+</b><span>projects shipped</span></div>
-          <div><b><span data-count="24">0</span>h</b><span>to a written plan and quote</span></div>
+          <div><b><span data-count="11">11</span>+</b><span>years designing for the web</span></div>
+          <div><b><span data-count="600">600</span>+</b><span>projects shipped</span></div>
+          <div><b><span data-count="24">24</span>h</b><span>to a written plan and quote</span></div>
         </div>
       </div>
     </section>
@@ -74,7 +74,7 @@ def about():
 {note_html}
 '''
     body += cta(p)
-    page("about.html", "About | Sorvel Studio", "Sorvel is a senior design and development studio for startups and growing businesses in every industry, from SaaS and online stores to real estate, healthcare and travel. 11 years, 600+ projects.", "about", body, p)
+    page("about.html", "About | Sorvel Studio", "Sorvel is a senior web design and development studio led by Mykola Tanasiichuk: 11+ years, 600+ projects, clients in every industry.", "about", body, p)
 
 # ---------------- REVIEWS ----------------
 def reviews():
@@ -106,7 +106,7 @@ def reviews():
           <div class="rbig__stats">
             <div><b>600+</b><span>five-star client reviews</span></div>
             <div><b>100%</b><span>Job Success on Upwork</span></div>
-            <div><b><span data-count="600">0</span>+</b><span>projects shipped</span></div>
+            <div><b><span data-count="600">600</span>+</b><span>projects shipped</span></div>
           </div>
         </div>
       </div>

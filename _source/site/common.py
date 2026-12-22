@@ -345,7 +345,7 @@ def fit_section(who, quote):
         <div class="fit__intro" data-reveal>
           <p class="eyebrow">Sound familiar?</p>
           <h2 class="h2">Who this is <span class="dim">built for.</span></h2>
-          <p class="fit__lead">If one of these sounds like you, you're in the right place. Tell me where you are and I'll come back with a fixed quote.</p>
+          <p class="fit__lead">If one of these sounds like you, you're in the right place. Tell us where you are and we'll come back with a fixed quote.</p>
           <div class="fit__cta">{btn_primary(quote, "Get a fixed quote", lg=False)}<span class="fit__note"><span class="status__dot" aria-hidden="true"></span> Replies in about 10 minutes</span></div>
         </div>
         <ol class="fit__list">

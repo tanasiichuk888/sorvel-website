@@ -14,7 +14,7 @@
     const count = (n, delay, dur) => {
       const to = parseFloat(n.dataset.to), dec = +n.dataset.dec || 0;
       n.textContent = fmt(REDUCED ? to : 0, dec); if (REDUCED) return;
-      later(() => { const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / dur); n.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), dec); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, delay);
+      later(() => { const t0 = performance.now(); const tick = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); n.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), dec); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, delay);
     };
     const type = (n, delay, speed) => {
       const txt = n.dataset.text; n.textContent = REDUCED ? txt : " "; if (REDUCED) return;

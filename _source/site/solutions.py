@@ -72,7 +72,7 @@ D = {
 
 "webflow-agency": dict(
   title="Webflow Agency | Webflow design and development | Sorvel",
-  desc="Webflow design and development for SaaS, fintech and B2B: custom Figma design, clean Webflow builds, a CMS your team can edit and technical SEO. Fixed quote in 24 hours.",
+  desc="Webflow agency for SaaS, fintech and B2B: custom Figma design, clean builds, an easy CMS and technical SEO. Fixed quote in 24 hours.",
   eyebrow="Webflow agency", visual="landing-pages", need="website",
   lines=["Webflow sites,", 'designed and built <span class="accent">properly</span>.'],
   lead="Custom design in Figma, then a clean native Webflow build: a tidy class system, CMS collections that make sense and interactions that stay fast. Your marketing team gets a site they can edit on day one without breaking the layout.",
@@ -103,7 +103,7 @@ D = {
   title="WordPress to Webflow Migration | Keep your SEO | Sorvel",
   desc="Move your site from WordPress to Webflow without losing rankings: content import, a 301 redirect map, meta and schema kept, and 30 days of Search Console checks.",
   eyebrow="WordPress to Webflow migration", visual="migrations", need="migration",
-  lines=["Leave WordPress.", 'Keep your <span class="accent">rankings</span>.'],
+  lines=["WordPress to Webflow.", 'Keep your <span class="accent">rankings</span>.'],
   lead="We move your pages, posts and media from WordPress to Webflow, map every old URL to its new home and keep your titles, descriptions and structured data. Then we watch Search Console for 30 days so nothing slips.",
   who=[("Plugin updates break things", "Every update is a gamble, and security patches eat time your team doesn't have."),
        ("Marketing can't edit without help", "Page builders and custom themes make simple edits slow and risky."),

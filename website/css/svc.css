@@ -337,3 +337,6 @@
 .sm-stats div:last-child b { text-shadow: 0 0 2cqw rgba(74,222,128,.7); }
 .sm-list li.is-ok { border-color: rgba(74,222,128,.5); box-shadow: 0 0 2.6cqw -0.8cqw rgba(74,222,128,.6); }
 @media (prefers-reduced-motion: reduce) { .vis.run::before, .vis--brand.run .sb-apps > div, .vis--mig.run .sm-lane::after, .vis--cro.run .sc-b::after { animation: none !important; } }
+
+/* logo mark on light surfaces stays dark in the monochrome theme */
+.sb-card svg *, .sb-icon svg * { stroke: #0A0A0A !important; filter: none !important; }

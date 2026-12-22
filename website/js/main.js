@@ -222,16 +222,17 @@
     const fmt = (n) => (end >= 1000 ? n.toLocaleString("en-US") : String(n));
     if (REDUCED) { el.textContent = fmt(end); return; }
     const step = (t) => {
-      const k = Math.min(1, (t - t0) / dur);
+      const k = Math.max(0, Math.min(1, (t - t0) / dur));
       el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 4))));
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
   const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { setTimeout(() => run(e.target), 700); io.unobserve(e.target); }
+    if (e.isIntersecting) { if (!REDUCED) e.target.textContent = "0"; setTimeout(() => run(e.target), 700); io.unobserve(e.target); }
   }), { threshold: .3 });
-  document.querySelectorAll("[data-count]:not([data-dec])").forEach((c) => io.observe(c));
+  // the HTML holds the real numbers for search and AI crawlers; only people see them count up
+  if (!/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) document.querySelectorAll("[data-count]:not([data-dec])").forEach((c) => io.observe(c));
 
   /* ---------- services: list drives the preview ---------- */
   const items = [...document.querySelectorAll(".svc__item")], vis = [...document.querySelectorAll(".svc > .svc__stage .vis")];
@@ -1177,7 +1178,11 @@
         track("brief");
         showDone();
       } catch (err) {
-        msg.innerHTML = `Something went wrong. Please email <a href="mailto:${TO_EMAIL}">${TO_EMAIL}</a> or write on Telegram.`;
+        const body = `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company || "-"}\nPicked on the site: ${data.plan || "-"}\nNeeds: ${data.needs}\nPlatform: ${data.platform || "-"}\nBudget: ${data.budget || "-"}\nStart: ${data.timeline}\n\n${data.details}`;
+        const mail = `mailto:${TO_EMAIL}?subject=${encodeURIComponent("New project brief from " + data.name)}&body=${encodeURIComponent(body)}`;
+        track("brief_error");
+        msg.innerHTML = 'The form could not be sent, but nothing you wrote is lost. <a></a>, or message us on <a href="https://t.me/tanasiychuk8" target="_blank" rel="noopener">Telegram</a>.';
+        const link = msg.querySelector("a"); link.href = mail; link.textContent = "Send it by email instead";
       } finally { form.classList.remove("is-sending"); }
     });
   }

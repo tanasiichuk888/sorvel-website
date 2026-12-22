@@ -43,7 +43,7 @@ def inbox():
     </div>
     <div class="ib-input"><span>Write a message…</span><b></b></div>
   </div>
-  <div class="ib-clock"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="g" cx="22" cy="22" r="19"/></svg><div><b><span data-to="3">0</span>h <span data-to="12">0</span>m</b><small>to a written reply</small></div></div>
+  <div class="ib-clock"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="g" cx="22" cy="22" r="19"/></svg><div><b><span data-to="3">3</span>h <span data-to="12">12</span>m</b><small>to a written reply</small></div></div>
 </div>'''
 
 
@@ -57,7 +57,7 @@ def globe():
 def rate(quotes):
     q = "".join(f'<figure class="rt-q" style="--i:{i}"><div class="rt-stars"><i></i><i></i><i></i><i></i><i></i></div><p>{t}</p><figcaption>{w}</figcaption></figure>' for i, (t, w) in enumerate(quotes))
     return f'''<div class="sx sx-rate" data-scene="rate" data-loop="12000" aria-hidden="true">
-  <div class="rt-score"><b><span data-to="5" data-dec="1">0</span></b><div class="rt-big"><i></i><i></i><i></i><i></i><i></i></div><small>Average across every client review</small>
+  <div class="rt-score"><b><span data-to="5" data-dec="1">5</span></b><div class="rt-big"><i></i><i></i><i></i><i></i><i></i></div><small>Average across every client review</small>
     <div class="rt-dist"><span>5★</span><i><u></u></i><em>100%</em></div></div>
   <div class="rt-stack">{q}</div>
   <div class="rt-foot"><span class="rt-avas"><i>V</i><i>R</i><i>S</i><i>B</i><i>A</i><i>M</i></span><span><b>600+</b> five-star reviews on Upwork and Fiverr Pro</span></div>
