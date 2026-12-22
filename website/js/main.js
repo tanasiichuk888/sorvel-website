@@ -216,23 +216,7 @@
     }, { passive: true });
   }
 
-  /* ---------- counters ---------- */
-  const run = (el) => {
-    const end = +el.dataset.count, dur = 1500, t0 = performance.now();
-    const fmt = (n) => (end >= 1000 ? n.toLocaleString("en-US") : String(n));
-    if (REDUCED) { el.textContent = fmt(end); return; }
-    const step = (t) => {
-      const k = Math.max(0, Math.min(1, (t - t0) / dur));
-      el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 4))));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { if (!REDUCED) e.target.textContent = "0"; setTimeout(() => run(e.target), 700); io.unobserve(e.target); }
-  }), { threshold: .3 });
-  // the HTML holds the real numbers for search and AI crawlers; only people see them count up
-  if (!/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) document.querySelectorAll("[data-count]:not([data-dec])").forEach((c) => io.observe(c));
+  /* counters: the real numbers live in the HTML, no count-up, so every crawler and visitor reads them right */
 
   /* ---------- services: list drives the preview ---------- */
   const items = [...document.querySelectorAll(".svc__item")], vis = [...document.querySelectorAll(".svc > .svc__stage .vis")];
