@@ -2,7 +2,8 @@ import sys, re, datetime, html; sys.path.insert(0, "SOURCE_DIR/site")
 from common import *
 from blog_posts import POSTS
 
-PLAN = {"wordpress-to-webflow-migration": "migration", "migrations": "migration", "saas-website-design": "website", "webflow-agency": "website", "websites": "website"}
+PLAN = {"wordpress-to-webflow-migration": "migration", "migrations": "migration", "saas-website-design": "website", "webflow-agency": "website", "websites": "website",
+        "ai-mvp-cleanup": "ai-mvp-cleanup", "web-app-development": "web-app-development", "shopify-design": "shopify-design"}
 
 def nice_date(d):
     return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
@@ -20,6 +21,12 @@ def inline_cta(p, post):
     quote = f"{p}contact.html?plan={PLAN[svc]}#brief"
     if PLAN[svc] == "migration":
         t, x = "Planning a move to Webflow?", "Send us your site address. You get a written plan with scope, timeline and a fixed price within 24 hours, no call needed."
+    elif svc == "ai-mvp-cleanup":
+        t, x = "Want a second pair of eyes on your app?", "Send a link and tell us what worries you. You get a written plan with what to fix first, the timeline and a fixed price within 24 hours."
+    elif svc == "web-app-development":
+        t, x = "Want a number for your own app?", "Describe the one thing users should be able to do. You get a written plan with scope, timeline and a fixed price within 24 hours."
+    elif svc == "shopify-design":
+        t, x = "Want a number for your own store?", "Send your store or product list. You get a written plan with scope, timeline and a fixed price within 24 hours."
     else:
         t, x = "Want a number for your own site?", "Tell us about your business and the pages you need. You get a written plan with scope, timeline and a fixed price within 24 hours."
     return f'''<aside class="post-cta" data-reveal>
@@ -98,6 +105,7 @@ def post_page(post):
     body = hero(f'<a href="../blog.html">Blog</a><span>/</span><span>{short}</span>', f'{post["cat"]} · {read_min(post)} min read',
                 [post["h1"]], post["lead"], actions=author(p, post), p=p)
     others = [x for x in POSTS if x["slug"] != post["slug"]]
+    others.sort(key=lambda x: (x["svc"][0] == post["svc"][0], x["cat"] == post["cat"], x["date"]), reverse=True)  # same service first, then same topic, then newest
     rel = "".join(bcard(p, x) for x in others[:2])
     body += f'''
     <section class="sec post-sec">
@@ -129,7 +137,7 @@ def post_page(post):
 
 def index():
     p = ""
-    cards = "".join(bcard(p, x, big=(i == 0)) for i, x in enumerate(POSTS))
+    cards = "".join(bcard(p, x, big=(i == 0)) for i, x in enumerate(sorted(POSTS, key=lambda x: x["date"], reverse=True)))
     body = hero("<span>Blog</span>", "Blog", ['Notes on websites', 'that <span class="accent">sell</span>.'],
                 "Straight answers about website costs, platforms, migrations and design, from the team that designs and builds them every week. New to the jargon? See the <a href=\"glossary.html\">glossary</a>.", p=p)
     body += f'''

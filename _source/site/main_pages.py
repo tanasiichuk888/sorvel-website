@@ -285,6 +285,14 @@ def plans_json():
     for o in P.PROJECTS: add(o, "One-time project")
     for g, items in P.PLANS:
         for o in items: add(o, "Monthly plan" if g in ("Build", "Grow") else "Hours pack")
+    # service pages with their own price: the form shows that service, not the nearest pricing row
+    from solutions_more import D2 as _M
+    SN = {"mobile-app-design": "Product design", "pitch-deck-design": "Brand identity", "shopify-design": "Online store", "web-app-development": "Web or mobile app",
+          "mobile-app-development": "Web or mobile app", "ai-mvp-cleanup": "Web or mobile app", "seo-aeo": "SEO and AI search"}
+    for sl, d in _M.items():
+        if d["need"] in ("audit", "cro"): continue
+        mo = d.get("unit") == "per month"
+        out[sl] = {"name": d["eyebrow"], "group": "Monthly plan" if mo else "One-time project", "price": "from " + d["price"] + (" / month" if mo else ""), "need": SN.get(sl, "Website"), "monthly": mo}
     return '<script type="application/json" id="plans-data">' + json.dumps(out) + '</script>\n'
 
 def contact():

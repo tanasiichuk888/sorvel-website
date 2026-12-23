@@ -180,7 +180,7 @@ def solution(slug):
                     for i, (s, t) in enumerate(rel[:5]))
     price, note = (d["price"], d["note"]) if "price" in d else PRICE[d["need"]]
     unit = d.get("unit", "fixed price")
-    quote = f"../contact.html?plan={d['need']}#brief"
+    quote = f"../contact.html?plan={slug if 'price' in d and d['need'] not in ('audit', 'cro') else d['need']}#brief"
     body = hero(f'<a href="../index.html#services">Services</a><span>/</span><span>{nm}</span>', d["eyebrow"], d["lines"], d["lead"],
                 btn_primary(quote, "Get a quote") + btn_ghost("../work.html", "See our work"), p=p, visual=scenes.svc(d["visual"]))
     g = G.get(slug)

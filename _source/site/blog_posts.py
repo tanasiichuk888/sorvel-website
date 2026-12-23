@@ -1425,7 +1425,7 @@ dict(
   h1="Shopify store design: what makes a store convert in 2026",
   card="Homepage, collection and product page design that sells, mobile shopping, trust signals, costs and how a custom Shopify design project works.",
   desc="Shopify store design guide: homepage, collection, product and cart design that converts, mobile shopping, theme vs custom, typical costs.",
-  cat="E-commerce", date="2026-11-01", svc=("websites", "website design and development"),
+  cat="E-commerce", date="2026-11-01", svc=("shopify-design", "Shopify design and development"),
   cover=("c-shopify-store-design", "An online store owner preparing orders in her shop"),
   lead="Most Shopify stores start from the same themes, so they end up looking alike. The stores that sell more are designed around how their customers actually shop, page by page. Here is what that means in practice.",
   sections=[
@@ -3096,9 +3096,9 @@ dict(
                '<tr><td>One-page landing page</td><td>$1,500 – $5,000</td></tr>\n'
                '<tr><td>Small business site (5–8 pages)</td><td>$3,000 – $10,000</td></tr>\n'
                '<tr><td>SaaS or B2B marketing site with blog and case studies</td><td>$7,000 – $25,000</td></tr>\n'
-               '<tr><td>E-commerce store (Shopify)</td><td>$4,000 – $30,000</td></tr>\n'
+               '<tr><td><a href="../blog/shopify-store-cost.html">E-commerce store (Shopify)</a></td><td>$4,000 – $30,000</td></tr>\n'
                '<tr><td>Website redesign of an existing site</td><td>$3,000 – $20,000</td></tr>\n'
-               '<tr><td>Web app or customer portal</td><td>$15,000 and up</td></tr>\n'
+               '<tr><td><a href="../blog/web-app-development-cost.html">Web app or customer portal</a></td><td>$15,000 and up</td></tr>\n'
                '</tbody></table></div>\n'
                '<p>More detail by type: <a href="../blog/landing-page-cost.html">landing page cost</a>, <a href="../blog/saas-website-cost.html">SaaS website cost</a> and <a '
                'href="../blog/website-redesign-cost.html">redesign cost</a>.</p>\n'),
@@ -3252,4 +3252,353 @@ dict(
          ('Should I use Framer or Webflow?',
           'Choose Framer for fast, animated marketing sites that change often. Choose Webflow for larger sites with a structured CMS, many page types and stricter SEO needs.'),
          ('Can I switch website builders later?', 'Yes. Moving to another platform is common. Plan the move with a URL map and 301 redirects so you keep your search rankings.')]},
+{'slug': 'lovable-app-production-ready',
+ 'title': 'Lovable App to Production: Checklist and Cost (2027)',
+ 'h1': 'How to get a Lovable, Bolt or v0 app ready for real users',
+ 'card': 'What usually breaks when an AI-built app meets real users, a launch checklist you can run yourself, and what it costs to have it fixed.',
+ 'desc': 'Is your Lovable, Bolt or v0 app ready to launch? A plain checklist for security, data, payments and design, plus what a professional cleanup costs.',
+ 'cat': 'AI apps',
+ 'date': '2026-12-23',
+ 'svc': ('ai-mvp-cleanup', 'AI MVP cleanup'),
+ 'cover': ('c-lovable-app-production-ready', 'A developer with headphones reviewing code on a monitor in a dark office'),
+ 'lead': 'You described an app, an AI builder made it, and the demo works. Then someone asks to sign up with a real card and real customer data. This is the gap between a prototype and a product, '
+         'and it is smaller than most founders fear, as long as you fix the right things first.',
+ 'sections': [('lv-short',
+               'The short answer',
+               '\n'
+               '<p>An app built with Lovable, Bolt, v0 or Cursor can go live, but not straight from the demo. Before launch, check five things in this order: <b>who can read your data, where your '
+               'secret keys live, what happens when a payment fails, how the app behaves with a second user, and whether you can see errors</b>. A small app usually needs <b>one to four weeks</b> of '
+               'cleanup. With Sorvel that starts at <b>$2,900</b>, and a full rebuild is rarely needed.</p>\n'),
+              ('lv-why',
+               'Why a working demo is not a working product',
+               '\n'
+               '<p>AI builders are good at the path you described. They are weaker at the paths you did not mention: the user who refreshes halfway through checkout, the customer who changes a '
+               'number in the address bar, the table that was never meant to be public.</p>\n'
+               '<p>The numbers back this up. Veracode tests how AI models write code, and its <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/" target="_blank" '
+               'rel="noopener">2026 report</a> found that roughly <b>44% of code generation tasks</b> introduced a risky security flaw. A separate public record, <a '
+               'href="https://mattpalmer.io/posts/2025/05/CVE-2025-48757/" target="_blank" rel="noopener">CVE-2025-48757</a>, describes Lovable projects published with missing or weak database '
+               'rules, so strangers could read tables directly.</p>\n'
+               '<p>The tools have improved since. Lovable now runs automatic checks before you publish, yet its own <a href="https://docs.lovable.dev/features/security" target="_blank" '
+               'rel="noopener">security documentation</a> says those checks cannot guarantee a secure app and that you stay responsible for it. For apps with sensitive data it suggests a review by a '
+               'professional.</p>\n'),
+              ('lv-test',
+               'A ten-minute test you can run today',
+               '\n'
+               '<p>You do not need to read code for this. Use a test copy of your own app and two email addresses.</p>\n'
+               '<ol>\n'
+               '<li><b>Create two accounts.</b> In account A, add a record with an obvious name, such as "Private A".</li>\n'
+               '<li><b>Copy the page address of that record</b> and open it while signed in as account B. If B can see it, your access rules are broken.</li>\n'
+               '<li><b>Sign out and open the same address.</b> You should be sent to the login page.</li>\n'
+               '<li><b>Submit every form empty,</b> then with a very long text. Look for blank screens.</li>\n'
+               '<li><b>Open the app on a phone</b> and complete the main task with one thumb.</li>\n'
+               '<li><b>Refresh in the middle of the main flow.</b> Check that nothing is lost or created twice.</li>\n'
+               '</ol>\n'
+               '<p>If step 2 or 3 fails, do not collect real customer data until it is fixed. Everything else on the list is annoying. That one is serious.</p>\n'),
+              ('lv-list',
+               'The production checklist',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Area</th><th>What to check</th><th>Why it matters</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td><b>Data access</b></td><td>Row level security is on for every table, and each rule limits people to their own records</td><td>Without it, anyone with the public key may read '
+               'your database</td></tr>\n'
+               '<tr><td><b>Secret keys</b></td><td>Payment, email and AI keys are stored on the server, never in browser code</td><td>A leaked key can be used at your expense</td></tr>\n'
+               '<tr><td><b>Accounts</b></td><td>Password reset, email confirmation and roles work, including for a removed user</td><td>Broken login is the fastest way to lose a new '
+               'customer</td></tr>\n'
+               '<tr><td><b>Payments</b></td><td>Failed cards, refunds, cancellations and repeated webhooks are handled</td><td>The demo only ever showed the successful payment</td></tr>\n'
+               '<tr><td><b>Errors</b></td><td>Error tracking and logs are connected, and users see a helpful message</td><td>Otherwise you learn about problems from angry emails</td></tr>\n'
+               '<tr><td><b>Backups</b></td><td>Automatic backups are on, and you have tried restoring one</td><td>A backup you never restored is a guess</td></tr>\n'
+               '<tr><td><b>Speed</b></td><td>Lists load in pages, images are compressed, the database has indexes</td><td>Ten test rows are fast, ten thousand are not</td></tr>\n'
+               '<tr><td><b>Design</b></td><td>One set of buttons, colours and spacing, with empty and loading states</td><td>Buyers judge trust from what they see first</td></tr>\n'
+               '<tr><td><b>Legal</b></td><td>Privacy policy, terms and a way to delete an account</td><td>App stores, payment providers and larger clients ask for it</td></tr>\n'
+               '</tbody></table></div>\n'),
+              ('lv-keep',
+               'Clean up or rebuild?',
+               '\n'
+               '<p>Most AI-built apps are worth keeping. The screens, the flows and what you learned from testers are the valuable part, even when some code has to be replaced.</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Situation</th><th>Better choice</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>The main flow works, but security and edge cases are weak</td><td><b>Clean up</b></td></tr>\n'
+               '<tr><td>The design is inconsistent, but the structure is clear</td><td><b>Clean up</b> with a small design system</td></tr>\n'
+               '<tr><td>Every fix breaks two other things</td><td>Review first, then replace the worst parts</td></tr>\n'
+               '<tr><td>The data model does not match how the business works</td><td><b>Rebuild</b> the back end, keep the screens</td></tr>\n'
+               '<tr><td>You need something the platform cannot do</td><td>Move to custom code in stages</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>If you are only testing an idea with a few friendly users and no sensitive data, you may not need either yet. Keep learning, and pay for the cleanup when people start asking to '
+               'buy.</p>\n'
+               '[[cta]]\n'),
+              ('lv-cost',
+               'What it costs',
+               '\n'
+               '<p>Price depends on the size of the app and what the review finds. These are our starting prices:</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Work</th><th>Price</th><th>Time</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Review and critical security fixes</td><td>from $2,900</td><td>about 1 week</td></tr>\n'
+               '<tr><td>Review, fixes and design cleanup</td><td>from $4,900</td><td>2 to 3 weeks</td></tr>\n'
+               '<tr><td>Full refactor and launch</td><td>fixed quote</td><td>3 to 6 weeks</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>For comparison, building a first version from zero with us starts at $17,500. See <a href="../blog/web-app-development-cost.html">what a web app costs in 2027</a>.</p>\n'),
+              ('lv-brief',
+               'What to send when you ask for a quote',
+               '\n'
+               '<ul>\n'
+               '<li>A link to the app and a test login</li>\n'
+               '<li>The tool you used, and where the data lives (for example Supabase or Firebase)</li>\n'
+               '<li>The one task a customer must be able to finish</li>\n'
+               '<li>What already breaks, in your own words</li>\n'
+               '<li>Your launch date, if there is one</li>\n'
+               '</ul>\n'
+               '<p>Never send passwords or secret keys in the first message. Read-only access to the code is enough for a review.</p>\n')],
+ 'faq': [('Can I launch a Lovable app to real customers?',
+          'Yes, once data access rules, secret keys, accounts and payments have been checked. A demo that works for one person is not proof that data is protected when many people use the app.'),
+         ('How much does it cost to fix a Lovable or Bolt app?',
+          'With Sorvel, a review with critical security fixes starts at $2,900 and takes about a week. Adding a design cleanup starts at $4,900. Larger refactors get a fixed quote after the review.'),
+         ('Do I have to rebuild my AI-generated app from scratch?',
+          'Rarely. If the main flow works, it is usually cheaper to keep the app and fix security, data handling and design. A rebuild makes sense when the data model is wrong or every change breaks '
+          'something else.'),
+         ('What is row level security?',
+          'It is a set of database rules that decides which rows each user can read or change. Without it, a person who has the public key of an app may be able to read records that belong to other '
+          'users.'),
+         ('Can I keep editing in Lovable after a developer cleans it up?',
+          'Usually yes, if the project stays connected to its code repository. Agree on who edits what, because new AI changes can undo earlier fixes, and rerun the security checks after every '
+          'larger change.')]},
+{'slug': 'web-app-development-cost',
+ 'title': 'How Much Does It Cost to Build a Web App in 2027? | Sorvel',
+ 'h1': 'How much does it cost to build a web app in 2027?',
+ 'card': 'Real price ranges for an MVP, a customer portal and a SaaS product, what drives the cost, and how to get a first version for less.',
+ 'desc': 'Web app cost in 2027: price ranges for no-code, MVP, portal and SaaS builds, where the money goes, monthly running costs and how to cut scope.',
+ 'cat': 'Pricing',
+ 'date': '2026-12-23',
+ 'svc': ('web-app-development', 'web app development'),
+ 'cover': ('c-web-app-development-cost', 'Two designers sketching app wireframes on a glass board in a studio'),
+ 'lead': 'Search for the price of a web app and you will find everything from $500 to half a million. Both can be true, because "web app" covers a booking form with a login and a full trading '
+         'platform. Here is how to find where yours sits before you ask anyone for a quote.',
+ 'sections': [('wa-short',
+               'The short answer',
+               '\n'
+               '<p>Most first versions of a custom web app cost <b>$15,000 to $60,000</b> in 2027 and take two to four months. A no-code version to test demand costs <b>$5,000 to $25,000</b>. '
+               'Complex platforms with many roles, integrations or compliance needs go well past $100,000. At Sorvel, a simple portal or internal tool starts at <b>$17,500</b> and a SaaS MVP with '
+               'payments at <b>$28,000</b>, design included.</p>\n'),
+              ('wa-range',
+               'Price ranges by type of app',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>What you are building</th><th>Typical cost</th><th>Typical time</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>No-code version to test an idea</td><td>$5,000 to $25,000</td><td>2 to 9 weeks</td></tr>\n'
+               '<tr><td>Internal tool or simple client portal</td><td>$15,000 to $40,000</td><td>6 to 10 weeks</td></tr>\n'
+               '<tr><td>SaaS MVP with accounts and payments</td><td>$25,000 to $80,000</td><td>2 to 4 months</td></tr>\n'
+               '<tr><td>Marketplace or multi-sided platform</td><td>$50,000 to $150,000+</td><td>4 to 8 months</td></tr>\n'
+               '<tr><td>Regulated product (finance, health)</td><td>$80,000 and up</td><td>6 months or more</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>These ranges are guides, not quotes, and published prices vary a lot. <a href="https://mvpwizards.com/data/mvp-development-cost/" target="_blank" rel="noopener">MVP Wizards</a> '
+               'checked 92 builders who publish a project price in December 2026 and found a median <b>starting</b> price of $4,500. Another studio, <a href="https://pixelean.com/blog/mvp-cost/" '
+               'target="_blank" rel="noopener">Pixelean</a>, puts a coded MVP at $25,000 to $120,000. The gap is mostly scope: a starting price buys the smallest possible version, while the higher '
+               'figures cover design, testing and a back end built to grow.</p>\n'),
+              ('wa-drivers',
+               'What actually drives the price',
+               '\n'
+               '<ul>\n'
+               '<li><b>User roles.</b> One type of user is simple. Admin, manager and client means three sets of screens and rules.</li>\n'
+               '<li><b>The number of flows, not screens.</b> "Book, pay, reschedule, cancel, refund" is five flows on a handful of screens.</li>\n'
+               '<li><b>Integrations.</b> A well documented payment API is quick. An old accounting system without one is not.</li>\n'
+               '<li><b>Real-time features.</b> Chat, live maps and shared editing cost more than pages that refresh.</li>\n'
+               '<li><b>Data you already have.</b> Cleaning and importing years of spreadsheets is real work.</li>\n'
+               "<li><b>Rules and compliance.</b> Health, finance and children's data add reviews, logs and documents.</li>\n"
+               '</ul>\n'),
+              ('wa-split',
+               'Where the money goes',
+               '\n'
+               '<p>On a typical first version, expect a split close to this:</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Part of the work</th><th>Share of budget</th><th>What you get</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Discovery and UX</td><td>10 to 15%</td><td>Scope, user flows, wireframes</td></tr>\n'
+               '<tr><td>UI design</td><td>15 to 20%</td><td>Key screens and a small design system</td></tr>\n'
+               '<tr><td>Front end and back end</td><td>45 to 55%</td><td>The working product, accounts, database</td></tr>\n'
+               '<tr><td>Testing and security</td><td>10 to 15%</td><td>Fewer surprises after launch</td></tr>\n'
+               '<tr><td>Launch and fixes</td><td>5 to 10%</td><td>Hosting, monitoring, first corrections</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Be careful with quotes that show no line for testing. The work does not disappear, it moves to after launch, when your customers do it for you.</p>\n'),
+              ('wa-run',
+               'Monthly running costs',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Item</th><th>Typical cost per month</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Hosting and database</td><td>$20 to $300 for an early product</td></tr>\n'
+               '<tr><td>Email, error tracking, analytics</td><td>$0 to $150</td></tr>\n'
+               '<tr><td>AI features, if you have them</td><td>Depends on usage, so set a spending limit</td></tr>\n'
+               '<tr><td>Maintenance and small updates</td><td>$300 to $3,000</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>A common rule of thumb is to keep <b>15 to 20% of the build cost per year</b> for maintenance. For a $30,000 app that is $4,500 to $6,000 a year.</p>\n'
+               '[[cta]]\n'),
+              ('wa-less',
+               'How to get a first version for less',
+               '\n'
+               '<ol>\n'
+               '<li><b>Write one sentence:</b> "A [person] can [do one thing] and [get one result]." Anything that does not serve it waits for version two.</li>\n'
+               '<li><b>Start with one role.</b> You can be the admin yourself, directly in the database, for the first weeks.</li>\n'
+               '<li><b>Buy the boring parts.</b> Login, payments and email have good ready services.</li>\n'
+               '<li><b>Use the web before the app stores.</b> A web app that works well on a phone reaches people sooner and costs less than two native apps.</li>\n'
+               '<li><b>Prototype with AI, then have it checked.</b> A Lovable or v0 version is a great brief. If it is close to what you need, <a '
+               'href="../blog/lovable-app-production-ready.html">getting it ready for production</a> costs far less than a new build.</li>\n'
+               '<li><b>Test demand with a page first.</b> If you are not sure anyone wants it, a <a href="../services/landing-pages.html">landing page</a> answers that for a fraction of the '
+               'price.</li>\n'
+               '</ol>\n'),
+              ('wa-who',
+               'Freelancer, studio or agency?',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Option</th><th>Good when</th><th>Watch out for</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Freelance developer</td><td>Scope is clear and you can manage the project</td><td>Design, testing and holidays depend on one person</td></tr>\n'
+               '<tr><td>Independent studio</td><td>You want design and build from one team at a fixed price</td><td>Ask who does the work and see live products</td></tr>\n'
+               '<tr><td>Large agency</td><td>Many stakeholders, formal process, big budget</td><td>A share of the budget goes to management</td></tr>\n'
+               '<tr><td>Own hire</td><td>The app is your main business for years</td><td>Slow to start, and one hire rarely covers design and code</td></tr>\n'
+               '</tbody></table></div>\n'),
+              ('wa-quote',
+               'How to compare two quotes',
+               '\n'
+               '<p>Two quotes for "the same app" often describe different products. Ask both teams the same questions:</p>\n'
+               '<ul>\n'
+               '<li>Which flows are included, and which are not?</li>\n'
+               '<li>Is UX and UI design in the price, on desktop and mobile?</li>\n'
+               '<li>Who owns the code, the design files and the accounts?</li>\n'
+               '<li>What happens when we change our mind halfway?</li>\n'
+               '<li>How long are bugs fixed for free after launch?</li>\n'
+               '</ul>\n'
+               '<p>Our answers: fixed scope and price for the first version, design included, and you own everything from day one. See <a href="../services/web-app-development.html">web app '
+               'development</a> or <a href="../pricing.html">pricing</a>.</p>\n')],
+ 'faq': [('How much does a simple web app cost?',
+          'A simple custom web app, such as a client portal or an internal tool with one or two user roles, usually costs $15,000 to $40,000. With Sorvel it starts at $17,500, including UX, UI '
+          'design and development.'),
+         ('How much does a SaaS MVP cost in 2027?', 'A coded SaaS MVP with accounts and payments usually costs $25,000 to $80,000. A no-code version for testing demand can cost $5,000 to $25,000.'),
+         ('How long does it take to build a web app?',
+          'A simple tool takes 6 to 10 weeks. A SaaS MVP usually takes two to four months. Marketplaces and regulated products take longer because of extra roles, testing and compliance.'),
+         ('Is it cheaper to build a web app with AI tools?',
+          'For a prototype, yes. AI builders can produce a working demo in days. You still need to budget for security, testing and design before real customers use it, which is usually much cheaper '
+          'than building from zero.'),
+         ('What does it cost to maintain a web app?',
+          'Plan about 15 to 20% of the build cost per year for updates and fixes, plus hosting and tools, which often run from $20 to $450 a month for an early product.'),
+         ('Should I build a web app or a mobile app first?',
+          'Start with a web app unless you need phone features such as offline use, Bluetooth or background location. It works on every device, needs no app store review and is quicker to change.')]},
+{'slug': 'shopify-store-cost',
+ 'title': 'How Much Does a Shopify Store Cost in 2027? | Sorvel',
+ 'h1': 'How much does a Shopify store cost in 2027?',
+ 'card': 'Current Shopify plan prices, what design and build really cost, the fees people miss, and a full first-year budget for three kinds of store.',
+ 'desc': 'Shopify store cost in 2027: current plan prices, card fees, themes, apps, design and build ranges, plus a first-year budget for three store sizes.',
+ 'cat': 'E-commerce',
+ 'date': '2026-12-23',
+ 'svc': ('shopify-design', 'Shopify design and development'),
+ 'cover': ('c-shopify-store-cost', 'A store owner checking an online order on a laptop with a parcel in his hand'),
+ 'lead': 'Shopify shows you a price of $29 a month. That is true, and it is also the smallest number in your budget. Here is what a store costs once you add design, apps, card fees and the first '
+         'year of running it.',
+ 'sections': [('sc-short',
+               'The short answer',
+               '\n'
+               '<p>A do-it-yourself Shopify store costs about <b>$400 to $1,100</b> in the first year. A store set up by a professional on a ready theme costs <b>$1,500 to $6,000</b>. A custom '
+               'designed store usually costs <b>$5,000 to $25,000</b>. On top of that, plan for the Shopify subscription (from <b>$29 a month</b>, paid yearly), apps and card fees. At Sorvel, custom '
+               'design and build starts at <b>$4,900</b>.</p>\n'),
+              ('sc-plans',
+               'Shopify plans and fees',
+               '\n'
+               '<p>US prices from the <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">official Shopify pricing page</a>, checked on 23 December 2026:</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Plan</th><th>Paid monthly</th><th>Paid yearly, per month</th><th>Online card rate</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Basic</td><td>$39</td><td>$29</td><td>2.9% + 30¢</td></tr>\n'
+               '<tr><td>Grow</td><td>$105</td><td>$89</td><td>2.7% + 30¢</td></tr>\n'
+               '<tr><td>Advanced</td><td>$399</td><td>$359</td><td>2.5% + 30¢</td></tr>\n'
+               '<tr><td>Plus</td><td>from $2,300</td><td>from $2,300</td><td>from 2.25% + 30¢</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>If you use another payment provider instead of Shopify Payments, Shopify adds its own fee: <b>2% on Basic and 1% on Grow</b>. Prices differ by country, so check the page for '
+               'yours.</p>\n'),
+              ('sc-upgrade',
+               'When does a bigger plan pay for itself?',
+               '\n'
+               '<p>Many shops upgrade too early. Here is the maths on card rates alone, with yearly billing:</p>\n'
+               '<ul>\n'
+               '<li><b>Basic to Grow</b> costs $60 more a month and saves 0.2% per sale. You break even at about <b>$30,000 in online sales a month</b>.</li>\n'
+               '<li><b>Grow to Advanced</b> costs $270 more and saves another 0.2%. You break even at about <b>$135,000 a month</b>.</li>\n'
+               "<li><b>With an outside payment provider</b> the 1% difference in Shopify's fee makes Grow worth it from about <b>$6,000 a month</b>.</li>\n"
+               '</ul>\n'
+               '<p>Below those numbers, upgrade only if you need a feature, such as staff accounts.</p>\n'),
+              ('sc-build',
+               'Design and build cost',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Option</th><th>Typical cost</th><th>Best for</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Free or paid theme, set up yourself</td><td>$0 to $400</td><td>Testing a product</td></tr>\n'
+               '<tr><td>Theme set up by a freelancer</td><td>$1,500 to $6,000</td><td>A small catalogue and a clear brand</td></tr>\n'
+               '<tr><td>Custom design on a custom theme</td><td>$5,000 to $25,000</td><td>Brands that spend on ads or have steady sales</td></tr>\n'
+               '<tr><td>Shopify Plus or headless build</td><td>$25,000 and up</td><td>Large catalogues, several markets, B2B</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>The jump to custom pays off when traffic already comes. If 10,000 people visit each month and 1.5% buy, moving to 2% means 50 more orders a month from the same ad budget. No '
+               'designer can promise that result, but it shows why product pages deserve more of the budget than the home page.</p>\n'
+               '<p>What a good store needs on each page is covered in our <a href="../blog/shopify-store-design.html">Shopify store design guide</a>.</p>\n'),
+              ('sc-hidden',
+               'Costs people forget',
+               '\n'
+               '<ul>\n'
+               '<li><b>Apps.</b> Reviews, subscriptions, bundles and email often add $50 to $300 a month. They are the most common reason a "cheap" store becomes expensive.</li>\n'
+               '<li><b>Card fees.</b> On a $50 order, Basic takes $1.75. At 200 orders a month that is $350.</li>\n'
+               '<li><b>Product photos.</b> Weak photos lose more sales than a weak layout.</li>\n'
+               '<li><b>Moving an old store.</b> Products, customers and redirects need care, or you lose search rankings.</li>\n'
+               '<li><b>Returns and shipping.</b> Not a website cost, but it belongs in the same spreadsheet.</li>\n'
+               '</ul>\n'
+               '[[cta]]\n'),
+              ('sc-year',
+               'First-year budget for three stores',
+               '\n'
+               '<p>Subscription on yearly billing, before card fees, ads and stock:</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Item</th><th>Testing an idea</th><th>Small brand</th><th>Growing brand</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Design and build</td><td>$0 to $400</td><td>$1,500 to $6,000</td><td>$5,000 to $25,000</td></tr>\n'
+               '<tr><td>Shopify plan</td><td>$348</td><td>$348</td><td>$1,068</td></tr>\n'
+               '<tr><td>Apps</td><td>$0 to $300</td><td>$600 to $1,800</td><td>$1,800 to $3,600</td></tr>\n'
+               '<tr><td>Domain</td><td>about $15</td><td>about $15</td><td>about $15</td></tr>\n'
+               '<tr><td><b>First year</b></td><td><b>about $400 to $1,100</b></td><td><b>about $2,500 to $8,200</b></td><td><b>about $7,900 to $29,700</b></td></tr>\n'
+               '</tbody></table></div>\n'),
+              ('sc-save',
+               'How to spend less without hurting sales',
+               '\n'
+               '<ol>\n'
+               '<li><b>Launch with your best 10 to 20 products.</b> Photos and descriptions for 300 items will delay you by months.</li>\n'
+               '<li><b>Count your apps every quarter.</b> Many stores pay for apps that a theme section can replace.</li>\n'
+               '<li><b>Put design money into the product page and cart.</b> That is where people decide.</li>\n'
+               '<li><b>Stay on Basic</b> until the maths above says otherwise.</li>\n'
+               '<li><b>Ask for a store your team can edit.</b> Paying a developer to change a banner adds up quickly.</li>\n'
+               '</ol>\n'),
+              ('sc-sorvel',
+               'What Sorvel charges',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Work</th><th>Price</th><th>Time</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Store design in Figma only</td><td>from $2,900</td><td>2 to 3 weeks</td></tr>\n'
+               '<tr><td>Design and custom theme build</td><td>from $4,900</td><td>3 to 5 weeks</td></tr>\n'
+               '<tr><td>Large catalogue or custom features</td><td>from $9,900</td><td>6 to 10 weeks</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>You get the price in writing before any work starts. See <a href="../services/shopify-design.html">Shopify design and development</a>, or a store we worked on: <a '
+               'href="https://mutmachbuch.com" target="_blank" rel="noopener">mutmachbuch.com</a>.</p>\n')],
+ 'faq': [('How much does Shopify cost per month in 2027?',
+          'In the US, Basic costs $39 a month or $29 when paid yearly, Grow costs $105 or $89, and Advanced costs $399 or $359. Shopify Plus starts at $2,300 a month. Prices were checked in December '
+          '2026 and differ by country.'),
+         ('How much does it cost to have a Shopify store built?',
+          'A professional setup on a ready theme usually costs $1,500 to $6,000. A custom designed store usually costs $5,000 to $25,000. With Sorvel, custom design and build starts at $4,900.'),
+         ('Does Shopify take a percentage of sales?',
+          'You pay a card rate on each order, from 2.9% + 30 cents on Basic with Shopify Payments in the US. If you use another payment provider, Shopify adds a fee of 2% on Basic and 1% on Grow.'),
+         ('Do I need a custom Shopify theme?',
+          'Not at the start. A ready theme is fine for testing a product. A custom theme makes sense when you already get traffic, spend on ads, or your brand looks like every other store in the '
+          'niche.'),
+         ('How long does it take to build a Shopify store?',
+          'A theme setup takes one to three weeks. Custom design and build usually takes three to six weeks, and large catalogues or custom features take six to ten weeks.'),
+         ('Is Shopify cheaper than WooCommerce?',
+          'WooCommerce itself is free, but you pay for hosting, plugins, security and updates. Shopify includes hosting and security in the plan. For most small teams the total is similar, and '
+          'Shopify takes less time to look after.')]},
 ]

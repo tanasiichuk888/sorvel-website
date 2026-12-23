@@ -261,8 +261,8 @@ def process(path):
     # service pages: "From the blog" cards above the related links
     GUIDES = {"services/migrations.html": [25, 0], "services/wordpress-to-webflow-migration.html": [1, 0], "services/webflow-agency.html": [29, 19],
               "services/saas-website-design.html": [2, 3], "services/websites.html": [30, 8], "pricing.html": [30, 5],
-              "services/seo-aeo.html": [26, 9], "services/shopify-design.html": [15, 8], "services/framer-agency.html": [3, 14], "services/wordpress-development.html": [4, 7],
-              "services/cro.html": [13, 8], "services/ux-audit.html": [8, 13], "services/nextjs-development.html": [4, 2], "services/web-app-development.html": [2, 9]}
+              "services/seo-aeo.html": [26, 9], "services/shopify-design.html": [34, 15], "services/ai-mvp-cleanup.html": [32, 33], "services/mobile-app-development.html": [33, 32], "services/framer-agency.html": [3, 14], "services/wordpress-development.html": [4, 7],
+              "services/cro.html": [13, 8], "services/ux-audit.html": [8, 13], "services/nextjs-development.html": [33, 4], "services/web-app-development.html": [33, 32]}
     if rel in GUIDES and 'class="sec blog-rel"' not in s:
         def _img(b):
             n, alt = b["cover"]
