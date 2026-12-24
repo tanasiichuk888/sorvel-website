@@ -16,22 +16,46 @@ ROLES = [
  ("shop", "Shopify design", "Store UX and product pages designed to sell.", "Shopify"),
 ]
 
+# real work shown on each card + the tool layer that floats in front of it
+WORK = {"ui": "helix", "webflow": "9-intelligence", "framer": "135-machine", "wp": "entech", "shop": "college-classics"}
+LAYER = {
+ "ui": '<div class="orl orl--ui"><p>Button<i></i></p><p>Card<i></i></p><p class="on">Chart<i></i></p></div><div class="orl orl--cur"><svg viewBox="0 0 20 20"><path d="M3 2l13 6.5-5.6 1.6L8 16 3 2z"/></svg><span>Design</span></div>',
+ "brand": '<div class="orl orl--pal"><i></i><i></i><i></i><i></i></div>',
+ "webflow": '<div class="orl orl--nav"><p>Body</p><p class="a">Hero</p><p class="b">Heading</p><p class="b on">Button</p><p class="a">CMS list</p></div>',
+ "framer": '<div class="orl orl--ease"><svg viewBox="0 0 120 80"><path d="M10 70H110M10 10H110" stroke-dasharray="3 4" opacity=".35"/><path d="M10 70C60 70 50 10 110 10"/></svg><i></i><span>Spring</span></div>',
+ "wp": '<div class="orl orl--blk"><b>+</b><p>Heading</p><p class="on">Image</p><p>Button</p></div>',
+ "shop": '<div class="orl orl--cart"><span>Added to cart</span><b>1</b></div>',
+}
 def crew(indent="        ", p=""):
-    tiles = "\n".join(
-        f'{indent}    <article class="crew__tile" data-reveal style="--d:{.05 + i*.05:.2f}s"><div class="crew__vis">{VIS[k]}</div>'
-        f'<div class="crew__txt"><span class="crew__n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p><em>{tag}</em></div></article>'
-        for i, (k, t, d, tag) in enumerate(ROLES))
-    return f'''{indent}<div class="crew">
-{indent}  <article class="crew__lead" data-reveal>
-{indent}    <div class="crew__ph"><i class="crew__ring r1"></i><i class="crew__ring r2"><b></b></i><i class="crew__ring r3"><b></b></i><img class="crew__av" src="{p}img/team/mykola.webp" width="211" height="211" alt="Mykola Tanasiichuk" loading="lazy" decoding="async"><span class="crew__badge"><i></i>Founder</span></div>
-{indent}    <div class="crew__who"><h3>Mykola Tanasiichuk</h3><p>Founder · Design lead</p></div>
-{indent}    <blockquote>"I lead every project from the first brief to launch, and bring in the right senior specialist for each part of the build."</blockquote>
-{indent}    <div class="crew__tools"><span>Figma</span><span>Webflow</span><span>Framer</span><span>WordPress</span><span>Shopify</span></div>
-{indent}  </article>
-{indent}  <div class="crew__grid">
-{tiles}
+    n = len(ROLES); cards = []; texts = []; tabs = []
+    for i, (k, t, d, tag) in enumerate(ROLES):
+        scr = f'<img src="{p}img/p/{WORK[k]}-m.webp?v=2" alt="" loading="lazy" decoding="async" width="960" height="600" draggable="false">' if k in WORK else '<div class="orb-b"><span class="t1"><i></i></span><span class="t2">Aa</span><span class="t3"></span><span class="t4">Grid<br>Type<br>Colour</span></div>'
+        cards.append(f'<div class="orc" data-k="{k}"><div class="orc__s">{scr}</div>{LAYER[k]}</div>')
+        texts.append(f'<article class="ort{" is-on" if not i else ""}"><p class="ort__k">{tag}</p><h3>{t}</h3><p>{d}</p></article>')
+        tabs.append(f'<button type="button"{" class=is-on aria-pressed=true" if not i else " aria-pressed=false"}><span>{t}</span><i aria-hidden="true"></i></button>')
+    J = "\n".join
+    return f'''{indent}<div class="orb" data-orbit>
+{indent}  <div class="orb__stage">
+{indent}    <canvas aria-hidden="true"></canvas>
+{indent}    <div class="orb__me"><i class="orb__disc"></i><img src="{p}img/team/mykola-cut.webp" width="844" height="844" alt="Mykola Tanasiichuk, founder of Sorvel" loading="lazy" decoding="async" draggable="false"></div>
+{indent}    <div class="orb__cards" aria-hidden="true">
+{J(indent + "      " + c for c in cards)}
+{indent}    </div>
 {indent}  </div>
+{indent}  <div class="orb__info">
+{indent}    <div class="orb__who"><h3>Mykola Tanasiichuk</h3><p>Founder · Design lead</p><blockquote>"I lead every project from the first brief to launch, and bring in the right senior specialist for each part of the build."</blockquote></div>
+{indent}    <div class="orb__txt">
+{J(indent + "      " + c for c in texts)}
+{indent}    </div>
+{indent}  </div>
+{indent}  <div class="orb__tabs" role="group" aria-label="What the team does">{"".join(tabs)}</div>
 {indent}</div>'''
+
+def home_crew(root):
+    import re
+    f = root + "index.html"; s = open(f).read()
+    s, k = re.subn(r'        <div class="(?:crew|orb)"(?: data-orbit)?>.*?(?=\n        <div class="sec__more")', lambda m: crew(), s, count=1, flags=re.S)
+    assert k == 1; open(f, "w").write(s)
 
 SIGN = '<svg class="sign" viewBox="0 0 220 60" aria-label="Mykola"><path d="M6 44c10-22 18-34 22-30s-6 30-2 30 14-30 18-30-4 26 0 28 10-16 16-16-2 14 4 14 8-12 12-12-2 10 2 10c6 0 10-18 16-18s-6 20-2 20c6 0 12-26 18-26s-8 28-2 28c5 0 9-10 14-10s-2 8 2 8 10-6 16-6 20-2 30-4"/></svg>'
 

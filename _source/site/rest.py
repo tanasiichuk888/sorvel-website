@@ -74,7 +74,9 @@ def about():
 {note_html}
 '''
     body += cta(p)
-    page("about.html", "About | Sorvel Studio", "Sorvel is a senior web design and development studio led by Mykola Tanasiichuk: 11+ years, 600+ projects, clients in every industry.", "about", body, p)
+    page("about.html", "About | Sorvel Studio", "Sorvel is a senior web design and development studio led by Mykola Tanasiichuk: 11+ years, 600+ projects, clients in every industry.", "about", body, p, extra_js=("pages", "fx", "svc", "scenes", "orbit"))
+    f = ROOT + "about.html"; s = open(f).read()
+    open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/orbit.css" />\n</head>', 1))
 
 # ---------------- REVIEWS ----------------
 def reviews():

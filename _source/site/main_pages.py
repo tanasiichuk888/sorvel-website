@@ -426,5 +426,5 @@ def contact():
     page("contact.html", "Start a project | Sorvel Studio", "Send a short brief and get a written plan, timeline and fixed price within 24 hours. Email, Telegram or the form. No sales calls.", "contact", body, p)
 
 if __name__ == "__main__":
-    work(); home_ring(); process(); contact()
+    work(); home_ring(); __import__('crew').home_crew(ROOT); process(); contact()
     import pricing as _p; _p.pricing()
