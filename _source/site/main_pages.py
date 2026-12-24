@@ -1,68 +1,108 @@
 import sys; sys.path.insert(0, "SOURCE_DIR/site")
 from common import *
-import scenes
+import scenes, re
 
 # ======================= WORK =======================
-WALL = [
-    [("ci-isac/hero.webp", "CI-ISAC Australia", "Cyber security", "ci-isac"), ("valhalla/hero.webp", "Valhalla Capital", "Fintech", "valhalla-capital"), ("college-classics/colours.webp", "College Classics", "Shopify", "college-classics"),
-     ("varsity-city/segments.webp", "Varsity City", "Shopify", "varsity-city"), ("serverscamp/panel.webp", "ServersCamp", "Product UI", "serverscamp"), ("waveads/who.webp", "AdVoyage", "Framer", "waveads"), ("vibz/hero.webp", "Vibz", "Figma", "vibz"), ("vibz/hero.webp", "Vibz", "Figma", "vibz"), ("arlowe-baxter/dashboard.webp", "Arlowe Baxter", "Webflow", "arlowe-baxter")],
-    [("college-classics/hero.webp", "College Classics", "Shopify", "college-classics"), ("awswrap/calculator.webp", "AWS Wrap", "WordPress", "awswrap"), ("alma-secret/bestsellers.webp", "Alma Secret", "Shopify", "alma-secret"),
-     ("waveads/hero.webp", "AdVoyage", "Framer", "waveads"), ("ci-isac/pillars.webp", "CI-ISAC Australia", "Webflow", "ci-isac"), ("varsity-city/hero.webp", "Varsity City", "Apparel", "varsity-city"), ("salinas/hero.webp", "Salinas Defense", "Landing page", "salinas-defense"), ("valhalla/fund.webp", "Valhalla Capital", "Webflow", "valhalla-capital")],
-    [("serverscamp/hero.webp", "ServersCamp", "Cloud", "serverscamp"), ("arlowe-baxter/hero.webp", "Arlowe Baxter", "Property tech", "arlowe-baxter"), ("alma-secret/signature.webp", "Alma Secret", "Beauty", "alma-secret"),
-     ("awswrap/hero.webp", "AWS Wrap", "Automotive", "awswrap"), ("college-classics/why.webp", "College Classics", "Fashion", "college-classics"), ("varsity-city/portfolio.webp", "Varsity City", "Portfolio", "varsity-city"), ("salinas/why.webp", "Salinas Defense", "Legal", "salinas-defense")],
-]
+import json as _json, html as _html
+import portfolio as PF
+_e = lambda x: _html.escape(x, quote=True)
 
-REEL_W = ["valhalla/webinar.webp","arlowe-baxter/services.webp","salinas/about.webp","awswrap/work.webp","college-classics/colours.webp","waveads/who.webp","valhalla/fund.webp","arlowe-baxter/dashboard.webp","salinas/why.webp","awswrap/calculator.webp","college-classics/why.webp"]
-REEL_H = ["skyli","vyra","glitz","fitness-app","dlx-site","mutmachbuch","forma-app","helix","pace-app","visit-pemba","dolphin-pay","bitee-app","vibz","dlx-dashboard","myinstantai","franchise-octopus"]
-REEL = [(f"home/{x}.webp", 720, 450) for x in REEL_H]
+def wk_card(c, p):
+    h3, line = c["name"], c["line"]
+    big = f'{p}img/p/{c["s"]}.webp'
+    href = f'{p}work/{c["case"]}.html' if c["case"] else (c["url"] or big)
+    need = next((PF.NEED[g] for g in c["g"] if g in PF.NEED), "Website")
+    extra = "" if c["case"] else f' data-q data-img="{big}" data-line="{_e(line)}" data-kind="{_e(c["kind"])}" data-text="{_e(c["text"])}" data-url="{c["url"]}" data-need="{need}"' + (' target="_blank" rel="noopener"' if c["url"] else "")
+    see = "Read the case study" if c["case"] else "Quick look"
+    return f'''          <a class="wkc" href="{href}" data-s="{c["s"]}" data-g="{" ".join(c["g"])}"{extra}>
+            <span class="wkc__m"><img src="{p}img/p/{c["s"]}-s.webp" srcset="{p}img/p/{c["s"]}-s.webp 640w, {big} 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 600px" alt="{_e(h3)}: {_e(line)}" loading="lazy" decoding="async" width="640" height="400"><span class="wkc__v" aria-hidden="true">{see}</span></span>
+            <div class="wkc__b"><div><h3>{_e(h3)}</h3><p>{_e(line)}</p></div><span class="wkc__k">{_e(c["kind"])}</span></div>
+          </a>'''
 
 def work():
-    p = ""
-    ORDER_W = ["valhalla-capital", "visit-pemba", "skyli", "ci-isac", "open-select", "mutmachbuch", "serverscamp", "arlowe-baxter", "copliancy", "agentur", "college-classics", "alma-secret", "noir", "wehike",
-               "varsity-city", "vibz", "awswrap", "salinas-defense", "waveads"]
-    cards = [pcard(x, p, kind=1) for x in ORDER_W if x not in HIDDEN]
-    _vis = [x for x in ORDER_W if x not in HIDDEN]; _n = lambda k: sum(k in CASES[x]["kind"] for x in _vis)
-    varsity = f'''          <a class="pcard pcard--cta" href="contact.html" data-kind="all-kinds" data-reveal>
-            <div class="pcta">
-              <p class="eyebrow">Your project</p>
-              <h3>This spot is <span class="accent">yours</span>.</h3>
-              <p class="pcta__lead">Send a short brief. You get a written plan, timeline and fixed price within 24 hours.</p>
-              <span class="pcta__btn">Start a project <span aria-hidden="true">→</span></span>
-              <span class="pcta__ghost" aria-hidden="true"><i></i><i></i><i></i></span>
-            </div>
-          </a>'''
-    body = hero('<span>Work</span>', "Selected work", ["Work that had", 'a <span class="accent">job</span> to do.'],
-                "Every project here started with a business problem: investors who didn't trust the site, engineers who couldn't see the benchmarks, landlords who never reached the form. Here's how each one was solved.",
-                btn_primary("contact.html", "Start a project") + btn_ghost("https://t.me/tanasiychuk8", "Write on Telegram", tg=True), p=p, visual=scenes.wall(p, [[t for t in col if t[3] not in HIDDEN] for col in WALL]))
-    body += f'''
-    <section class="cs-numbers" aria-label="Studio in numbers">
-      <div class="wrap">
-        <div class="cs-bench">
-          <div data-reveal><b><span data-count="600">600</span>+</b><span>Projects shipped</span><em>Websites, products and brands</em></div>
-          <div data-reveal style="--d:.06s"><b><span data-count="11">11</span>+</b><span>Years in design</span><em>Web, product and brand</em></div>
-          <div data-reveal style="--d:.12s"><b><span data-count="5" data-dec="1">5.0</span></b><span>Average client rating</span><em>Across every review we share</em></div>
-          <div data-reveal style="--d:.18s"><b><span data-count="24">24</span>h</b><span>To a written plan</span><em>After you send a brief</em></div>
-        </div>
+    p = ""; N = len(PF.P)
+    wall = _json.dumps([dict(s=c["s"], n=c["name"], i=f'img/p/{c["s"]}-s.webp') for c in PF.P], separators=(",", ":"))
+    chips = f'<button type="button" class="is-on" aria-pressed="true" data-f="all">All work<small>{N}</small></button>' + "".join(
+        f'<button type="button" aria-pressed="false" data-f="{k}" data-t="{t}" data-need="{PF.NEED.get(k, "")}">{n.replace("&", "&amp;")}<small>{sum(k in c["g"] for c in PF.P)}</small></button>' for k, n, t in PF.GROUPS)
+    AR = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+    body = f'''    <section class="wl" id="top" data-wall>
+      <canvas aria-hidden="true"></canvas>
+      <div class="wl__sh" aria-hidden="true"></div>
+      <div class="wl__c">
+        <h1 data-intro style="--d:.15s">Work that had a job to do.</h1>
+        <p class="wl__lead" data-intro style="--d:.3s">{N} websites, stores and apps for finance, AI, industry, travel and local business. Find one close to yours.</p>
+        <div class="wl__act" data-intro style="--d:.4s">{btn_primary("contact.html", "Start a project")}{btn_ghost("#projects", "See all projects")}</div>
       </div>
+      <p class="wl__hint" aria-hidden="true">Drag to look around</p>
+      <div class="wl__tip" aria-hidden="true"><span></span></div>
+      <script type="application/json">{wall}</script>
     </section>
 
-    <section class="sec" data-chapter="Projects">
+    <section class="sec" id="projects" data-chapter="Projects">
       <div class="wrap">
-{sec_head("Case studies", 'Real projects, <span class="dim">explained start to finish.</span>', "Each case shows the problem, the decisions we made and what the client walked away with. Filter by the kind of work you need.")}
-        <div class="pcards">
-{chr(10).join(cards)}
-{varsity}
+{sec_head("Projects", 'Find work <span class="dim">in your industry.</span>', "Live websites, online stores, dashboards and apps. Open a case study for the full story, or take a quick look at the design.")}
+        <div class="wkf" role="group" aria-label="Filter projects by industry">{chips}</div>
+        <div class="wkg">
+{chr(10).join(wk_card(c, p) for c in PF.P)}
+          <a class="wkc wkc--cta" href="contact.html"><h3>Your project could be next.</h3><div><p>Send a short brief. You get a written plan, timeline and fixed price within 24 hours.</p><b>Start a project →</b></div></a>
         </div>
+        <div class="wk__more" hidden><button class="btn btn--ghost btn--lg" type="button"><span class="btn__fill" aria-hidden="true"></span><span class="btn__roll"><span data-text="Show all {N} projects">Show all {N} projects</span></span></button></div>
         <div class="pnote" data-reveal><span>Many projects run under NDA, so they never make it to a public page. <b>Need an example in your industry?</b></span><a href="mailto:hello@sorvel.agency?subject=Examples%20in%20my%20industry">Ask for private examples →</a></div>
       </div>
     </section>
 
-    <section class="cs-reel" aria-hidden="true">
-      <div class="cs-reel__track">{"".join(f'<img src="img/{x}" alt="" loading="lazy" width="{w}" height="{h}" decoding="async">' for x, w, h in REEL * 2)}</div>
+    <section class="cs-numbers" aria-label="Studio in numbers">
+      <div class="wrap">
+        <div class="cs-bench">
+          <div data-reveal><b>600+</b><span>Projects shipped</span><em>Websites, products and brands</em></div>
+          <div data-reveal style="--d:.06s"><b>11+</b><span>Years in design</span><em>Web, product and brand</em></div>
+          <div data-reveal style="--d:.12s"><b>5.0</b><span>Average client rating</span><em>Across every review we share</em></div>
+          <div data-reveal style="--d:.18s"><b>24h</b><span>To a written plan</span><em>After you send a brief</em></div>
+        </div>
+      </div>
     </section>
+
+    <dialog class="wkq" id="wkq" aria-labelledby="wkq-t">
+      <div class="wkq__top"><button type="button" class="wkq__p" aria-label="Previous project">{AR % "M16 10H5m4.5-4.5L5 10l4.5 4.5"}</button><button type="button" class="wkq__n" aria-label="Next project">{AR % "M4 10h11m-4.5-4.5L15 10l-4.5 4.5"}</button><button type="button" class="wkq__x" aria-label="Close">{AR % "M5 5l10 10M15 5L5 15"}</button></div>
+      <div class="wkq__img"><img alt="" width="1280" height="720"></div>
+      <div class="wkq__b"><div><p class="wkq__line"></p><h2 id="wkq-t">Project</h2><p class="wkq__text"></p></div>
+        <div class="wkq__act"><a class="btn btn--ghost wkq__live" href="#" target="_blank" rel="noopener"><span class="btn__fill" aria-hidden="true"></span><span class="btn__roll"><span data-text="Visit live site">Visit live site</span></span></a><a class="btn btn--primary wkq__cta" href="contact.html"><span class="btn__roll"><span data-text="Start a similar project">Start a similar project</span></span></a></div></div>
+    </dialog>
 '''
     body += cta(p, "Your project next", "Let's make yours <br>the next case study.")
-    page("work.html", "Work | Sorvel Studio", "Case studies from Sorvel: websites, landing pages and product UI for fintech, SaaS, property tech and local businesses.", "work", body, p)
+    page("work.html", "Work | Sorvel Studio", f"{N} websites, online stores, dashboards and apps by Sorvel, for finance, SaaS, AI, industry, travel and local business.", "work", body, p, extra_js=("pages", "fx", "svc", "scenes", "ring", "work"))
+    f = ROOT + "work.html"; s = open(f).read()
+    open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/work.css" />\n</head>', 1))
+
+def home_ring():
+    """Recent launches on the home page: scroll-driven 3D strip (js/ring.js)."""
+    by = {c["s"]: c for c in PF.P}; items = []
+    for i, s in enumerate(PF.HOME):
+        c = by[s]; href = f'work/{c["case"]}.html' if c["case"] else c["url"]
+        t = c["text"] or PF.CASE_TEXT[s]; go = "Read the case study" if c["case"] else "Visit live site"
+        ext = "" if c["case"] else ' target="_blank" rel="noopener"'
+        items.append(f'''            <article class="rgp{" is-on" if not i else ""}" data-img="img/p/{s}.webp" data-href="{href}">
+              <img src="img/p/{s}-s.webp" alt="{_e(c["name"])} website" loading="lazy" decoding="async" width="640" height="400">
+              <div><p class="rgp__k">{_e(c["line"])} · {_e(c["kind"])}</p><h3>{_e(c["name"])}</h3></div>
+              <p class="rgp__t">{_e(t)}</p>
+              <a class="rgp__go" href="{href}"{ext}>{go} <span aria-hidden="true">{"→" if c["case"] else "↗"}</span></a>
+            </article>''')
+    n = len(items); AR = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+    sec = f'''    <section class="sec work rg" id="work-list" data-ring>
+      <div class="rg__pin">
+        <header class="wrap rg__head"><div><p class="eyebrow">Selected work</p><h2 class="h2">Recent launches</h2></div><a class="rg__all" href="work.html">See all {len(PF.P)} projects <span aria-hidden="true">→</span></a></header>
+        <div class="rg__stage"><canvas aria-hidden="true"></canvas><a class="rg__hit" href="work.html" tabindex="-1" draggable="false" aria-label="Open project"></a></div>
+        <div class="wrap rg__foot">
+          <div class="rg__list">
+{chr(10).join(items)}
+          </div>
+          <div class="rg__ctl"><span class="rg__num"><b>01</b> / {n:02d}</span><span class="rg__bar" aria-hidden="true"><i></i></span><button type="button" class="rg__prev" aria-label="Previous project">{AR % "M16 10H5m4.5-4.5L5 10l4.5 4.5"}</button><button type="button" class="rg__next" aria-label="Next project">{AR % "M4 10h11m-4.5-4.5L15 10l-4.5 4.5"}</button></div>
+        </div>
+      </div>
+    </section>'''
+    f = ROOT + "index.html"; s = open(f).read()
+    s = re.sub(r'    <section class="sec work[^"]*" id="work-list".*?</section>', lambda m: sec, s, count=1, flags=re.S)
+    open(f, "w").write(s)
 
 # ======================= PRICING =======================
 def plan(tag, name, desc, price_small, price, unit, meta, items, cta_label, cta_href, note="", hero=False, badge=""):
@@ -386,5 +426,5 @@ def contact():
     page("contact.html", "Start a project | Sorvel Studio", "Send a short brief and get a written plan, timeline and fixed price within 24 hours. Email, Telegram or the form. No sales calls.", "contact", body, p)
 
 if __name__ == "__main__":
-    work(); process(); contact()
+    work(); home_ring(); process(); contact()
     import pricing as _p; _p.pricing()
