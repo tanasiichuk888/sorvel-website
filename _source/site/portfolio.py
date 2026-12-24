@@ -38,7 +38,6 @@ P = [
   c("varsity-city", "Varsity City", "Custom apparel, UK", "shop", "Shopify"),
   q("bitee-app", "Bitee", "Food ordering app", "app life", "Mobile app design", "A food app where the photos sell the meal and checkout takes a few taps."),
   c("noir", "NOIR Properties", "Real estate, Spain", "life pro", "Website design"),
-  q("gameday-grip", "Gameday Grip", "Football grip socks, UK", "shop", "Shopify", "A Shopify store for football grip socks. The product in use, the benefits in five short lines and a direct route to the shop.", "https://gamedaygrip.com"),
   q("jbog", "JBOG Solutions", "Business process consulting", "pro", "Framer landing page", "A landing page for a process consultant. An animated workflow shows what the service does before the copy explains it.", "https://warmhearted-requests-096244.framer.app"),
   c("waveads", "AdVoyage", "Boat advertising, Miami", "pro life", "Figma + Framer"),
   q("fitness-app", "Fitness app", "Workouts and progress", "app life", "Mobile app design", "A dark workout app with daily activity, training plans and progress in one place."),
