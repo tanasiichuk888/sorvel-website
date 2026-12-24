@@ -14,7 +14,7 @@
   const FS = `precision highp float;varying vec2 u;varying float vy;uniform sampler2D t;uniform vec2 S;uniform float D,AL,RAD,SH,FL,E;
   void main(){vec2 p=(u-.5)*S,q=abs(p)-S*.5+RAD;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-RAD;
   float aa=E;float m=1.-smoothstep(-aa,aa*.2,d);if(m<.003)discard;
-  vec3 c=texture2D(t,u).rgb;if(SH>.0002){c.r=texture2D(t,u+vec2(SH,0.)).r;c.b=texture2D(t,u-vec2(SH,0.)).b;}
+  vec3 c=texture2D(t,u,-.45).rgb;if(SH>.0002){c.r=texture2D(t,u+vec2(SH,0.),-.45).r;c.b=texture2D(t,u-vec2(SH,0.),-.45).b;}
   float line=smoothstep(-aa*2.6,-aa*.8,d);c=mix(c,vec3(1.),line*.16);c*=D;
   float al=m*AL;if(FL<0.)al*=pow(clamp(1.-vy*1.9,0.,1.),1.6);gl_FragColor=vec4(c*al,al);}`;
 
@@ -156,14 +156,13 @@
 
   /* ---------- work page: a wall of projects all around ---------- */
   document.querySelectorAll("[data-wall]").forEach((sec) => {
-    const cv = sec.querySelector("canvas"), tip = sec.querySelector(".wl__tip"), g = renderer(cv, 1.75); if (!g) return;
+    const cv = sec.querySelector("canvas"), tip = sec.querySelector(".wl__tip"), g = renderer(cv, 2); if (!g) return;
     const phone = innerWidth < 760, ROWS = phone ? 6 : 4, COLS = phone ? 7 : 12, all = JSON.parse(sec.querySelector("script[type='application/json']").textContent);
     const T = all.map(() => ({ tex: null, al: 0 })), cell = [], lift = [];
     for (let r = 0, n = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++, n++) { cell.push({ r, c, k: n % all.length }); lift.push(0); }
     sec.classList.add("is-gl");
     let spin = 0, sv = 0, auto = 0, mx = 0, my = 0, cx = 0, cy = 0, px = -1, py = -1, hov = -1, t0 = 0, quads = [], drag = null, moved = false;
-    const queue = () => { let i = 0; const need = Math.min(all.length, cell.length); const next = () => { if (i >= need) return; const k = i++; load(all[k].i, (im) => {
-        if (phone) { const c = document.createElement("canvas"); c.width = 448; c.height = 280; c.getContext("2d").drawImage(im, 0, 0, 448, 280); im = c; }
+    const queue = () => { let i = 0; const need = Math.min(all.length, cell.length); const next = () => { if (i >= need) return; const k = i++; load(phone ? all[k].i.replace("-m.webp", "-s.webp") : all[k].i, (im) => {
         T[k].tex = g.tex(im); if (RM) once(); next(); }); }; for (let j = 0; j < 6; j++) next(); };
     document.readyState === "complete" ? queue() : addEventListener("load", queue);
     g.size(); new ResizeObserver(() => { g.size(); if (RM) once(); }).observe(sec);

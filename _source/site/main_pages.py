@@ -9,19 +9,19 @@ _e = lambda x: _html.escape(x, quote=True)
 
 def wk_card(c, p):
     h3, line = c["name"], c["line"]
-    big = f'{p}img/p/{c["s"]}.webp'
+    big = f'{p}img/p/{c["s"]}.webp?v=2'
     href = f'{p}work/{c["case"]}.html' if c["case"] else (c["url"] or big)
     need = next((PF.NEED[g] for g in c["g"] if g in PF.NEED), "Website")
     extra = "" if c["case"] else f' data-q data-img="{big}" data-line="{_e(line)}" data-kind="{_e(c["kind"])}" data-text="{_e(c["text"])}" data-url="{c["url"]}" data-need="{need}"' + (' target="_blank" rel="noopener"' if c["url"] else "")
     see = "Read the case study" if c["case"] else "Quick look"
     return f'''          <a class="wkc" href="{href}" data-s="{c["s"]}" data-g="{" ".join(c["g"])}"{extra}>
-            <span class="wkc__m"><img src="{p}img/p/{c["s"]}-s.webp" srcset="{p}img/p/{c["s"]}-s.webp 640w, {big} 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 600px" alt="{_e(h3)}: {_e(line)}" loading="lazy" decoding="async" width="640" height="400"><span class="wkc__v" aria-hidden="true">{see}</span></span>
+            <span class="wkc__m"><img src="{p}img/p/{c["s"]}-m.webp?v=2" srcset="{p}img/p/{c["s"]}-s.webp?v=2 640w, {p}img/p/{c["s"]}-m.webp?v=2 960w, {big} 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 600px" alt="{_e(h3)}: {_e(line)}" loading="lazy" decoding="async" width="640" height="400"><span class="wkc__v" aria-hidden="true">{see}</span></span>
             <div class="wkc__b"><div><h3>{_e(h3)}</h3><p>{_e(line)}</p></div><span class="wkc__k">{_e(c["kind"])}</span></div>
           </a>'''
 
 def work():
     p = ""; N = len(PF.P)
-    wall = _json.dumps([dict(s=c["s"], n=c["name"], i=f'img/p/{c["s"]}-s.webp') for c in PF.P], separators=(",", ":"))
+    wall = _json.dumps([dict(s=c["s"], n=c["name"], i=f'img/p/{c["s"]}-m.webp?v=2') for c in PF.P], separators=(",", ":"))
     chips = f'<button type="button" class="is-on" aria-pressed="true" data-f="all">All work<small>{N}</small></button>' + "".join(
         f'<button type="button" aria-pressed="false" data-f="{k}" data-t="{t}" data-need="{PF.NEED.get(k, "")}">{n.replace("&", "&amp;")}<small>{sum(k in c["g"] for c in PF.P)}</small></button>' for k, n, t in PF.GROUPS)
     AR = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
@@ -81,8 +81,8 @@ def home_ring():
         c = by[s]; href = f'work/{c["case"]}.html' if c["case"] else c["url"]
         t = c["text"] or PF.CASE_TEXT[s]; go = "Read the case study" if c["case"] else "Visit live site"
         ext = "" if c["case"] else ' target="_blank" rel="noopener"'
-        items.append(f'''            <article class="rgp{" is-on" if not i else ""}" data-img="img/p/{s}.webp" data-href="{href}">
-              <img src="img/p/{s}-s.webp" alt="{_e(c["name"])} website" loading="lazy" decoding="async" width="640" height="400">
+        items.append(f'''            <article class="rgp{" is-on" if not i else ""}" data-img="img/p/{s}.webp?v=2" data-href="{href}">
+              <img src="img/p/{s}-m.webp?v=2" alt="{_e(c["name"])} website" loading="lazy" decoding="async" width="640" height="400">
               <div><p class="rgp__k">{_e(c["line"])} · {_e(c["kind"])}</p><h3>{_e(c["name"])}</h3></div>
               <p class="rgp__t">{_e(t)}</p>
               <a class="rgp__go" href="{href}"{ext}>{go} <span aria-hidden="true">{"→" if c["case"] else "↗"}</span></a>
