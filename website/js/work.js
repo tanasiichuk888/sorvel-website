@@ -53,5 +53,6 @@
   dlg.addEventListener("click", (e) => { if (e.target === dlg) shut(); });
   dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
   cards.forEach((c) => c.dataset.q !== undefined && c.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); look(c); }));
+  if (location.hash.length > 1) { const c = cards.find((x) => x.dataset.s === location.hash.slice(1) && x.dataset.q !== undefined); if (c) look(c); }
   document.addEventListener("work:open", (e) => { const c = cards.find((x) => x.dataset.s === e.detail); if (!c) return; if (c.dataset.q !== undefined) look(c); else location.href = c.href; });
 })();

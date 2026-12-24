@@ -30,7 +30,6 @@
 .is-gl .is-drag .rg__hit { pointer-events: none; }
 .is-gl .rg__hit:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .is-gl .rg__foot { position: relative; z-index: 3; margin-top: auto; padding-bottom: clamp(24px, 4.5vh, 44px); pointer-events: none; }
-.is-gl .rg__foot::before { content: ""; position: absolute; z-index: -1; inset: -60px -50vw 0; background: linear-gradient(transparent, rgba(5,5,5,.9) 40%, #050505); }
 .is-gl .rg__list { display: grid; padding: 0; overflow: visible; }
 .is-gl .rgp { grid-area: 1/1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; column-gap: 40px; align-items: end; min-height: 82px; visibility: hidden; transition: visibility 0s .35s; }
 .is-gl .rgp.is-on { visibility: visible; transition-delay: 0s; pointer-events: auto; }

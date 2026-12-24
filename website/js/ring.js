@@ -148,7 +148,6 @@
           dim: mix(.34, 1, sm), al: T[i].al * (1 - e * .35), rad: phone ? 12 : 16, sh: Math.abs(V) * .0022 * (1 - sm * .3), wave: V * w * .012, aa: 1.3 });
       }
       list.sort((a, b) => Math.abs(b.i - pos) - Math.abs(a.i - pos));
-      if (!phone && e < .6) list.forEach((o) => g.card({ ...o, al: o.al * .2 * (1 - e / .6), flip: (y0 - h / 2 - 10) * 2, sh: 0 }));
       list.forEach((o) => g.card(o));
       quads = list.slice().reverse().map((o) => ({ i: o.i, p: g.quad(o) }));
     });

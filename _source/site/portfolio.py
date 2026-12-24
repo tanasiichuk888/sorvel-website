@@ -6,7 +6,6 @@ def c(s, name, line, g, kind): return dict(s=s, name=name, line=line, g=g.split(
 def q(s, name, line, g, kind, text, url=""): return dict(s=s, name=name, line=line, g=g.split(), kind=kind, text=text, url=url, case="")
 P = [
   c("valhalla-capital", "Valhalla Capital", "Private credit firm", "fin", "Figma + Webflow"),
-  q("manly", "Manly", "Natural body care store, Australia", "shop life", "Shopify", "A Shopify store with a loud, friendly personality. Oversized product shots, one clear offer in the first screen and trust numbers right under it.", "https://www.usemanly.com.au"),
   q("myinstantai", "MyInstantAI", "Prepaid access to AI models", "saas", "Website", "A new kind of product explained in one line: prepaid tokens for the AI models people already know. Partners and supported models are visible without scrolling.", "https://www.myinstantai.com"),
   q("metallkern", "Metallkern", "Industrial laser marking, Austria", "ind", "Website", "A dark, precise website for a laser marking company. The engraved part is the hero, so engineers see the quality before they read a word.", "https://metallkern.at"),
   q("entech", "Entech", "Environmental consultants, Canada", "ind pro", "WordPress", "A redesign for environmental consultants in British Columbia. The landscape sets the tone, and one request button leads to a consultation.", "https://entechconsultants.com"),
@@ -56,4 +55,4 @@ CASE_TEXT = {
   "visit-pemba": "A travel website for Pemba Island, with local stories and ready-made itineraries that lead to a trip inquiry.",
   "skyli": "A pre-launch page for an AI app that finds forgotten subscriptions. The problem in plain words, then the product at work.",
 }
-HOME = ["valhalla-capital", "manly", "myinstantai", "visit-pemba", "metallkern", "skyli", "entech", "magnate"]
+HOME = ["valhalla-capital", "vyra", "visit-pemba", "helix", "entech", "metallkern", "dolphin-pay", "fitness-app"]

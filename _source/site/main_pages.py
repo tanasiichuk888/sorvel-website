@@ -78,19 +78,19 @@ def home_ring():
     """Recent launches on the home page: scroll-driven 3D strip (js/ring.js)."""
     by = {c["s"]: c for c in PF.P}; items = []
     for i, s in enumerate(PF.HOME):
-        c = by[s]; href = f'work/{c["case"]}.html' if c["case"] else c["url"]
-        t = c["text"] or PF.CASE_TEXT[s]; go = "Read the case study" if c["case"] else "Visit live site"
-        ext = "" if c["case"] else ' target="_blank" rel="noopener"'
+        c = by[s]; href = f'work/{c["case"]}.html' if c["case"] else (c["url"] or f'work.html#{s}')
+        t = c["text"] or PF.CASE_TEXT[s]; go = "Read the case study" if c["case"] else "Visit live site" if c["url"] else "See the design"
+        ext = "" if c["case"] or not c["url"] else ' target="_blank" rel="noopener"'
         items.append(f'''            <article class="rgp{" is-on" if not i else ""}" data-img="img/p/{s}.webp?v=2" data-href="{href}">
               <img src="img/p/{s}-m.webp?v=2" alt="{_e(c["name"])} website" loading="lazy" decoding="async" width="640" height="400">
               <div><p class="rgp__k">{_e(c["line"])} · {_e(c["kind"])}</p><h3>{_e(c["name"])}</h3></div>
               <p class="rgp__t">{_e(t)}</p>
-              <a class="rgp__go" href="{href}"{ext}>{go} <span aria-hidden="true">{"→" if c["case"] else "↗"}</span></a>
+              <a class="rgp__go" href="{href}"{ext}>{go} <span aria-hidden="true">{"↗" if c["url"] and not c["case"] else "→"}</span></a>
             </article>''')
     n = len(items); AR = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
     sec = f'''    <section class="sec work rg" id="work-list" data-ring>
       <div class="rg__pin">
-        <header class="wrap rg__head"><div><p class="eyebrow">Selected work</p><h2 class="h2">Recent launches</h2></div><a class="rg__all" href="work.html">See all {len(PF.P)} projects <span aria-hidden="true">→</span></a></header>
+        <header class="wrap rg__head"><div><p class="eyebrow">Selected work</p><h2 class="h2">Our best work</h2></div><a class="rg__all" href="work.html">See all {len(PF.P)} projects <span aria-hidden="true">→</span></a></header>
         <div class="rg__stage"><canvas aria-hidden="true"></canvas><a class="rg__hit" href="work.html" tabindex="-1" draggable="false" aria-label="Open project"></a></div>
         <div class="wrap rg__foot">
           <div class="rg__list">
