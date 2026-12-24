@@ -183,3 +183,19 @@
 
 /* the cursor dot grid is desktop only; on phones its script is not even loaded */
 @media (hover: none), (max-width: 760px) { .hero__dots { display: none; } }
+
+/* phones: solid header that also covers the area behind the status bar (Safari draws the page there) */
+@media (max-width: 1000px) {
+  .nav { background-color: #050505; background-image: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav::after { display: none; }
+  .nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 140px; background: #050505; pointer-events: none; }
+  .menu-open .nav { background-color: transparent; }
+  .menu-open .nav::before { display: none; }
+}
+/* touch: the "hover" colours stay on after a tap, so keep outline buttons white-on-dark */
+@media (hover: none) {
+  .btn--ghost:hover, .legal__body a.btn--ghost:hover { color: var(--text); border-color: rgba(255,255,255,.32); }
+  .btn--ghost:hover .btn__fill { transform: scale(0); }
+  .btn--ghost:hover .btn__roll > span { transform: none; }
+  .btn--ghost:active { background: rgba(255,255,255,.14); color: var(--text); }
+}
