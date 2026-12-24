@@ -219,25 +219,6 @@
 
   /* counters: the real numbers live in the HTML, no count-up, so every crawler and visitor reads them right */
 
-  /* ---------- services: list drives the preview ---------- */
-  const items = [...document.querySelectorAll(".svc__item")], vis = [...document.querySelectorAll(".svc > .svc__stage .vis")];
-  const narrowMQ = matchMedia("(max-width: 1000px)");
-  /* desktop: one open row drives the big preview. phones: rows open and close on their own,
-     each with its own preview inside, so nothing above the tapped row ever moves */
-  const setSvc = (n) => {
-    items.forEach((it, i) => { it.classList.toggle("is-active", i === n); it.querySelector(".svc__btn").setAttribute("aria-expanded", String(i === n)); });
-    vis.forEach((v, i) => v.classList.toggle("is-on", i === n));
-    setTimeout(measure, 50);
-  };
-  items.forEach((it, i) => {
-    const b = it.querySelector(".svc__btn");
-    b.addEventListener("click", () => {
-      if (narrowMQ.matches) { const open = !it.classList.contains("is-active"); it.classList.toggle("is-active", open); b.setAttribute("aria-expanded", String(open)); }
-      else setSvc(i);
-    });
-    if (matchMedia("(hover: hover) and (min-width: 1001px)").matches) it.addEventListener("pointerenter", () => setSvc(i));
-  });
-
   /* ---------- FAQ: smooth open and close ---------- */
   document.querySelectorAll(".acc__item").forEach((d) => {
     const sum = d.querySelector("summary"), body = d.querySelector(".acc__a");
