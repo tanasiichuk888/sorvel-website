@@ -19,7 +19,7 @@ import { DurableObject } from "cloudflare:workers";
 import DASHBOARD from "./scoreboard.html";
 
 const HOST = "sorvel.agency";
-const EVENT_TYPES = new Set(["brief_start", "brief", "telegram", "whatsapp", "email", "view", "scroll", "click", "time", "field", "form_seen"]);
+const EVENT_TYPES = new Set(["brief_start", "brief", "audit", "telegram", "whatsapp", "email", "view", "scroll", "click", "time", "field", "form_seen"]);
 const HOT = 6;  // visit score that counts as a hot lead (and triggers a Telegram alert)
 const TARGET = new Set(["United States", "United Kingdom", "Canada", "Australia", "Ireland", "Germany", "Netherlands", "Switzerland",
   "Sweden", "Norway", "Denmark", "France", "Belgium", "Austria", "Finland", "Spain", "Italy", "Israel", "United Arab Emirates", "Singapore", "New Zealand"]);
@@ -105,12 +105,13 @@ function visits(ev) {
   const S = new Map();
   for (const e of ev) {
     let x = S.get(e.i);
-    if (!x) S.set(e.i, x = { i: e.i, start: e.ts, end: e.ts, s: e.s, c: e.c, l: e.l, dv: "", ct: "", org: "", pages: [], secs: 0, brief: 0, start_b: 0, contact: 0, seen: 0, fields: [], clicks: [] });
+    if (!x) S.set(e.i, x = { i: e.i, start: e.ts, end: e.ts, s: e.s, c: e.c, l: e.l, dv: "", ct: "", org: "", pages: [], secs: 0, brief: 0, audit: 0, start_b: 0, contact: 0, seen: 0, fields: [], clicks: [] });
     x.end = e.ts;
     if (e.t === "view") { x.pages.push({ p: e.p, ts: e.ts, secs: 0, depth: 0 }); if (!x.dv && e.dv) { x.dv = e.dv; x.ct = e.ct || ""; x.org = e.org || ""; } }
     if (e.t === "time") { x.secs += e.v || 0; const pg = [...x.pages].reverse().find((q) => q.p === e.p); if (pg) pg.secs += e.v || 0; }
     if (e.t === "scroll") { const pg = [...x.pages].reverse().find((q) => q.p === e.p); if (pg) pg.depth = Math.max(pg.depth, +e.k || 0); }
     if (e.t === "brief") x.brief = 1;
+    if (e.t === "audit") x.audit = 1;
     if (e.t === "brief_start") x.start_b = 1;
     if (e.t === "form_seen") x.seen = 1;
     if (e.t === "field" && e.k) { x.fields = x.fields.filter((f) => f !== e.k); x.fields.push(e.k); }
@@ -136,6 +137,7 @@ function score(x) {
   if (x.start_b) n += 5;
   if (x.contact) n += 5;
   if (x.brief) n += 10;
+  if (x.audit) n += 10;
   return n;
 }
 
@@ -222,6 +224,7 @@ export class LeadStore extends DurableObject {
       ["Opened pricing", f((x) => x.pages.some((q) => /^\/pricing/.test(q.p)))],
       ["Started a brief", f((x) => x.start_b)],
       ["Sent a brief", f((x) => x.brief)],
+      ["Asked for a mini-audit", f((x) => x.audit)],
       ["Clicked WhatsApp, Telegram or email", f((x) => x.contact)],
     ].map(([k, v]) => ({ k, v }));
     const P = new Map();
@@ -249,7 +252,7 @@ export class LeadStore extends DurableObject {
     const AI = [["chatgpt", /chatgpt|openai/], ["Claude", /claude/], ["Perplexity", /perplexity/], ["Gemini", /gemini|bard/], ["Copilot", /copilot|bing\.com\/chat/], ["Other AI", /you\.com|phind|grok|deepseek|meta\.ai|mistral/]];
     const aiOf = (src) => { for (const [n, re] of AI) if (re.test(src || "")) return n === "chatgpt" ? "ChatGPT" : n; return ""; };
     const aiSess = sess.filter((x) => aiOf(x.s));
-    const ai = { visits: aiSess.length, hot: aiSess.filter((x) => x.score >= HOT).length, leads: aiSess.filter((x) => x.brief || x.contact || x.start_b).length,
+    const ai = { visits: aiSess.length, hot: aiSess.filter((x) => x.score >= HOT).length, leads: aiSess.filter((x) => x.brief || x.audit || x.contact || x.start_b).length,
       by: top(count((x) => aiOf(x.s)), 6), pages: top(count((x) => aiOf(x.s) ? x.pages[0].p : ""), 6) };
     const orgs = top(count((x) => x.org), 10);
     // where people drop off: the brief form, step by step
@@ -259,7 +262,7 @@ export class LeadStore extends DurableObject {
     const qual = (key) => {
       const m = new Map();
       for (const x of sess) { const k = key(x); let r = m.get(k); if (!r) m.set(k, r = { k, visits: 0, hot: 0, leads: 0, bounce: 0 });
-        r.visits++; if (x.score >= HOT) r.hot++; if (x.brief || x.contact || x.start_b) r.leads++; if (x.pages.length === 1 && x.secs < 10) r.bounce++; }
+        r.visits++; if (x.score >= HOT) r.hot++; if (x.brief || x.audit || x.contact || x.start_b) r.leads++; if (x.pages.length === 1 && x.secs < 10) r.bounce++; }
       return [...m.values()].sort((p, q) => q.visits - p.visits).slice(0, 10);
     };
     const sources = qual((x) => x.s || "direct");
@@ -271,7 +274,7 @@ export class LeadStore extends DurableObject {
     for (const x of sess) { const parts = Object.fromEntries(fmtW.formatToParts(new Date(x.start)).map((p) => [p.type, p.value])); const d = DAYS.indexOf(parts.weekday); if (d >= 0) heat[d][+parts.hour % 24]++; }
     const hot = f((x) => x.score >= HOT), warm = f((x) => x.score >= 3 && x.score < HOT);
     const recent = sess.slice().sort((x, y) => y.start - x.start).slice(0, 60)
-      .map((x) => ({ at: x.start, s: x.s, c: x.c, ct: x.ct, org: x.org, dv: x.dv, score: x.score, secs: x.secs, brief: x.brief, started: x.start_b, contact: x.contact,
+      .map((x) => ({ at: x.start, s: x.s, c: x.c, ct: x.ct, org: x.org, dv: x.dv, score: x.score, secs: x.secs, brief: x.brief, audit: x.audit, started: x.start_b, contact: x.contact,
         pages: x.pages.slice(0, 30).map((q) => ({ p: q.p, secs: q.secs, depth: q.depth })), clicks: x.clicks }));
     return { sessions: sess.length, bounce: sess.length ? single / sess.length : 0, median, hot, warm, hotAt: HOT, funnel, pages, clicks, exits, recent,
       devType, browsers, cities, orgs, form, sources, entries, heat, ai };
@@ -279,7 +282,7 @@ export class LeadStore extends DurableObject {
   report(a, b, withGroups) {
     const rows = this.sql.exec(`SELECT t, strftime('%Y-%m-%d', ts / 1000, 'unixepoch') AS d, COUNT(*) AS n FROM ev WHERE ts >= ? AND ts < ? GROUP BY t, d ORDER BY d`, a, b).toArray();
     if (!withGroups) return { rows: rows.filter((r) => ["brief", "brief_start", "telegram", "whatsapp", "email"].includes(r.t)) };
-    const grp = (col) => this.sql.exec(`SELECT ${col} AS k, COUNT(*) AS v FROM ev WHERE ts >= ? AND ts < ? AND t IN ('brief','telegram','whatsapp','email') GROUP BY k ORDER BY v DESC LIMIT 10`, a, b).toArray();
+    const grp = (col) => this.sql.exec(`SELECT ${col} AS k, COUNT(*) AS v FROM ev WHERE ts >= ? AND ts < ? AND t IN ('brief','audit','telegram','whatsapp','email') GROUP BY k ORDER BY v DESC LIMIT 10`, a, b).toArray();
     // lead chart keeps to lead actions only
     rows.splice(0, rows.length, ...rows.filter((r) => ["brief", "brief_start", "telegram", "whatsapp", "email"].includes(r.t)));
     return { rows, src: grp("s"), land: grp("l") };
@@ -632,7 +635,7 @@ function hotText(x) {
   let country = x.c; try { country = x.c ? COUNTRY.of(x.c) : ""; } catch (e) {}
   const where = [x.ct, country].filter(Boolean).join(", ");
   const name = (p) => (p === "/" ? "Home" : p.replace(/^\/(work|services|solutions|blog)\//, "").replace(/^\//, "").replace(/-/g, " "));
-  const done = [x.brief ? "sent a brief" : x.start_b ? "started a brief" : "", x.contact ? "clicked WhatsApp/Telegram/email" : ""].filter(Boolean).join(", ");
+  const done = [x.brief ? "sent a brief" : x.start_b ? "started a brief" : "", x.audit ? "asked for a mini-audit" : "", x.contact ? "clicked WhatsApp/Telegram/email" : ""].filter(Boolean).join(", ");
   return [
     `🔥 <b>Hot visitor on sorvel.agency</b> (score ${x.score})`,
     where && `📍 ${escH(where)}`,

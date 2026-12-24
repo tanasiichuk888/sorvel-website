@@ -71,6 +71,7 @@
     // mirror the events that matter to Google Analytics (only sends after cookie consent)
     if (window.gtag) {
       if (t === "brief") gtag("event", "generate_lead", { form: "brief" });
+      else if (t === "audit") gtag("event", "generate_lead", { form: "mini-audit" });
       else if (t === "brief_start") gtag("event", "form_start", { form: "brief" });
       else if (t === "whatsapp" || t === "telegram" || t === "email") gtag("event", "contact_click", { method: t });
     }
@@ -1170,6 +1171,47 @@
       } finally { form.classList.remove("is-sending"); }
     });
   }
+
+  /* ---------- free mini-audit: website address, then email ---------- */
+  document.querySelectorAll("form.maudit").forEach((form) => {
+    const f = (n) => form.elements.namedItem(n), msg = form.querySelector(".maudit__msg"), hero = form.classList.contains("maudit--hero");
+    if (hero) form.classList.add("is-step");
+    // accepts example.com, www.example.com/page and full links; returns a clean address or ""
+    const siteOf = (v) => {
+      v = v.trim(); if (!v || /\s|@/.test(v)) return "";
+      try { const u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v); return /^[^.]+(\.[^.]+)+$/.test(u.hostname) ? u.href : ""; } catch (e) { return ""; }
+    };
+    const bad = (el, text) => { el.closest(".maudit__f").classList.add("is-bad"); el.setAttribute("aria-invalid", "true"); msg.textContent = text; el.focus(); };
+    form.addEventListener("input", (e) => { const w = e.target.closest(".maudit__f"); if (w) { w.classList.remove("is-bad"); e.target.removeAttribute("aria-invalid"); msg.textContent = ""; } });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (f("botcheck").value || form.classList.contains("is-sending")) return;
+      const site = siteOf(f("site").value), email = f("email").value.trim();
+      if (!site) return bad(f("site"), "Please add your website address, for example yourwebsite.com");
+      if (hero && !form.classList.contains("is-open")) {
+        form.classList.add("is-open"); msg.textContent = "";
+        form.querySelector(".maudit__lead").innerHTML = "<b>Almost done.</b> Where should we send it?";
+        form.querySelector(".maudit__go").textContent = "Send";
+        f("email").focus(); return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad(f("email"), "Please add a valid email so we can send it to you.");
+      const host = new URL(site).hostname.replace(/^www\./, "");
+      form.classList.add("is-sending");
+      try {
+        const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: FORM_KEY || undefined, subject: "Free mini-audit request: " + host, from_name: "Sorvel website", email, website: site, page: location.pathname }) });
+        if (!res.ok) throw new Error(res.status);
+        track("audit");
+        form.classList.add("is-done");
+        const head = form.querySelector(".maudit__lead, h2"); head.textContent = "Thank you, we have your request.";
+        msg.textContent = "The mini-audit of " + host + " will arrive at " + email + " within 2 working days.";
+      } catch (err) {
+        msg.innerHTML = 'It could not be sent right now. <a></a>.';
+        const a = msg.querySelector("a"); a.textContent = "Send the request by email instead";
+        a.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent("Free mini-audit: " + host)}&body=${encodeURIComponent("Website: " + site + "\nEmail: " + email)}`;
+      } finally { form.classList.remove("is-sending"); }
+    });
+  });
 
   /* ---------- mobile menu ---------- */
   const burger = document.querySelector(".nav__burger"), mnav = document.getElementById("mnav");

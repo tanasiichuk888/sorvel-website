@@ -333,6 +333,22 @@ def page(path, title, desc, active, body, p, extra_js=("pages", "fx", "svc", "sc
     open(full, "w").write(out)
     print("wrote", path, len(out))
 
+def mini_audit():
+    """Free written mini-audit: site address + email, sent through the same form service as the brief."""
+    return f'''<form class="maudit maudit--card" id="mini-audit" novalidate data-reveal>
+            <p class="maudit__k">Free mini-audit</p>
+            <h2>Not ready for a project yet?</h2>
+            <p class="maudit__sub">Send us your website. You get the five things most likely to cost you leads, each with a screenshot and a short fix, in writing.</p>
+            <div class="maudit__bar">
+              <label class="maudit__f"><span>Your website</span><input name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourwebsite.com" required></label>
+              <label class="maudit__f"><span>Your email</span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+              <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn btn--primary" type="submit"><span class="btn__roll"><span data-text="Get my mini-audit">Get my mini-audit</span></span></button>
+            </div>
+            <p class="maudit__msg" role="status" aria-live="polite"></p>
+            <p class="maudit__note">Free, sent by email within 2 working days. We only use your address to reply. <a href="../privacy.html">Privacy policy</a></p>
+          </form>'''
+
 def fit_section(who, quote):
     """'Who this is built for' block: intro + CTA on the left, numbered match list on the right."""
     ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'

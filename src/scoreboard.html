@@ -569,7 +569,7 @@ const pageName = (p) => p === "/" ? "Home" : p.replace(/^\/(work|services)\//, "
 const ago = (t) => { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); };
 let regionNames; const country = (c) => { if (!c) return "Unknown"; try { regionNames = regionNames || new Intl.DisplayNames(["en"], { type: "region" }); return regionNames.of(c); } catch (e) { return c; } };
 let VFILTER = "active";
-const activeVisit = (v) => v.secs >= 3 || v.pages.length > 1 || v.clicks.length || v.pages.some((q) => q.depth >= 25) || v.brief || v.contact;
+const activeVisit = (v) => v.secs >= 3 || v.pages.length > 1 || v.clicks.length || v.pages.some((q) => q.depth >= 25) || v.brief || v.audit || v.contact;
 function behavior(B, BP, on) {
   const el = $("#bh");
   if (!on) { el.innerHTML = notConnected("Visit tracking is off."); return; }
@@ -602,11 +602,11 @@ function behavior(B, BP, on) {
   list($("#bExits"), "Last page before leaving", B.exits.map((r) => ({ ...r, c: "var(--faint)" })), { label: (k) => k === "/" ? "/ (home)" : k, n: 8 });
   const draw = () => {
     el.querySelectorAll(".vf button").forEach((b) => b.classList.toggle("on", b.dataset.f === VFILTER));
-    const rows = B.recent.filter((v) => VFILTER === "hot" ? v.score >= (B.hotAt || 6) : VFILTER === "lead" ? v.brief || v.contact || v.started : VFILTER === "long" ? v.secs >= 60 : VFILTER === "active" ? activeVisit(v) : true);
+    const rows = B.recent.filter((v) => VFILTER === "hot" ? v.score >= (B.hotAt || 6) : VFILTER === "lead" ? v.brief || v.audit || v.contact || v.started : VFILTER === "long" ? v.secs >= 60 : VFILTER === "active" ? activeVisit(v) : true);
     $("#bVisits").innerHTML = rows.length ? rows.map((v) => {
-      const lead = v.brief || v.contact;
+      const lead = v.brief || v.audit || v.contact;
       const hotV = v.score >= (B.hotAt || 6), warmV = !hotV && v.score >= 3;
-      const tags = [hotV ? `<span class="tg h">🔥 Hot · ${v.score}</span>` : warmV ? `<span class="tg w">Warm · ${v.score}</span>` : "", v.brief ? '<span class="tg b">Sent a brief</span>' : v.started ? '<span class="tg q">Started a brief</span>' : "", v.contact ? '<span class="tg c">Contact click</span>' : ""].filter(Boolean).join("");
+      const tags = [hotV ? `<span class="tg h">🔥 Hot · ${v.score}</span>` : warmV ? `<span class="tg w">Warm · ${v.score}</span>` : "", v.brief ? '<span class="tg b">Sent a brief</span>' : v.started ? '<span class="tg q">Started a brief</span>' : "", v.audit ? '<span class="tg b">Mini-audit request</span>' : "", v.contact ? '<span class="tg c">Contact click</span>' : ""].filter(Boolean).join("");
       const who = [v.ct ? "📍 " + v.ct : "", v.org ? "🏢 " + v.org : "", v.dv ? "💻 " + v.dv : ""].filter(Boolean).map((t) => `<span title="${esc(t)}">${esc(t)}</span>`).join("");
       return `<div class="visit${lead ? " lead" : ""}${hotV && !lead ? " hot" : ""}"><div class="meta"><b>${esc(ago(v.at))}</b>${esc(country(v.c))} · ${esc(srcLabel(v.s))}${who ? `<div class="who">${who}</div>` : ""}</div>
         <div><div class="path">${v.pages.map((q) => `<span title="${esc(q.p)} · scrolled ${q.depth || 0}%">${esc(pageName(q.p))}${q.secs ? `<small>${dur(q.secs)}</small>` : ""}</span>`).join("<i>→</i>")}</div>

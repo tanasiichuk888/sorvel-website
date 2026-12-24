@@ -47,12 +47,12 @@ WA_FAB = ('  <a class="wa-fab" href="https://wa.me/34643439737?text=Hi%20Mykola%
           '<span class="wa-fab__tip">Chat on WhatsApp</span></a>')
 IMG_V = 2  # bump after replacing case images (img/ is cached for a week)
 IMG_FRESH = "noir|skyli|open-select|copliancy|visit-pemba|agentur|mutmachbuch|wehike|college-classics"  # bump after editing css/case.css
-PAGES_V = 40
+PAGES_V = 41
 APPLE, APPLE_V = True, 11  # Apple-style layer (css/apple.css); False = roll back
 MOBILE_V = 5  # bump after editing css/mobile.css
 BRAND_V = 2  # bump after replacing logo / favicon files
 # other assets that change: bump the number after editing the file
-ASSET_V = {"css/style.css": 11, "js/main.js": 36, "css/xp.css": 7, "js/scenes.js": 24, "js/xp.js": 10, "js/dots.js": 4, "css/hero.css": 4, "js/case.js": 14, "js/fx.js": 19, "js/svc.js": 18, "css/svc.css": 7}
+ASSET_V = {"css/style.css": 12, "js/main.js": 37, "css/xp.css": 7, "js/scenes.js": 24, "js/xp.js": 10, "js/dots.js": 4, "css/hero.css": 4, "js/case.js": 14, "js/fx.js": 19, "js/svc.js": 18, "css/svc.css": 7}
 
 # Search titles (aim for under ~60 characters). Case studies are generated from the page.
 POPULAR = [("saas-website-design", "SaaS website design"), ("fintech-website-design", "Fintech website design"),
@@ -424,6 +424,7 @@ open(W + "/llms.txt", "w").write(f"""# Sorvel
 - Top Rated on Upwork and a verified Fiverr Pro seller, 100% Job Success
 - Platforms: Webflow, Framer, WordPress, Shopify, Next.js and Astro (design and build); Figma for all design work
 - Specialities: company websites for any industry, SaaS and fintech websites, e-commerce and Shopify design, real estate, healthcare, legal and travel websites, WordPress to Webflow migrations, landing pages, product UI and design systems, brand identity
+- Free mini-audit: send a website address and get the five main problems with screenshots and fixes, by email within 2 working days ({SITE}/#mini-audit)
 - Every project gets a written plan with scope, timeline and a fixed price within 24 hours; no call required
 - Prices (USD): website design and build from $4,900 (up to 5 pages), $7,900 (5 to 10 pages with CMS), custom from $10,500; landing page from $2,400; product and mobile app design from $4,800; brand identity from $3,900; website migration from $2,900; UX audit $750; SEO and AEO from $1,500/month; conversion optimisation from $1,500/month; web app development from $17,500; mobile app development from $24,500; custom Next.js or Astro from $9,900; AI MVP cleanup from $2,900; pitch decks from $1,900; monthly design or development plan $4,200/month, both $7,000/month; 25-hour pack $2,250
 - Contact: {SITE}/contact (brief form), Telegram https://t.me/tanasiychuk8

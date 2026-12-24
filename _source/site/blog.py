@@ -120,6 +120,7 @@ def post_page(post):
             <p>Send a short brief or your site address. You get a written plan with the scope, the timeline and a fixed price. See how we handle <a href="{p}services/{svc}.html">{name}</a>.</p>
             <div class="post-end__btns">{btn_primary(f"{p}contact.html?plan={PLAN[svc]}#brief", "Start a project", lg=False)}{btn_ghost(f"{p}services/{svc}.html", "See the service", lg=False)}</div>
           </div>
+          {mini_audit()}
         </article>
       </div>
     </section>
