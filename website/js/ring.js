@@ -155,20 +155,18 @@
 
   /* ---------- work page: a wall of projects all around ---------- */
   document.querySelectorAll("[data-wall]").forEach((sec) => {
-    const cv = sec.querySelector("canvas"), tip = sec.querySelector(".wl__tip"), g = renderer(cv, 2); if (!g) return;
+    const cv = sec.querySelector("canvas"), g = renderer(cv, 2); if (!g) return;
     const phone = innerWidth < 760, ROWS = phone ? 6 : 4, COLS = phone ? 7 : 12, all = JSON.parse(sec.querySelector("script[type='application/json']").textContent);
-    const T = all.map(() => ({ tex: null, al: 0 })), cell = [], lift = [];
-    for (let r = 0, n = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++, n++) { cell.push({ r, c, k: n % all.length }); lift.push(0); }
+    const T = all.map(() => ({ tex: null, al: 0 })), cell = [];
+    for (let r = 0, n = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++, n++) { cell.push({ r, c, k: n % all.length }); }
     sec.classList.add("is-gl");
-    let spin = 0, sv = 0, auto = 0, mx = 0, my = 0, cx = 0, cy = 0, px = -1, py = -1, hov = -1, t0 = 0, quads = [], drag = null, moved = false;
+    let spin = 0, sv = 0, auto = 0, mx = 0, my = 0, cx = 0, cy = 0, t0 = 0, quads = [], drag = null, moved = false;
     const queue = () => { let i = 0; const need = Math.min(all.length, cell.length); const next = () => { if (i >= need) return; const k = i++; load(phone ? all[k].i.replace("-m.webp", "-s.webp") : all[k].i, (im) => {
         T[k].tex = g.tex(im); if (RM) once(); next(); }); }; for (let j = 0; j < 6; j++) next(); };
     document.readyState === "complete" ? queue() : addEventListener("load", queue);
     g.size(); new ResizeObserver(() => { g.size(); if (RM) once(); }).observe(sec);
     addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
     const free = (e) => !e.target.closest("a,button");
-    sec.addEventListener("pointermove", (e) => { const b = cv.getBoundingClientRect(); if (e.pointerType === "mouse" && free(e)) { px = e.clientX - b.left; py = e.clientY - b.top; } else px = -1; });
-    sec.addEventListener("pointerleave", () => { px = -1; });
     sec.addEventListener("pointerdown", (e) => { if (e.button || !free(e)) return; drag = { x: e.clientX, x0: e.clientX, t: e.timeStamp }; moved = false; });
     addEventListener("pointermove", (e) => {
       if (!drag) return; if (!moved && Math.abs(e.clientX - drag.x0) > 7) { moved = true; sec.classList.add("is-drag"); }
@@ -191,15 +189,11 @@
         let a = (c.c + (c.r % 2 ? .5 : 0)) * st - spin + (c.r % 2 ? auto : -auto) - cx * .12; a = ((a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
         if (Math.abs(a) > 1.75) return;
         const y = ((ROWS - 1) / 2 - c.r) * (h + gap) - cy * -h * .35, del = clamp(intro * 1.5 - Math.abs(a) * .22 - (n * 7 % 11) * .025, 0, 1), k = ease(del);
-        lift[n] = mix(lift[n], hov === n ? 1 : 0, RM ? 1 : 1 - Math.exp(-dt * 9));
-        list.push({ n, tex: o.tex, w, h, a, bend: 1, y: y * (1 + (1 - k) * .8), push: lift[n] * w * .16 - (1 - k) * R * 1.6, dim: mix(.62, 1, lift[n]), al: o.al * k, rad: w * .035, sh: clamp(Math.abs(sv) * .003, 0, .01), aa: 1.1 });
+        list.push({ n, tex: o.tex, w, h, a, bend: 1, y: y * (1 + (1 - k) * .8), push: -(1 - k) * R * 1.6, dim: .62, al: o.al * k, rad: w * .035, sh: clamp(Math.abs(sv) * .003, 0, .01), aa: 1.1 });
       });
       list.sort((x, y) => (x.push - y.push)); list.forEach((o) => g.card(o));
       quads = list.map((o) => ({ n: o.n, p: g.quad(o) })).filter((o) => o.p).reverse();
-      const q = px >= 0 && !moved ? quads.find((o) => inside(o.p, px, py)) : null; hov = q ? q.n : -1;
       if (!drag) moved = false;
-      tip.classList.toggle("is-on", hov >= 0 && out < .5); if (hov >= 0) { const a = all[cell[hov].k]; if (tip.dataset.s !== a.s) { tip.dataset.s = a.s; tip.firstChild.textContent = a.n; } tip.style.transform = `translate(${px + 16}px,${py + 18}px)`; }
-      sec.style.cursor = hov >= 0 ? "pointer" : "";
     }
     const once = () => requestAnimationFrame((t) => draw(t / 1000, 0));
     if (!RM) loop(sec, draw);

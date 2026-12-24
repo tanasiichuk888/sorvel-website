@@ -34,7 +34,6 @@ def work():
         <div class="wl__act" data-intro style="--d:.4s">{btn_primary("contact.html", "Start a project")}{btn_ghost("#projects", "See all projects")}</div>
       </div>
       <p class="wl__hint" aria-hidden="true">Drag to look around</p>
-      <div class="wl__tip" aria-hidden="true"><span></span></div>
       <script type="application/json">{wall}</script>
     </section>
 
