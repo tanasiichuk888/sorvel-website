@@ -37,13 +37,12 @@ def crew(indent="        ", p=""):
     return f'''{indent}<div class="orb" data-orbit>
 {indent}  <div class="orb__stage">
 {indent}    <canvas aria-hidden="true"></canvas>
-{indent}    <div class="orb__me"><i class="orb__disc"></i><img src="{p}img/team/mykola-cut.webp" width="844" height="844" alt="Mykola Tanasiichuk, founder of Sorvel" loading="lazy" decoding="async" draggable="false"></div>
+{indent}    <div class="orb__me" aria-hidden="true"><img src="{p}img/brand/logo.svg?v=2" width="296" height="94" alt="" draggable="false"></div>
 {indent}    <div class="orb__cards" aria-hidden="true">
 {J(indent + "      " + c for c in cards)}
 {indent}    </div>
 {indent}  </div>
 {indent}  <div class="orb__info">
-{indent}    <div class="orb__who"><h3>Mykola Tanasiichuk</h3><p>Founder · Design lead</p><blockquote>"I lead every project from the first brief to launch, and bring in the right senior specialist for each part of the build."</blockquote></div>
 {indent}    <div class="orb__txt">
 {J(indent + "      " + c for c in texts)}
 {indent}    </div>

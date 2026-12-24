@@ -52,7 +52,7 @@ APPLE, APPLE_V = True, 11  # Apple-style layer (css/apple.css); False = roll bac
 MOBILE_V = 5  # bump after editing css/mobile.css
 BRAND_V = 2  # bump after replacing logo / favicon files
 # other assets that change: bump the number after editing the file
-ASSET_V = {"js/orbit.js": 1, "js/ring.js": 3, "js/work.js": 2, "css/style.css": 12, "js/main.js": 38, "js/services.js": 1, "css/xp.css": 7, "js/scenes.js": 24, "js/xp.js": 10, "js/dots.js": 4, "css/hero.css": 4, "js/case.js": 14, "js/fx.js": 19, "js/svc.js": 18, "css/svc.css": 7}
+ASSET_V = {"js/orbit.js": 2, "js/ring.js": 3, "js/work.js": 2, "css/style.css": 12, "js/main.js": 38, "js/services.js": 1, "css/xp.css": 7, "js/scenes.js": 24, "js/xp.js": 10, "js/dots.js": 4, "css/hero.css": 4, "js/case.js": 14, "js/fx.js": 19, "js/svc.js": 18, "css/svc.css": 7}
 
 # Search titles (aim for under ~60 characters). Case studies are generated from the page.
 POPULAR = [("saas-website-design", "SaaS website design"), ("fintech-website-design", "Fintech website design"),
