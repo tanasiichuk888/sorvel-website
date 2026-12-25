@@ -97,7 +97,7 @@ def post_page(post):
     secs = "\n".join(f'          <h2 id="{sid}">{h}</h2>\n{b.strip()}' for sid, h, b in post["sections"]).replace("[[cta]]", inline_cta(p, post))
     secs = render(p, secs)
     cname, calt = post["cover"]
-    credit = CREDIT
+    credit = "" if cname in ("c-best-fintech-website-design-agencies", "c-best-saas-website-design-agencies", "c-best-agencies-to-fix-lovable-app") else CREDIT  # own work, no stock photo
     if "cover_credit" in post:
         label, url = post["cover_credit"]
         credit = f'<span class="post-fig__cr">Photo: <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{html.escape(label)}</a></span>'
