@@ -5,78 +5,13 @@ import scenes
 
 # ---------------- ABOUT ----------------
 def about():
-    note_html = crew_note("Why no calls", "How we work together", 'Respect for <br>your <span class="accent">calendar.</span>', [
-        "Most of our clients run companies. Their days are already full of meetings, and a design project shouldn't add more.",
-        "So we work in writing. You get a plan you can forward to your team, updates you can read in two minutes, and a place to leave feedback whenever it suits you. Decisions are recorded, so nothing is &quot;I thought we said&quot;.",
-        "It sounds small. In practice it's the reason projects move faster and end with fewer surprises."]).replace('<section class="sec note">', '<section class="sec note" data-chapter="Founder">')
+    import studio
     p = ""
-    vals = [("eye", "Taste over trends", "We design what fits your business and your buyers, not what's popular on Dribbble this month."),
-            ("doc", "Written, not spoken", "Plans, updates and decisions arrive in writing. You review on your own schedule and nothing gets lost in a call."),
-            ("users", "Seniors only", "The people you meet in the plan are the people who design and build. No juniors learning on your budget."),
-            ("clock", "A dedicated team per project", "Every project has its own designer and developer from start to finish, so it moves fast and nothing slips."),
-            ("check", "Fixed scope, fixed price", "You know what you get and what it costs before we start. No surprise invoices."),
-            ("heart", "Built to be handed over", "Clean files, a tidy CMS and a short video guide. You should never feel locked in.")]
-    v = "\n".join(f'          <div data-reveal style="--d:{(i%2)*.06:.2f}s">{ico(ic)}<h3>{t}</h3><p>{x}</p></div>' for i, (ic, t, x) in enumerate(vals))
-    people = [("Mykola Tanasiichuk", "Founder, Design Lead", True), ("Team member", "Senior Product Designer", False), ("Team member", "Webflow Developer", False),
-              ("Team member", "Framer Developer", False), ("Team member", "WordPress Developer", False), ("Team member", "Brand Designer", False)]
-    pp = "\n".join(f'          <article class="person{" person--lead" if lead else ""}" data-reveal style="--d:{i*.05:.2f}s"><div class="person__ph">{"<span>MT</span>" if lead else ""}</div><h3>{n}</h3><p>{r}</p></article>' for i, (n, r, lead) in enumerate(people))
-    body = hero('<span>About</span>', "About the studio", ["A senior team", 'with <span class="accent">a lot of reps</span>.'],
-                "Sorvel is a design and development studio for startups and growing businesses in every industry, from SaaS and online stores to real estate, healthcare and travel. We started as one designer taking on projects from around the world, and grew into a team that covers design and build end to end.",
-                btn_primary("contact.html", "Start a project") + btn_ghost("work.html", "See our work"), p=p, visual=scenes.globe())
-    body += f'''
-    <section class="sec" data-chapter="Story">
-      <div class="wrap pg-split">
-        <div data-reveal>
-          <p class="eyebrow">Our story</p>
-          <h2 class="h2">From one designer <span class="dim">to a senior team.</span></h2>
-        </div>
-        <div class="pg-prose" data-reveal>
-          <p>It began with Mykola designing websites for clients he never met in person, in time zones he had to look up. Teams from all over the world kept coming back, and kept sending their friends.</p>
-          <p>Over the years the projects grew, from single landing pages to full websites, product interfaces and brand systems. To keep up without lowering the bar, we built a team of senior designers and developers who share the same standards.</p>
-          <p>Today we design in Figma and build in Webflow, Framer and WordPress. The way we work has stayed the same: a clear plan in writing, fast progress you can see, and a result you're proud to send to customers.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Numbers" style="padding-top:0;border-top:0">
-      <div class="wrap">
-        <div class="tstats" data-reveal style="margin-bottom:0">
-          <div><b><span data-count="11">11</span>+</b><span>years designing for the web</span></div>
-          <div><b><span data-count="600">600</span>+</b><span>projects shipped</span></div>
-          <div><b><span data-count="24">24</span>h</b><span>to a written plan and quote</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Belief">
-      <div class="wrap">
-        <p class="eyebrow" data-reveal>What we believe</p>
-        <blockquote class="big-quote" data-reveal>Anyone can make a page look busy. <span class="dim">The work is deciding what to leave out.</span></blockquote>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Values">
-      <div class="wrap">
-{sec_head("How we work", 'Six things we <span class="dim">don\'t compromise on.</span>')}
-        <div class="vals">
-{v}
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Team">
-      <div class="wrap">
-{sec_head("The team", 'People who <span class="dim">do the work.</span>', "No account managers in the middle. You talk to the designers and developers who build your project.")}
-{crew()}
-      </div>
-    </section>
-
-{note_html}
-'''
+    body = studio.page_body(btn_primary, btn_ghost, crew())
     body += cta(p)
-    page("about.html", "About | Sorvel Studio", "Sorvel is a senior web design and development studio led by Mykola Tanasiichuk: 11+ years, 600+ projects, clients in every industry.", "about", body, p, extra_js=("pages", "fx", "svc", "scenes", "orbit"))
+    page("about.html", "About | Sorvel Studio", "Sorvel is a senior web design and development studio led by Mykola Tanasiichuk: 11+ years, 600+ projects, clients in every industry.", "about", body, p, extra_js=("pages", "fx", "svc", "scenes", "orbit", "studio"))
     f = ROOT + "about.html"; s = open(f).read()
-    open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/orbit.css" />\n</head>', 1))
+    open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/orbit.css" />\n  <link rel="stylesheet" href="css/studio.css" />\n</head>', 1))
 
 # ---------------- REVIEWS ----------------
 def reviews():
