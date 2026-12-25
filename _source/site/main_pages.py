@@ -332,7 +332,7 @@ def plans_json():
         if d["need"] in ("audit", "cro"): continue
         mo = d.get("unit") == "per month"
         out[sl] = {"name": d["eyebrow"], "group": "Monthly plan" if mo else "One-time project", "price": "from " + d["price"] + (" / month" if mo else ""), "need": SN.get(sl, "Website"), "monthly": mo}
-    return '<script type="application/json" id="plans-data">' + json.dumps(out) + '</script>\n'
+    return '<script type="application/json" id="plans-data">' + json.dumps(out) + '</script><script type="application/json" id="est-data">' + __import__("estimate").data() + '</script>\n'
 
 def contact():
     p = ""

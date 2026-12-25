@@ -44,14 +44,22 @@
     let plans = {}; try { plans = JSON.parse(document.getElementById("plans-data").textContent); } catch (e) {}
     const tick = (v) => { const box = [...form.querySelectorAll('input[name="need"]')].find((i) => i.value.toLowerCase() === String(v).toLowerCase()); if (box) box.checked = true; return !!box; };
     const card = form.querySelector(".picked"), hidden = form.elements.namedItem("plan");
-    const p = plans[qs.get("plan")];
+    let p = plans[qs.get("plan")];
+    /* ?est=website.1,landing.0.3 : a whole estimate from the pricing page */
+    const est = qs.get("est"); let needs = [];
+    if (est) try {
+      const D = JSON.parse(document.getElementById("est-data").textContent), $ = (n) => "$" + n.toLocaleString("en-US"); let sum = 0, mo = false; const parts = [];
+      est.split(",").slice(0, 12).forEach((c) => { const [id, o, q] = c.split("."), d = D[id]; if (!d || !d.o[+o]) return; const n = Math.min(20, Math.max(1, +q || 1)), v = d.o[+o][1] + (d.x ? d.x * (n - 1) : 0); mo = mo || d.m === "m"; sum += v; needs.push(d.need); parts.push(d.n + (d.o[+o][0] ? `, ${d.o[+o][0]}` : "") + (n > 1 ? ` x${n}` : "") + ` ${$(v)}`); });
+      if (parts.length > 1 && /(^|,)audit\./.test(est)) { sum -= 750; parts.push("UX audit credited"); }
+      if (parts.length) p = { est: true, name: parts.length > 1 ? "Your estimate" : parts[0], group: parts.length > 1 ? parts.join(" · ") : "Your estimate", price: `from ${$(sum)}` + (mo ? " / month" : ""), monthly: mo };
+    } catch (e) {}
     if (p && card && hidden) {
       hidden.value = `${p.name} (${p.group}, ${p.price})`;
-      card.querySelector(".picked__name").textContent = p.name;
-      card.querySelector(".picked__price").textContent = `${p.group} · ${p.price}`;
-      card.querySelector(".picked__change").href = "pricing.html#" + qs.get("plan");
+      card.querySelector(".picked__name").textContent = p.name + (p.est ? ", " + p.price : "");
+      card.querySelector(".picked__price").textContent = p.est ? p.group : `${p.group} · ${p.price}`;
+      card.querySelector(".picked__change").href = "pricing.html#" + (est ? "e=" + est : qs.get("plan"));
       card.hidden = false;
-      if (p.need) tick(p.need);
+      if (p.need) tick(p.need); needs.filter(Boolean).forEach(tick);
       const budget = form.elements.namedItem("budget");
       if (p.monthly && budget) budget.value = "Monthly plan";
       form.classList.add("in");

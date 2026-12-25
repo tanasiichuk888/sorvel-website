@@ -1,7 +1,7 @@
 """Every project shown on /work. slug, name, line, groups, format, platform/type label, text, live url (""=none), case page slug (""=quick look)."""
 GROUPS = [("fin", "Finance", "finance"), ("saas", "SaaS & AI", "SaaS or AI"), ("shop", "Online stores", "online store"), ("pro", "Professional services", "professional services"),
           ("ind", "Industry & trades", "industrial or trades"), ("life", "Travel & lifestyle", "travel or lifestyle"), ("app", "Apps & dashboards", "product")]
-NEED = {"shop": "Shopify%20store", "app": "Product%20design"}
+NEED = {"shop": "Online%20store", "app": "Product%20design"}
 def c(s, name, line, g, kind): return dict(s=s, name=name, line=line, g=g.split(), kind=kind, text="", url="", case=s)
 def q(s, name, line, g, kind, text, url=""): return dict(s=s, name=name, line=line, g=g.split(), kind=kind, text=text, url=url, case="")
 P = [

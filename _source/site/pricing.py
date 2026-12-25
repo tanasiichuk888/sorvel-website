@@ -229,85 +229,8 @@ def promo(kind):
 
 def pricing():
     p = ""
-    # projects tab
-    prj_rows = '            <p class="px__group">Projects</p>\n            <div class="px__box">\n' + "".join(row(o, i == 0) for i, o in enumerate(PROJECTS)) + "            </div>\n"
-    pln_rows = ""
-    for g, items in PLANS:
-        pln_rows += f'            <p class="px__group">{g}</p>\n            <div class="px__box">\n' + "".join(row(o, False) for o in items) + "            </div>\n"
-    panels = "".join(panel(o, "Projects", i == 0) for i, o in enumerate(PROJECTS))
-    panels += "".join(panel(o, g, False) for g, items in PLANS for o in items)
-
-    trs_rows = [("Active requests at a time", "1 design", "2: design + build", "1 build"),
-                ("Product, website and brand design", "yes", "yes", "no"),
-                ("Webflow, Framer, WordPress builds", "no", "yes", "yes"),
-                ("Updates every 24 to 48 hours", "yes", "yes", "yes"),
-                ("Unlimited backlog", "yes", "yes", "yes"),
-                ("Weekly written report", "yes", "yes", "yes"),
-                ("Pause or cancel anytime", "yes", "yes", "yes")]
-    def cell(v):
-        if v == "yes": return f'<td><span aria-label="Included">{ico("check", "ct-ico")}</span></td>'
-        if v == "no": return '<td><span class="ct-n" aria-label="Not included">—</span></td>'
-        return f"<td>{v}</td>"
-    trs = "".join(f'<tr><th scope="row">{r[0]}</th>{cell(r[1])}{cell(r[2])}{cell(r[3])}</tr>' for r in trs_rows)
-
-    body = f'''    <section class="pg-hero pg-hero--center px-hero" id="top">
-      <canvas class="hero__dots" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <nav class="cs-crumbs" data-intro style="--d:.05s"><a href="index.html">Home</a><span>/</span><span>Pricing</span></nav>
-        <h1 class="cs-title">
-          <span class="line"><span class="line__in" style="--d:.15s">A senior team,</span></span>
-          <span class="line"><span class="line__in" style="--d:.25s">priced <span class="accent">upfront</span>.</span></span>
-        </h1>
-        <p class="cs-lead" data-intro style="--d:.4s">A fixed-price project or a monthly plan. Pick one and see exactly what you get.</p>
-        <div class="ptabs" role="tablist" aria-label="Pricing type" data-intro style="--d:.5s">
-          <button class="is-on" role="tab" aria-selected="true" data-tab="projects">One-time projects</button>
-          <button role="tab" aria-selected="false" data-tab="plans">Monthly plans <em>Flexible</em></button>
-          <i class="ptabs__pill" aria-hidden="true"></i>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec px-sec" style="padding-top:0;border-top:0">
-      <div class="wrap">
-        <div class="px">
-          <div class="px__menu" role="tablist" aria-label="Pricing options">
-            <div class="px__set" data-set="projects">
-{prj_rows}{promo("projects")}            </div>
-            <div class="px__set" data-set="plans" hidden>
-{pln_rows}{promo("plans")}            </div>
-          </div>
-          <div class="px__stage">
-{panels}          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap">
-{sec_head("Why “from”", 'What moves <span class="dim">the final price.</span>', "Two projects are never the same size. These are the things that change a quote, so there are no surprises later.")}
-        <div class="moves">
-          <div data-reveal>{ico("layout")}<h3>Number of pages</h3><p>The base price covers a typical scope. Extra unique page templates are added at a fixed rate per page.</p></div>
-          <div data-reveal style="--d:.05s">{ico("pen")}<h3>Copy and content</h3><p>We polish your text as standard. Writing every page from scratch is quoted separately.</p></div>
-          <div data-reveal style="--d:.1s">{ico("link")}<h3>Integrations</h3><p>Forms and analytics are included. CRMs, payments, memberships or custom code add to the scope.</p></div>
-          <div data-reveal style="--d:.15s">{ico("chat")}<h3>Languages</h3><p>A second language adds layouts to check and content to set up, so it's priced per language.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap">
-{sec_head("In every engagement", 'What you can <span class="dim">count on.</span>')}
-        <div class="trust">
-          <div data-reveal>{ico("shield")}<h3>Fixed price before we start. No surprise invoices.</h3><p>Scope, timeline and price are written down and approved by you before any work begins.</p></div>
-          <div data-reveal style="--d:.05s">{ico("key")}<h3>You own everything</h3><p>Figma files, code, CMS and assets are yours, set up in your own accounts.</p></div>
-          <div data-reveal style="--d:.1s">{ico("doc")}<h3>NDA on request</h3><p>We sign yours or ours before you share anything sensitive.</p></div>
-          <div data-reveal style="--d:.15s">{ico("eye")}<h3>Nothing ships unapproved</h3><p>Every page and screen goes live only after your sign-off.</p></div>
-          <div data-reveal style="--d:.2s">{ico("chat")}<h3>Written updates</h3><p>Progress every 24 to 48 hours, no meetings needed.</p></div>
-          <div data-reveal style="--d:.25s">{ico("clock")}<h3>EU and US overlap</h3><p>Based in Europe, with hours that overlap US mornings.</p></div>
-        </div>
-      </div>
-    </section>
-'''
+    import estimate
+    body = estimate.page_body("")
     body += faq([
       ("Why do prices show “from”?", "Because two websites are never the same size. The price is where a typical project starts. Send a brief and you'll get an exact fixed price in writing within 24 hours."),
       ("How do payments work?", "Projects are split into two milestones: the first when we start, the second before launch. Monthly plans are billed at the start of each month."),
@@ -318,7 +241,9 @@ def pricing():
       ("Can we start small?", "Yes. The $750 UX audit is the easiest way to see how we work, and the full fee is credited if you continue."),
     ])
     body += cta(p, "Ready when you are", "Get an exact quote <br>in 24 hours.")
-    page("pricing.html", "Pricing | Sorvel Studio", "Clear pricing for websites, landing pages, product UI, brand and migrations, as fixed-price projects or monthly plans.", "pricing", body, p, dock=False)
+    page("pricing.html", "Pricing | Sorvel Studio", "Clear pricing for websites, landing pages, product UI, brand and migrations, as fixed-price projects or monthly plans.", "pricing", body, p, dock=False, extra_js=("pages", "fx", "svc", "scenes", "estimate"))
+    f = ROOT + "pricing.html"; h = open(f).read()
+    open(f, "w").write(h.replace("</head>", '  <link rel="stylesheet" href="css/estimate.css" />\n</head>', 1))
 
 if __name__ == "__main__":
     pricing()
