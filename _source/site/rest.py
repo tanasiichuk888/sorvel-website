@@ -84,57 +84,12 @@ def reviews():
     p = ""
     src = open(ROOT + "js/main.js").read()
     data = json.loads(src[src.index("/*REVIEWS*/") + 11:src.index("/*/REVIEWS*/")])
-    def nm(r):
-        if r.get("n"):
-            return r["n"]
-        c = r.get("c", "")
-        return "Client from " + ("the " if c.startswith(("United", "Netherlands")) else "") + c
-    cards = []
-    items = data
-    for r in data:
-        sub = " · ".join(x for x in [r.get("role", ""), r.get("c", "") if r.get("n") else "", r.get("d", "")] if x)
-        tags = (f'<span class="rcard__src rcard__src--ok">✓ {r["src"]}</span>' if r.get("src") else "") + ('<span class="rcard__src">Repeat client</span>' if r.get("rep") else "")
-        tr = f'<small class="rcard__tr">Translated from {r["tr"]}</small>' if r.get("tr") else ""
-        cards.append(f'''          <figure class="rcard" data-reveal><div class="rcard__top"><span class="rcard__ava">{H.escape(r["ini"])}</span><span class="rcard__who"><b>{H.escape(nm(r))}</b><span>{H.escape(sub)}</span></span><span class="rcard__tags">{tags}</span></div><div class="rcard__stars" aria-label="5 out of 5"><i></i><i></i><i></i><i></i><i></i></div><p>{H.escape(r["t"], quote=False)}</p>{tr}</figure>''')
-    reps = len({nm(r) for r in data if r.get("rep") and r.get("n")}) or sum(1 for r in data if r.get("rep"))
-    body = hero('<span>Reviews</span>', "Client reviews", ["What it's like", 'to <span class="accent">work with us</span>.'],
-                "Real reviews from Upwork and Fiverr Pro projects, quoted word for word under the name each client uses on the platform. A selection from more than 600 five-star reviews.",
-                btn_primary("contact.html", "Start a project") + btn_ghost("work.html", "See the work"), p=p, visual=scenes.rate([("Our agency has hired him for 20+ different projects… We continue to work with Mykola on a monthly basis.","Mark R. · Agency owner · Upwork"),("The biggest reason I would recommend working with Mykola, is that the design process with him feels just right.","Andrei B. · Owner · Upwork"),("He even recorded personalized video tutorials so we could manage our site ourselves — that was a game-changer!","alexandrzakiyan · United States · Fiverr Pro"),("I worked with great designers before, and highly recommend Mykola.","theborodin · United States · Fiverr Pro")]))
-    body += f'''
-    <section class="sec" data-chapter="Score" style="padding-top:0;border-top:0">
-      <div class="wrap">
-        <div class="rbig" data-reveal>
-          <div class="rbig__score"><b>5.0</b><div class="score__stars" aria-label="5 out of 5"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="rbig__stats">
-            <div><b>600+</b><span>five-star client reviews</span></div>
-            <div><b>100%</b><span>Job Success on Upwork</span></div>
-            <div><b><span data-count="600">600</span>+</b><span>projects shipped</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Reviews">
-      <div class="wrap">
-{sec_head("In their words", 'Fast, clear, <span class="dim">and on point.</span>', "The same three things come up again and again: quick replies, few revision rounds and a result that matches what they had in mind.")}
-        <div class="rgrid" data-cols>
-{chr(10).join(cards)}
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Work">
-      <div class="wrap">
-{sec_head("Behind the reviews", 'See the projects <span class="dim">in detail.</span>', "", row=False)}
-        <div class="pcards">
-{pcard("valhalla-capital", p)}
-{pcard("ci-isac", p)}
-        </div>
-      </div>
-    </section>
-'''
+    import voices
+    body = voices.page_body(data, btn_primary, btn_ghost, pcard("valhalla-capital", p) + pcard("ci-isac", p))
     body += cta(p, title="Let's make you <br>the next review.")
-    page("reviews.html", "Reviews | Sorvel Studio", "Real client reviews for Sorvel Studio, quoted word for word. 5.0 from clients all over the world.", "reviews", body, p)
+    page("reviews.html", "Reviews | Sorvel Studio", "Real client reviews for Sorvel Studio, quoted word for word. 5.0 from clients all over the world.", "reviews", body, p, extra_js=("pages", "fx", "svc", "scenes", "voices"))
+    f = ROOT + "reviews.html"; s = open(f).read()
+    open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/voices.css" />\n</head>', 1))
 
 # ---------------- LEGAL ----------------
 def legal(path, title, eyebrow, lines, lead, sections, desc):
