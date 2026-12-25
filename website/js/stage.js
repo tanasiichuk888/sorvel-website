@@ -2,13 +2,13 @@
 (() => {
   const root = document.querySelector("[data-hx]"); if (!root) return;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, q = (s) => root.querySelector(s), qa = (s) => [...root.querySelectorAll(s)];
-  const cards = qa(".hx-c"), words = qa(".hx-w b"), tabs = qa(".hx-b button"), deck = q(".hx-d"), view = q(".hx-v"), cap = q(".hx-f p"), N = cards.length, DUR = 4200;
+  const cards = qa(".hx-c"), words = qa(".hx-w b"), tabs = qa(".hx-b button"), deck = q(".hx-d"), view = q(".hx-v"), cap = q(".hx-f p"), N = cards.length, DUR = 5000;
   let cur = 0, auto = !RM, hold = false, left = DUR, last = 0, busy = false, seen = true;
   const load = (i) => { const im = cards[(i + N) % N].querySelector("img"); if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.src = im.dataset.srcset.split(" ")[0]; delete im.dataset.srcset; } };
   const place = () => cards.forEach((c, i) => { const k = (i - cur + N) % N; c.style.setProperty("--k", k); c.style.zIndex = N - k; c.setAttribute("aria-hidden", k !== 0); });
   function label() {
     const c = cards[cur], g = +c.dataset.g;
-    words.forEach((w, i) => { const was = w.classList.contains("is-on"); if (i === g) { w.classList.remove("is-off"); w.classList.add("is-on"); } else { w.classList.remove("is-on"); w.classList.toggle("is-off", was); if (was) setTimeout(() => { w.classList.remove("is-off"); }, 700); } });
+    words.forEach((w) => { const i = +w.dataset.g; const was = w.classList.contains("is-on"); if (i === g) { w.classList.remove("is-off"); w.classList.add("is-on"); } else { w.classList.remove("is-on"); w.classList.toggle("is-off", was); if (was) setTimeout(() => { w.classList.remove("is-off"); }, 700); } });
     tabs.forEach((t, i) => { const on = i === g; t.classList.remove("is-on"); if (on) { void t.offsetWidth; t.classList.add("is-on"); } t.setAttribute("aria-pressed", on); });
     q(".hx-n").textContent = c.dataset.n; q(".hx-k").textContent = c.dataset.d; cap.classList.remove("is-sw"); void cap.offsetWidth; cap.classList.add("is-sw");
   }
@@ -19,9 +19,9 @@
     setTimeout(() => { const c = cards[from]; c.classList.add("is-jump"); c.classList.remove("is-out"); place(); void c.offsetWidth; c.classList.remove("is-jump"); busy = false; }, RM ? 0 : 880);
   }
   const setHold = (v) => { hold = v; root.classList.toggle("is-hold", v); };
-  const stop = () => { auto = false; root.classList.remove("is-auto"); };
-  tabs.forEach((t) => t.addEventListener("click", () => { const g = +t.dataset.g; let to = cur; do { to = (to + 1) % N; } while (+cards[to].dataset.g !== g); if (busy) return; stop(); next(to); }));
-  view.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && setHold(true)); view.addEventListener("pointerleave", () => setHold(false));
+  tabs.forEach((t) => t.addEventListener("click", () => { const g = +t.dataset.g; let to = cur; do { to = (to + 1) % N; } while (+cards[to].dataset.g !== g); if (!busy) next(to); }));
+  /* keyboard users: the timer waits while a tab has focus */
+  q(".hx-b").addEventListener("focusin", (e) => e.target.matches(":focus-visible") && setHold(true)); q(".hx-b").addEventListener("focusout", () => setHold(false));
   /* drag or tap to bring the next one */
   let x0 = null, dx = 0; view.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; deck.style.transition = "none"; if (e.pointerType === "mouse") view.setPointerCapture(e.pointerId); });
   view.addEventListener("pointermove", (e) => { if (x0 !== null) { dx = e.clientX - x0; deck.style.setProperty("--drag", dx * .35 + "px"); } });
