@@ -220,13 +220,13 @@
 /* give the scene room on desktop */
 @media (min-width: 1101px) {
   .hero__inner:has(.bld) { grid-template-columns: minmax(0, 1fr) minmax(0, min(540px, 44%)); gap: 56px; }
-  .hero__inner:has(.bld) .hero__title { font-size: clamp(40px, 4.9vw, 76px); }
+  .hero__inner:has(.bld) .hero__title { font-size: clamp(40px, 4.9vw, 68px); }
 }
 @media (min-width: 1360px) { .bld__stage { width: calc(100% + 56px); } }
 
 /* ---------- Home hero: tilted wall of recent designs ---------- */
 .hero__inner:has(.hwall) { grid-template-columns: minmax(0, 1fr) minmax(0, min(620px, 48%)); gap: 40px; }
-.hero__inner:has(.hwall) .hero__title { font-size: clamp(40px, 4.9vw, 76px); }
+.hero__inner:has(.hwall) .hero__title { font-size: clamp(40px, 4.9vw, 68px); }
 .hwall { position: relative; margin: -60px calc((100vw - min(1240px, 100vw - 2 * var(--gutter))) / -2) -60px 0; height: clamp(520px, 50vw, 760px); perspective: 1800px; overflow: hidden; overflow: clip;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent), linear-gradient(to right, transparent, #000 14%, #000 92%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent), linear-gradient(to right, transparent, #000 14%, #000 92%, transparent); mask-composite: intersect; }
 .hwall::before { content: ""; position: absolute; inset: 20% 14%; background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.057), transparent 70%); filter: blur(46px); }
@@ -235,8 +235,9 @@
 .hw-track { display: flex; flex-direction: column; gap: 16px; animation: hwUp 58s linear infinite; will-change: transform; }
 .hw-col:nth-child(2) .hw-track { animation-name: hwDown; animation-duration: 66s; }
 .hw-col:nth-child(3) .hw-track { animation-duration: 52s; }
-@keyframes hwUp { to { transform: translateY(calc(-50% - 8px)); } }
-@keyframes hwDown { from { transform: translateY(calc(-50% - 8px)); } to { transform: translateY(0); } }
+/* three copies per column, one copy per loop: the column can never run out of tiles */
+@keyframes hwUp { to { transform: translateY(calc((100% + var(--hg, 16px)) / -3)); } }
+@keyframes hwDown { from { transform: translateY(calc((100% + var(--hg, 16px)) / -3)); } to { transform: translateY(0); } }
 .hwall:hover .hw-track { animation-play-state: paused; }
 .hw-tile { position: relative; border-radius: 14px; overflow: hidden; background: #0E0F13; box-shadow: 0 0 0 1px rgba(242,239,234,.12), 0 30px 60px -30px rgba(0,0,0,.9); transition: transform .6s var(--ease), box-shadow .5s; }
 .hw-tile img { display: block; width: 100%; height: auto; filter: saturate(.95) brightness(.92); transition: filter .5s, opacity .7s; }
@@ -253,5 +254,5 @@
 .hw-cta:hover { background: rgba(255,255,255,0.45); box-shadow: none; }
 .hw-cta span { transition: transform .4s var(--ease); } .hw-cta:hover span { transform: translateX(4px); }
 @media (max-width: 1000px) { .hero__inner:has(.hwall) { grid-template-columns: 1fr; } .hwall { margin: 0 calc(-1 * clamp(16px, 5vw, 110px)); height: 460px; } .hw-cta { right: 24px; bottom: 28px; } }
-@media (max-width: 760px) { .hwall { height: 380px; } .hw-plane { inset: -45% -24%; gap: 10px; } .hw-track { gap: 10px; } .hw-tile { border-radius: 10px; } }
+@media (max-width: 760px) { .hwall { height: 380px; } .hw-plane { inset: -45% -24%; gap: 10px; } .hw-track { gap: 10px; --hg: 10px; } .hw-tile { border-radius: 10px; } }
 @media (prefers-reduced-motion: reduce) { .hw-track { animation: none; } }

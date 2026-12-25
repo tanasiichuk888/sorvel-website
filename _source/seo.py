@@ -80,7 +80,7 @@ def text(s): return re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", html.une
 
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": ["Sorvel", "Sorvel Agency", "sorvel.agency"], "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/img/brand/logo-512.png", "width": 512, "height": 512},
-       "image": SITE + "/img/og/default.jpg",
+       "image": SITE + "/img/og/sorvel.jpg",
        "description": "Design and development studio for startups and growing businesses, across every industry, from SaaS, fintech and e-commerce to real estate, healthcare, legal and travel. Websites, online stores, web and mobile apps, product UI and brand identity, built in Webflow, Framer, WordPress, Shopify and Next.js.",
        "founder": {"@id": SITE + "/#founder"}, "sameAs": [LINKEDIN, "https://www.upwork.com/freelancers/mykola888", "https://www.fiverr.com/tanasiychuk8", "https://www.behance.net/tanasiichuk8", "https://dribbble.com/koliafree11"],
        "knowsAbout": ["Web design", "UI/UX design", "Product design", "Brand identity", "Webflow", "Framer", "WordPress", "Shopify", "Next.js", "Web app development", "Mobile app development", "Website migration", "SEO", "Answer engine optimization", "Figma"],
@@ -152,7 +152,7 @@ def process(path):
     url = clean_url(rel)
     is_case = rel.startswith("work/"); is_service = rel.startswith("services/"); is_post = rel.startswith("blog/")
     slug = os.path.basename(rel)[:-5]
-    og = f"{SITE}/img/og/{slug}.jpg" if (is_case or is_post) and os.path.exists(f"{W}/img/og/{slug}.jpg") else f"{SITE}/img/og/default.jpg"
+    og = f"{SITE}/img/og/{slug}.jpg" if (is_case or is_post) and os.path.exists(f"{W}/img/og/{slug}.jpg") else f"{SITE}/img/og/sorvel.jpg"
     E = lambda v: html.escape(v, quote=True)
 
     tags = []
