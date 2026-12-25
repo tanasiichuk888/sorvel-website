@@ -3,7 +3,7 @@ sys.path.insert(0, "SOURCE_DIR")
 W = "WEBSITE_DIR/work/"
 src = open(W + "awswrap.html").read()
 src = src.replace('<img fetchpriority="low" ', '<img ')  # undo the SEO pass tweak so templates match
-src = re.sub(r'<title>AWS Wrap[^<]*</title>', '<title>AWS Wrap case study | Sorvel Studio</title>', src)  # restore the template title
+src = re.sub(r'<title>AWS Wrap[^<]*</title>', '<title>AWS Wrap case study | Sorvel Agency</title>', src)  # restore the template title
 
 # reuse the iPhone frame markup from the AWS page
 phone_tpl = re.search(r'(<div class="cs-cover__phone iphone".*?<img src=")[^"]+(" alt="" width="393" height="852"></span></span></span></div>)', src, re.S)
@@ -274,7 +274,7 @@ main = main.replace("MOREWORK\n", src[a:b])
 h0 = src.index('  <main class="cs cs--aw">')
 h1 = src.index("  </main>") + len("  </main>")
 out = src[:h0] + main + src[h1:]
-out = out.replace("<title>AWS Wrap case study | Sorvel Studio</title>", "<title>College Classics case study | Sorvel Studio</title>")
+out = out.replace("<title>AWS Wrap case study | Sorvel Agency</title>", "<title>College Classics case study | Sorvel Agency</title>")
 out = re.sub(r'<meta name="description" content="[^"]*" />', '<meta name="description" content="How Sorvel designed and built the College Classics Shopify store in 28 days: an editorial varsity jacket shop with 44 colourways linked by swatches." />', out, 1)
 out = out.replace('href="../css/case.css"', 'href="../css/case.css?v=9"')
 out = out.replace('<script src="../js/case.js?v=8"></script>', '<script src="../js/case.js?v=9"></script>')

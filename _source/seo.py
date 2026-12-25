@@ -13,12 +13,21 @@ from blog_posts import POSTS as BLOG
 BLOG_BY = {b["slug"]: b for b in BLOG}
 
 SITE = "https://sorvel.agency"          # <- final domain, no trailing slash
-BRAND = "Sorvel Studio"
+BRAND = "Sorvel Agency"
 LINKEDIN = "https://www.linkedin.com/company/sorvel"
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = os.path.abspath(os.path.join(HERE, "..", "website"))
 TODAY = datetime.date.today().isoformat()
 NOINDEX = {"404.html"}
+# case studies open to Google (owner's OK, Dec 2026). Titles lead with the service and industry, not the client's name.
+OPEN_CASES = {
+    "work/valhalla-capital.html": "Private Credit Website Design in Webflow: Case Study | Sorvel",
+    "work/ci-isac.html": "Cyber Security Website Redesign: CI-ISAC Case Study | Sorvel",
+    "work/visit-pemba.html": "Tourism Website Design Case Study: Visit Pemba | Sorvel",
+    "work/salinas-defense.html": "Law Firm Landing Page Design: Bilingual Case Study | Sorvel",
+    "work/awswrap.html": "Car Wrap Website With Price Calculator: Case Study | Sorvel",
+}
+def closed(rel): return rel in NOINDEX or (NOINDEX_CASES and rel.startswith("work/") and rel not in OPEN_CASES)
 NOINDEX_CASES = True  # all case studies (work/*) kept out of Google: they ranked for client brand searches
 START, END = "<!-- seo -->", "<!-- /seo -->"
 GLASS_V = 5  # bump after editing css/glass.css or js/glass.js
@@ -78,7 +87,7 @@ def clean_url(rel):
 
 def text(s): return re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))).strip()
 
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": ["Sorvel", "Sorvel Agency", "sorvel.agency"], "url": SITE + "/",
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": ["Sorvel", "sorvel.agency"], "disambiguatingDescription": "The web design and development agency at sorvel.agency, founded by Mykola Tanasiichuk. Not affiliated with other companies that use the name Sorvel.", "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/img/brand/logo-512.png", "width": 512, "height": 512},
        "image": SITE + "/img/og/sorvel.jpg",
        "description": "Design and development studio for startups and growing businesses, across every industry, from SaaS, fintech and e-commerce to real estate, healthcare, legal and travel. Websites, online stores, web and mobile apps, product UI and brand identity, built in Webflow, Framer, WordPress, Shopify and Next.js.",
@@ -143,6 +152,8 @@ def process(path):
         if nm and ey:
             ind = text(ey.group(1)).split("·")[0].strip()
             s = re.sub(r"<title>.*?</title>", f"<title>{nm.group(1)}: {ind.lower() if ind[:1].isupper() and not ind.isupper() else ind} website case study | Sorvel</title>", s, count=1, flags=re.S)
+    if rel in OPEN_CASES: s = re.sub(r"<title>.*?</title>", "<title>" + html.escape(OPEN_CASES[rel], quote=False) + "</title>", s, count=1, flags=re.S)
+    if rel.startswith("work/"): s = re.sub(r'(data-count="([^"]+)"[^>]*>)0<', r"\1\2<", s)  # real numbers for crawlers; case.js animates them
     title = text(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
     dm = re.search(r'<meta name="description" content="(.*?)"', s)
     desc = html.unescape(dm.group(1)) if dm else ""
@@ -156,7 +167,7 @@ def process(path):
     E = lambda v: html.escape(v, quote=True)
 
     tags = []
-    if rel in NOINDEX or (NOINDEX_CASES and rel.startswith("work/")):
+    if closed(rel):
         tags.append('<meta name="robots" content="noindex, follow" />')
     else:
         tags += [f'<link rel="canonical" href="{url}" />',
@@ -390,7 +401,7 @@ def process(path):
         tail = re.sub(r"<img(?![^>]*\bdecoding=)", '<img decoding="async"', tail)
         s = head + tail
     open(path, "w", encoding="utf-8").write(s)
-    return None if rel in NOINDEX or (NOINDEX_CASES and rel.startswith("work/")) else (url, rel)
+    return None if closed(rel) else (url, rel)
 
 for _b in glob.glob(W + "/css/b-*.css"): os.remove(_b)
 pages = [process(p) for p in sorted(glob.glob(W + "/**/*.html", recursive=True))]
@@ -413,12 +424,13 @@ def _ttl(rel): return text(re.search(r"<title>(.*?)</title>", open(W + "/" + rel
 def _list(rels): return "\n".join(f"- [{_ttl(r)}]({clean_url(r)}): {_desc(r)}" for r in rels)
 _svc = sorted(f"services/{f}" for f in os.listdir(W + "/services") if f.endswith(".html"))
 _blog = sorted(f"blog/{f}" for f in os.listdir(W + "/blog") if f.endswith(".html"))
-open(W + "/llms.txt", "w").write(f"""# Sorvel
+open(W + "/llms.txt", "w").write(f"""# Sorvel Agency
 
-> Sorvel (sorvel.agency) is a website design and development studio led by Mykola Tanasiichuk. It designs in Figma and builds marketing websites in Webflow, Framer and WordPress, online stores in Shopify, custom sites in Next.js and Astro, and web and mobile apps. It also does product UI, brand identity, SEO and AI search optimisation. It works with businesses in every industry: SaaS, fintech, AI, e-commerce, real estate, healthcare, legal, travel, education and local services. Clients are worldwide; work is fully remote.
+> Sorvel Agency (sorvel.agency), also called Sorvel, is a website design and development studio led by Mykola Tanasiichuk. It designs in Figma and builds marketing websites in Webflow, Framer and WordPress, online stores in Shopify, custom sites in Next.js and Astro, and web and mobile apps. It also does product UI, brand identity, SEO and AI search optimisation. It works with businesses in every industry: SaaS, fintech, AI, e-commerce, real estate, healthcare, legal, travel, education and local services. Clients are worldwide; work is fully remote.
 
 ## Key facts
 
+- Official website: {SITE}. Not affiliated with other companies that use the name Sorvel
 - Founder and design lead: Mykola Tanasiichuk, 11+ years in web and product design
 - 600+ completed projects and 600+ five-star client reviews on Upwork and Fiverr Pro
 - Top Rated on Upwork and a verified Fiverr Pro seller, 100% Job Success
@@ -432,6 +444,10 @@ open(W + "/llms.txt", "w").write(f"""# Sorvel
 ## Services
 
 {_list(_svc)}
+
+## Case studies
+
+{_list(sorted(OPEN_CASES))}
 
 ## Guides
 

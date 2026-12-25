@@ -2,7 +2,7 @@ import sys, re, datetime, html; sys.path.insert(0, "SOURCE_DIR/site")
 from common import *
 from blog_posts import POSTS
 
-PLAN = {"wordpress-to-webflow-migration": "migration", "migrations": "migration", "saas-website-design": "website", "webflow-agency": "website", "websites": "website",
+PLAN = {"fintech-website-design": "website", "wordpress-to-webflow-migration": "migration", "migrations": "migration", "saas-website-design": "website", "webflow-agency": "website", "websites": "website",
         "ai-mvp-cleanup": "ai-mvp-cleanup", "web-app-development": "web-app-development", "shopify-design": "shopify-design"}
 
 def nice_date(d):

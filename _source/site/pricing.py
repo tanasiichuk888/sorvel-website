@@ -241,7 +241,7 @@ def pricing():
       ("Can we start small?", "Yes. The $750 UX audit is the easiest way to see how we work, and the full fee is credited if you continue."),
     ])
     body += cta(p, "Ready when you are", "Get an exact quote <br>in 24 hours.")
-    page("pricing.html", "Pricing | Sorvel Studio", "Clear pricing for websites, landing pages, product UI, brand and migrations, as fixed-price projects or monthly plans.", "pricing", body, p, dock=False, extra_js=("pages", "fx", "svc", "scenes", "estimate"))
+    page("pricing.html", "Pricing | Sorvel Agency", "Clear pricing for websites, landing pages, product UI, brand and migrations, as fixed-price projects or monthly plans.", "pricing", body, p, dock=False, extra_js=("pages", "fx", "svc", "scenes", "estimate"))
     f = ROOT + "pricing.html"; h = open(f).read()
     open(f, "w").write(h.replace("</head>", '  <link rel="stylesheet" href="css/estimate.css" />\n</head>', 1))
 

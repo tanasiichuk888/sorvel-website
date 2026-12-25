@@ -1,9 +1,10 @@
-# Sorvel
+# Sorvel Agency
 
-> Sorvel (sorvel.agency) is a website design and development studio led by Mykola Tanasiichuk. It designs in Figma and builds marketing websites in Webflow, Framer and WordPress, online stores in Shopify, custom sites in Next.js and Astro, and web and mobile apps. It also does product UI, brand identity, SEO and AI search optimisation. It works with businesses in every industry: SaaS, fintech, AI, e-commerce, real estate, healthcare, legal, travel, education and local services. Clients are worldwide; work is fully remote.
+> Sorvel Agency (sorvel.agency), also called Sorvel, is a website design and development studio led by Mykola Tanasiichuk. It designs in Figma and builds marketing websites in Webflow, Framer and WordPress, online stores in Shopify, custom sites in Next.js and Astro, and web and mobile apps. It also does product UI, brand identity, SEO and AI search optimisation. It works with businesses in every industry: SaaS, fintech, AI, e-commerce, real estate, healthcare, legal, travel, education and local services. Clients are worldwide; work is fully remote.
 
 ## Key facts
 
+- Official website: https://sorvel.agency. Not affiliated with other companies that use the name Sorvel
 - Founder and design lead: Mykola Tanasiichuk, 11+ years in web and product design
 - 600+ completed projects and 600+ five-star client reviews on Upwork and Fiverr Pro
 - Top Rated on Upwork and a verified Fiverr Pro seller, 100% Job Success
@@ -38,9 +39,20 @@
 - [WordPress Development Agency](https://sorvel.agency/services/wordpress-development): Custom WordPress design and development: fast, secure sites built without bloated page builders, with an editor your team can use. Fixed quote in 24 hours.
 - [WordPress to Webflow Migration](https://sorvel.agency/services/wordpress-to-webflow-migration): Move your site from WordPress to Webflow without losing rankings: content import, a 301 redirect map, meta and schema kept, and 30 days of Search Console checks.
 
+## Case studies
+
+- [Car Wrap Website With Price Calculator: Case Study](https://sorvel.agency/work/awswrap): How Sorvel designed and built the AWS Wrap website in WordPress in one month, with an interactive paint protection price calculator.
+- [Cyber Security Website Redesign: CI-ISAC Case Study](https://sorvel.agency/work/ci-isac): How Sorvel redesigned the CI-ISAC Australia website: nine page designs in Figma that turn a cyber threat intelligence membership into one clear offer, built in Webflow.
+- [Law Firm Landing Page Design: Bilingual Case Study](https://sorvel.agency/work/salinas-defense): How Sorvel designed and built a bilingual, call-first Webflow landing page for Salinas Defense, a Houston criminal defense firm.
+- [Private Credit Website Design in Webflow: Case Study](https://sorvel.agency/work/valhalla-capital): How Sorvel designed a Figma system and built the Valhalla Capital Partners website in Webflow, with a three-step accredited-investor eligibility check.
+- [Tourism Website Design Case Study: Visit Pemba](https://sorvel.agency/work/visit-pemba): Visit Pemba is the travel guide for Pemba Island in the Zanzibar archipelago. We designed a website that sells the island through its landscapes, local…
+
 ## Guides
 
 - [B2B Website Design: Build a Site That Brings Leads (2026)](https://sorvel.agency/blog/b2b-website-design): B2B website design guide: how buyers decide, the pages and proof you need, lead capture that works, platform choice, costs and timelines.
+- [Best Agencies to Fix a Lovable App (2027): Prices Compared](https://sorvel.agency/blog/best-agencies-to-fix-lovable-app): Who can fix a Lovable, Bolt, v0 or Cursor app? Seven teams compared for 2027 by published price, speed, security and design, from $499 checks to full rebuilds.
+- [Best Fintech Website Design Agencies (2027)](https://sorvel.agency/blog/best-fintech-website-design-agencies): Seven fintech website design agencies compared for 2027: what each is best for, published prices and timelines, proof you can check, and who should not hire them.
+- [Best SaaS Website Design Agencies (2027): 7 Compared](https://sorvel.agency/blog/best-saas-website-design-agencies): Seven SaaS website design agencies compared for 2027 by best fit, platform, published price and timeline, with honest notes on when to choose someone else.
 - [Best Website Builder for Small Business in 2027](https://sorvel.agency/blog/best-website-builder-for-small-business): Best website builder for small business in 2027: Webflow, Framer, WordPress, Wix, Squarespace and Shopify compared on cost, editing, SEO and design.
 - [Construction Website Design: Cost, Pages & Hiring](https://sorvel.agency/blog/construction-website-design): Plan a construction company website that helps buyers assess your work and request a quote. Compare scope, costs, project pages and agency proposals.
 - [Dental Website Design 2026: Cost, Must-Haves and HIPAA](https://sorvel.agency/blog/dental-website-design): Dental website design in 2026: real price ranges, the pages that win new patients, online booking, HIPAA-safe forms, local SEO and how to choose a designer.

@@ -2,7 +2,7 @@ import re, html
 W = "WEBSITE_DIR/work/"
 src = open(W + "awswrap.html").read()
 src = src.replace('<img fetchpriority="low" ', '<img ')  # undo the SEO pass tweak so templates match
-src = re.sub(r'<title>AWS Wrap[^<]*</title>', '<title>AWS Wrap case study | Sorvel Studio</title>', src)  # restore the template title
+src = re.sub(r'<title>AWS Wrap[^<]*</title>', '<title>AWS Wrap case study | Sorvel Agency</title>', src)  # restore the template title
 I = "../img/work/ci-isac/"
 
 def shot(img, alt):
@@ -42,13 +42,13 @@ main = f'''  <main class="cs cs--ci">
           <span class="line"><span class="line__in" style="--d:.15s">Threat intelligence,</span></span>
           <span class="line"><span class="line__in" style="--d:.25s">sold like a <span class="accent">product</span>.</span></span>
         </h1>
-        <p class="cs-lead" data-intro style="--d:.4s">CI-ISAC Australia is the not-for-profit intelligence sharing community for Australia's critical infrastructure and essential services, with 160+ member organisations from national telcos to regional GPs. We redesigned their WordPress site as a lighter, product-led website: nine page designs in Figma that turn a complex membership into one clear offer, with the Webflow build now under way.</p>
+        <p class="cs-lead" data-intro style="--d:.4s">CI-ISAC Australia is the not-for-profit intelligence sharing community for Australia's critical infrastructure and essential services, with 100+ member organisations from national telcos to regional GPs. We redesigned their WordPress site as a lighter, product-led website: nine page designs in Figma that turn a complex membership into one clear offer, built in Webflow and now live.</p>
 
         <dl class="cs-facts" data-intro style="--d:.5s">
           <div><dt>Client</dt><dd>CI-ISAC Australia</dd></div>
           <div><dt>Scope</dt><dd>Website redesign, Webflow build, icon set</dd></div>
           <div><dt>Platform</dt><dd>WordPress → Figma → Webflow</dd></div>
-          <div><dt>Status</dt><dd>Design done, Webflow build in progress</dd></div>
+          <div><dt>Status</dt><dd>Live since late 2026</dd></div>
         </dl>
       </div>
 
@@ -100,7 +100,7 @@ main = f'''  <main class="cs cs--ci">
           <div class="cs-phase" style="--i:0"><p class="cs-phase__when">Structure</p><h3>From wireframes to a site map</h3><p>We took the team's wireframes and site map, cut the old site down to about ten pages and planned a CMS for analysis and news.</p><ul><li>Wireframe review</li><li>New site map</li><li>Content plan</li></ul></div>
           <div class="cs-phase" style="--i:1"><p class="cs-phase__when">Homepage</p><h3>Light SaaS, dark navy</h3><p>Deep navy, a signal orange for actions and night photos of real Australian infrastructure instead of hooded-hacker stock art.</p><ul><li>Homepage design</li><li>Revisions in Figma</li><li>Colour and type system</li></ul></div>
           <div class="cs-phase" style="--i:2"><p class="cs-phase__when">All pages</p><h3>Nine page designs</h3><p>About, Sectors, Membership, Resources, an article template, the SOCI Act review, TLP designations and Contact, plus a custom icon set.</p><ul><li>8 inner page designs</li><li>Article template</li><li>Custom icon set</li></ul></div>
-          <div class="cs-phase" style="--i:3"><p class="cs-phase__when">Build</p><h3>Webflow, in progress</h3><p>A native Webflow build with CMS collections for resources and events, and the existing posts moved over from WordPress.</p><ul><li>Webflow build</li><li>CMS and filters</li><li>Post migration</li></ul></div>
+          <div class="cs-phase" style="--i:3"><p class="cs-phase__when">Build</p><h3>Native Webflow</h3><p>A native Webflow build with CMS collections for resources and events, and the existing posts moved over from WordPress.</p><ul><li>Webflow build</li><li>CMS and filters</li><li>Post migration</li></ul></div>
         </div>
       </div>
     </section>
@@ -110,7 +110,7 @@ main = f'''  <main class="cs cs--ci">
       <div class="wrap">
         <p class="eyebrow" data-reveal>At a glance</p>
         <div class="cs-bench">
-          <div data-reveal><b><span data-count="160">0</span>+</b><span>Member organisations</span><em>From national telcos to regional GPs</em></div>
+          <div data-reveal><b><span data-count="100">0</span>+</b><span>Member organisations</span><em>From national telcos to regional GPs</em></div>
           <div data-reveal style="--d:.06s"><b><span data-count="19">0</span></b><span>Products in every membership</span><em>Across 3 pillars, no add-ons</em></div>
           <div data-reveal style="--d:.12s"><b><span data-count="9">0</span></b><span>Page designs in Figma</span><em>One system, ready for Webflow</em></div>
           <div data-reveal style="--d:.18s"><b><span data-count="4">0</span> <small>hours</small></b><span>Saved per actionable advisory</span><em>As reported by members</em></div>
@@ -213,7 +213,7 @@ main = f'''  <main class="cs cs--ci">
           <div data-reveal><b>9 designs</b><span>a complete page system in Figma, reviewed through comments on the frames</span></div>
           <div data-reveal style="--d:.06s"><b>19 products</b><span>grouped into three clear pillars</span></div>
           <div data-reveal style="--d:.12s"><b>CMS-ready</b><span>resources, events and articles planned as collections</span></div>
-          <div data-reveal style="--d:.18s"><b>Webflow</b><span>build in progress, posts moving over from WordPress</span></div>
+          <div data-reveal style="--d:.18s"><b>Webflow</b><span>built natively, with posts moved over from WordPress</span></div>
         </div>
         <div class="cs-got" data-reveal>
           <h3>What CI-ISAC <br>gets from the project</h3>
@@ -240,7 +240,7 @@ main = main.replace("MOREWORK\n", src[a:b])
 h0 = src.index('  <main class="cs cs--aw">')
 h1 = src.index("  </main>") + len("  </main>")
 out = src[:h0] + main + src[h1:]
-out = out.replace("<title>AWS Wrap case study | Sorvel Studio</title>", "<title>CI-ISAC Australia case study | Sorvel Studio</title>")
+out = out.replace("<title>AWS Wrap case study | Sorvel Agency</title>", "<title>CI-ISAC Australia case study | Sorvel Agency</title>")
 out = re.sub(r'<meta name="description" content="[^"]*" />', '<meta name="description" content="How Sorvel redesigned the CI-ISAC Australia website: nine page designs in Figma that turn a cyber threat intelligence membership into one clear offer, built in Webflow." />', out, count=1)
 out = re.sub(r'href="../css/case.css(\?v=\d+)?"', 'href="../css/case.css?v=12"', out)
 out = re.sub(r'<script src="../js/case.js\?v=\d+"></script>', '<script src="../js/case.js?v=12"></script>', out)

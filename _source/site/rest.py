@@ -9,7 +9,7 @@ def about():
     p = ""
     body = studio.page_body(btn_primary, btn_ghost, crew())
     body += cta(p)
-    page("about.html", "About | Sorvel Studio", "Sorvel is a senior web design and development studio led by Mykola Tanasiichuk: 11+ years, 600+ projects, clients in every industry.", "about", body, p, extra_js=("pages", "fx", "svc", "scenes", "orbit", "studio"))
+    page("about.html", "About | Sorvel Agency", "Sorvel is a senior web design and development studio led by Mykola Tanasiichuk: 11+ years, 600+ projects, clients in every industry.", "about", body, p, extra_js=("pages", "fx", "svc", "scenes", "orbit", "studio"))
     f = ROOT + "about.html"; s = open(f).read()
     open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/orbit.css" />\n  <link rel="stylesheet" href="css/studio.css" />\n</head>', 1))
 
@@ -22,7 +22,7 @@ def reviews():
     import voices
     body = voices.page_body(data, btn_primary, btn_ghost, pcard("valhalla-capital", p) + pcard("ci-isac", p))
     body += cta(p, title="Let's make you <br>the next review.")
-    page("reviews.html", "Reviews | Sorvel Studio", "Real client reviews for Sorvel Studio, quoted word for word. 5.0 from clients all over the world.", "reviews", body, p, extra_js=("pages", "fx", "svc", "scenes", "voices"))
+    page("reviews.html", "Reviews | Sorvel Agency", "Real client reviews for Sorvel Agency, quoted word for word. 5.0 from clients all over the world.", "reviews", body, p, extra_js=("pages", "fx", "svc", "scenes", "voices"))
     f = ROOT + "reviews.html"; s = open(f).read()
     open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/voices.css" />\n</head>', 1))
 
@@ -47,7 +47,7 @@ def legal(path, title, eyebrow, lines, lead, sections, desc):
 
 PRIVACY = [
   ("summary", "In short", "<p>We collect only what you send us, use it only to reply and run your project, and never sell it. This website uses no advertising cookies. Google Analytics runs in a cookieless mode, so we only keep anonymous statistics about how the site is used.</p>"),
-  ("who", "Who we are", "<p>This website and the Sorvel Studio brand are run by Mykola Tanasiichuk, a sole proprietor (FOP) registered in Ukraine, who is responsible for the personal data described in this policy. For anything about your data, write to <a href=\"mailto:hello@sorvel.agency\">hello@sorvel.agency</a>.</p>"),
+  ("who", "Who we are", "<p>This website and the Sorvel Agency brand are run by Mykola Tanasiichuk, a sole proprietor (FOP) registered in Ukraine, who is responsible for the personal data described in this policy. For anything about your data, write to <a href=\"mailto:hello@sorvel.agency\">hello@sorvel.agency</a>.</p>"),
   ("collect", "What we collect", "<p>When you fill in the project form or write to us, we receive what you choose to share:</p><ul><li>your name and email address;</li><li>your company name, if given;</li><li>details about your project, timeline, platform and budget;</li><li>anything else you write in your message or attach.</li></ul><p>When you ask for a free mini-audit, we receive your website address and email. We use them to look at your public website and send you the audit.</p><p>When you message us on Telegram, we also see your Telegram name and username.</p>"),
   ("use", "How we use it", "<p>We use your information to reply to your enquiry, prepare a plan and quote, and run the project if we work together. We may keep your contact details to send project-related messages. We do not send newsletters or marketing emails unless you ask for them.</p>"),
   ("basis", "Why we're allowed to use it", "<p>We use what you send us to answer your enquiry and to prepare or carry out a project with you. The anonymous site statistics rely on our legitimate interest in understanding which pages are useful and keeping the site working well; they can't be used to identify you.</p>"),
@@ -59,7 +59,7 @@ PRIVACY = [
   ("changes", "Changes to this policy", "<p>If we change this policy, we'll update the date at the top of this page. Significant changes will be highlighted here.</p>"),
 ]
 TERMS = [
-  ("about", "About these terms", "<p>These terms cover the use of this website and the design and development services provided by Sorvel Studio (\"we\", \"us\"). Each project also has its own written proposal. If the proposal and these terms differ, the proposal wins.</p>"),
+  ("about", "About these terms", "<p>These terms cover the use of this website and the design and development services provided by Sorvel Agency (\"we\", \"us\"). Each project also has its own written proposal. If the proposal and these terms differ, the proposal wins.</p>"),
   ("site", "Using this website", "<p>You may browse this website and share links to it. You may not copy its design, text or images for your own use without our permission. Project images and case studies are shown with our clients' permission and remain the property of their owners.</p>"),
   ("projects", "Proposals and scope", "<p>Before a project starts, we send a written proposal with the scope, timeline, price and number of revision rounds. Work starts once you accept it in writing and the first payment is received. Anything outside the agreed scope is quoted separately before we do it.</p>"),
   ("payment", "Payment", "<p>Fixed-price projects are usually paid in two milestones: 50% to start and 50% before launch or handover. Monthly plans are paid in advance each month. Prices are in US dollars and exclude any taxes or fees charged by your bank or payment provider. Paid plan months and completed milestones are non-refundable.</p>"),
@@ -84,13 +84,13 @@ def notfound():
       </div>
     </section>
 '''
-    page("404.html", "Page not found | Sorvel Studio", "This page doesn't exist.", "", body, p, dock=False)
+    page("404.html", "Page not found | Sorvel Agency", "This page doesn't exist.", "", body, p, dock=False)
 
 if __name__ == "__main__":
     about(); reviews(); notfound()
-    legal("privacy.html", "Privacy policy | Sorvel Studio", "Privacy policy", ["Your data,", 'kept <span class="accent">simple</span>.'],
+    legal("privacy.html", "Privacy policy | Sorvel Agency", "Privacy policy", ["Your data,", 'kept <span class="accent">simple</span>.'],
           "What we collect when you contact us, why, and what you can ask us to do with it. Written in plain English.", PRIVACY,
-          "How Sorvel Studio collects, uses and protects the information you send us.")
-    legal("terms.html", "Terms | Sorvel Studio", "Terms", ["Clear terms,", 'no <span class="accent">fine print</span>.'],
+          "How Sorvel Agency collects, uses and protects the information you send us.")
+    legal("terms.html", "Terms | Sorvel Agency", "Terms", ["Clear terms,", 'no <span class="accent">fine print</span>.'],
           "How proposals, payments, ownership and timelines work when you hire us. Each project also gets its own written proposal.", TERMS,
-          "Terms for using the Sorvel Studio website and hiring us for design and development.")
+          "Terms for using the Sorvel Agency website and hiring us for design and development.")

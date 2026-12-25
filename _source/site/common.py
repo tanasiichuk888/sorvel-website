@@ -167,7 +167,7 @@ def nav(p, active=""):
     menu = "".join(f'<a href="{p}services/{s}.html"><i><svg viewBox="0 0 24 24">{ICON[ic]}</svg></i><b>{t.replace("&", "&amp;")}</b><small>{d}</small></a>' for s, t, d, ic in SERVICES)
     return f'''  <header class="nav" data-intro style="--d:0s">
     <div class="nav__inner">
-      <a class="nav__logo" href="{p}index.html" aria-label="Sorvel Studio home">
+      <a class="nav__logo" href="{p}index.html" aria-label="Sorvel Agency home">
         <img src="{p}img/brand/logo.svg" alt="Sorvel" width="296" height="94">
       </a>
       <nav class="nav__links" aria-label="Main">
@@ -191,7 +191,7 @@ def footer(p):
     <div class="wrap">
       <div class="foot__top">
         <div class="foot__brand">
-          <a class="foot__logo" href="{p}index.html" aria-label="Sorvel Studio home"><img src="{p}img/brand/logo.svg" alt="Sorvel" width="296" height="94" loading="lazy"></a>
+          <a class="foot__logo" href="{p}index.html" aria-label="Sorvel Agency home"><img src="{p}img/brand/logo.svg" alt="Sorvel" width="296" height="94" loading="lazy"></a>
           <p class="foot__tag">Design, build and grow <br>with one senior team.</p>
           <p class="foot__time"><span class="status__dot" aria-hidden="true"></span> Our time <b class="clock">--:--</b> CET · replies in ~10 min</p>
         </div>
@@ -202,7 +202,7 @@ def footer(p):
           <div><h4>Follow</h4><a href="https://www.linkedin.com/company/sorvel" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/tanasiichuk8" target="_blank" rel="noopener">Behance</a><a href="https://dribbble.com/koliafree11" target="_blank" rel="noopener">Dribbble</a></div>
         </nav>
       </div>
-      <div class="foot__bottom"><span>© <span class="year">2026</span> Sorvel Studio</span><span class="foot__legal"><a href="{p}privacy.html">Privacy</a><a href="{p}terms.html">Terms</a></span><a href="#top">Back to top ↑</a></div>
+      <div class="foot__bottom"><span>© <span class="year">2026</span> Sorvel Agency</span><span class="foot__legal"><a href="{p}privacy.html">Privacy</a><a href="{p}terms.html">Terms</a></span><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
 '''

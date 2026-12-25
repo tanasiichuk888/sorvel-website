@@ -2,7 +2,7 @@ import re
 W = "WEBSITE_DIR/work/"
 src = open(W + "awswrap.html").read()
 src = src.replace('<img fetchpriority="low" ', '<img ')  # undo the SEO pass tweak so templates match
-src = re.sub(r'<title>AWS Wrap[^<]*</title>', '<title>AWS Wrap case study | Sorvel Studio</title>', src)  # restore the template title
+src = re.sub(r'<title>AWS Wrap[^<]*</title>', '<title>AWS Wrap case study | Sorvel Agency</title>', src)  # restore the template title
 I = "../img/work/varsity-city/"
 
 def shot(img, alt):
@@ -255,7 +255,7 @@ main = main.replace("MOREWORK\n", src[a:b])
 h0 = src.index('  <main class="cs cs--aw">')
 h1 = src.index("  </main>") + len("  </main>")
 out = src[:h0] + main + src[h1:]
-out = out.replace("<title>AWS Wrap case study | Sorvel Studio</title>", "<title>Varsity City case study | Sorvel Studio</title>")
+out = out.replace("<title>AWS Wrap case study | Sorvel Agency</title>", "<title>Varsity City case study | Sorvel Agency</title>")
 out = re.sub(r'<meta name="description" content="[^"]*" />', '<meta name="description" content="How Sorvel is redesigning the Varsity City Shopify store: a homepage with a clear path for brands, teams, universities and schools, built around the jacket designer." />', out, count=1)
 out = re.sub(r'href="../css/case.css(\?v=\d+)?"', 'href="../css/case.css?v=11"', out)
 out = re.sub(r'<script src="../js/case.js\?v=\d+"></script>', '<script src="../js/case.js?v=11"></script>', out)

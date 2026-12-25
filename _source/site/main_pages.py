@@ -69,7 +69,7 @@ def work():
     </dialog>
 '''
     body += cta(p, "Your project next", "Let's make yours <br>the next case study.")
-    page("work.html", "Work | Sorvel Studio", f"{N} websites, online stores, dashboards and apps by Sorvel, for finance, SaaS, AI, industry, travel and local business.", "work", body, p, extra_js=("pages", "fx", "svc", "scenes", "ring", "work"))
+    page("work.html", "Work | Sorvel Agency", f"{N} websites, online stores, dashboards and apps by Sorvel, for finance, SaaS, AI, industry, travel and local business.", "work", body, p, extra_js=("pages", "fx", "svc", "scenes", "ring", "work"))
     f = ROOT + "work.html"; s = open(f).read()
     open(f, "w").write(s.replace("</head>", '  <link rel="stylesheet" href="css/work.css" />\n</head>', 1))
 
@@ -226,7 +226,7 @@ def pricing():
       ("Do you offer discounts?", "Monthly plans already cost less than the same work as separate projects. For non-profits and early-stage teams, ask and we'll see what we can do."),
     ])
     body += cta(p, "Ready when you are", "Get an exact quote <br>in 24 hours.")
-    page("pricing.html", "Pricing | Sorvel Studio", "Clear pricing for websites, landing pages, product UI and brand, as fixed-price projects or flexible monthly plans.", "pricing", body, p)
+    page("pricing.html", "Pricing | Sorvel Agency", "Clear pricing for websites, landing pages, product UI and brand, as fixed-price projects or flexible monthly plans.", "pricing", body, p)
 
 # ======================= PROCESS =======================
 def process():
@@ -241,7 +241,7 @@ def process():
       ("What happens after the 30 days?", "You can edit the site yourself in the CMS, order small tasks as needed, or stay on a monthly plan for ongoing work."),
     ])
     body += cta(p, "Start with a brief", "A few lines <br>is all it takes.")
-    page("process.html", "Process | Sorvel Studio", "How Sorvel works: a written brief, a plan in 24 hours, design in Figma, build, launch and 30 days of free fixes. No calls needed.", "process", body, p, dock=False, extra_js=("pages", "fx", "svc", "scenes", "journey"))
+    page("process.html", "Process | Sorvel Agency", "How Sorvel works: a written brief, a plan in 24 hours, design in Figma, build, launch and 30 days of free fixes. No calls needed.", "process", body, p, dock=False, extra_js=("pages", "fx", "svc", "scenes", "journey"))
     f = ROOT + "process.html"; h = open(f).read()
     open(f, "w").write(h.replace("</head>", '  <link rel="stylesheet" href="css/journey.css" />\n</head>', 1))
 
@@ -356,7 +356,7 @@ def contact():
       ("Will you try to sell me on a call?", "No. You'll get everything in writing, and you can decide in your own time."),
       ("What if I only have a rough idea?", "That's fine. Tell us the goal and we'll suggest the simplest way to get there, with a price for each option."),
     ], title="Before you write")
-    page("contact.html", "Start a project | Sorvel Studio", "Send a short brief and get a written plan, timeline and fixed price within 24 hours. Email, Telegram or the form. No sales calls.", "contact", body, p)
+    page("contact.html", "Start a project | Sorvel Agency", "Send a short brief and get a written plan, timeline and fixed price within 24 hours. Email, Telegram or the form. No sales calls.", "contact", body, p)
 
 if __name__ == "__main__":
     work(); home_ring(); __import__('crew').home_crew(ROOT); process(); contact()
