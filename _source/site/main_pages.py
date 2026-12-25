@@ -231,76 +231,8 @@ def pricing():
 # ======================= PROCESS =======================
 def process():
     p = ""
-    steps = [
-      ("Day 0", "You send a brief", "A few lines through the form, by email or on Telegram. What you're building, what the site should do, any links or deadlines. No call needed.",
-       [("Short brief form", "5 min"), ("Links to examples you like", "optional"), ("NDA first, if you need one", "optional")]),
-      ("Within 24h", "You get a written plan", "We read everything, look at your current site and competitors, then reply with a clear plan: what we'll make, in what order, how long it takes and the fixed price.",
-       [("Scope and page list", ""), ("Timeline with milestones", ""), ("Fixed price, split in two", ""), ("Questions we need answered", "")]),
-      ("Days 1 to 3", "Kickoff", "Once you approve, we set up a shared board and folder. You send content and access, we send a short questionnaire about your audience, voice and goals.",
-       [("Shared board with every task", ""), ("Brand, content and access checklist", ""), ("Sitemap and messaging draft", "")]),
-      ("Weeks 1 to 3", "Design in Figma", "We start with structure and copy, then the look. You review on your own time, leave comments right on the design and see changes within 24 to 48 hours.",
-       [("Wireframes and copy structure", ""), ("Desktop and mobile design", ""), ("Interactive prototype", ""), ("Two rounds of revisions per page", "")]),
-      ("Weeks 2 to 5", "Build", "The approved design becomes a real site in Webflow, Framer or WordPress, with CMS, animations and forms. You get a private link and watch it come together.",
-       [("Pixel-accurate build", ""), ("CMS you can edit yourself", ""), ("Animations and interactions", ""), ("Speed, SEO and accessibility checks", "")]),
-      ("Launch +30 days", "Launch and aftercare", "We test on real devices, connect your domain and go live. For 30 days after launch, fixes are on us. After that, you can stay on a monthly plan.",
-       [("Cross-device QA", ""), ("Domain, redirects and analytics", ""), ("Video guide to edit your site", ""), ("30 days of free fixes", "")]),
-    ]
-    st = ""
-    for i, (when, h, desc, lis) in enumerate(steps):
-        li = "".join(f"<li>{a}{f'<em>{b}</em>' if b else ''}</li>" for a, b in lis)
-        st += f'          <div class="step" data-reveal><p class="step__when">{when}</p><div><h3>{h}</h3><p>{desc}</p></div><ul>{li}</ul></div>\n'
-    body = hero('<span>Process</span>', "How we work", ["Calm, written,", '<span class="accent">predictable</span>.'],
-                "No sales calls and no meetings for the sake of meetings. You send a brief, get a plan in writing and see real progress every few days, all on your own schedule.",
-                btn_primary("contact.html", "Send a brief") + btn_ghost("https://t.me/tanasiychuk8", "Write on Telegram", tg=True), p=p, visual=scenes.flow())
-    body += f'''
-    <section class="sec cs-brief" data-chapter="Why">
-      <div class="wrap pg-split">
-        <div data-reveal><p class="eyebrow">Why it works this way</p><h2 class="h2">Every decision <span class="dim">on record.</span></h2></div>
-        <div class="pg-prose" data-reveal style="--d:.08s">
-          <p>Calls feel productive, but half of what's said is forgotten by Friday. Writing things down is slower for an hour and faster for the whole project.</p>
-          <p>You review designs when it suits you, not when a meeting is booked. Feedback lands right on the screen it's about. And when someone new joins your team, the full history is already there.</p>
-          <p>It also means you never wait for us. Updates arrive every 24 to 48 hours, whether you asked or not.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Steps">
-      <div class="wrap">
-{sec_head("Step by step", 'From brief <span class="dim">to live site.</span>', "A typical website takes 3 to 6 weeks. A landing page, 1 to 2. Here's what happens in between.")}
-        <div class="steps">
-{st}        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Tools">
-      <div class="wrap">
-{sec_head("How we stay in touch", 'Simple tools, <span class="dim">no extra logins.</span>')}
-        <div class="tools">
-          <div data-reveal>{ico("figma")}<h3>Comments right on the design</h3><p>Click any spot in Figma and leave a note. We reply in the same thread, so nothing gets lost in long emails.</p></div>
-          <div data-reveal style="--d:.05s">{ico("grid")}<h3>Shared board</h3><p>Every task, its status and what's next, visible anytime.</p></div>
-          <div data-reveal style="--d:.1s">{ico("chat")}<h3>Telegram or email</h3><p>Quick questions get quick answers, during your working day.</p></div>
-          <div data-reveal style="--d:.15s">{ico("eye")}<h3>Short video walkthroughs</h3><p>For bigger milestones, a 3 minute recorded tour of what changed and why.</p></div>
-          <div data-reveal style="--d:.2s">{ico("doc")}<h3>Weekly written report</h3><p>What's done, what's next and anything we need from you.</p></div>
-          <div data-reveal style="--d:.25s">{ico("link")}<h3>Live preview link</h3><p>Watch the real site take shape, on any device.</p></div>
-          <div data-reveal style="--d:.3s">{ico("key")}<h3>Your accounts</h3><p>Figma, CMS and hosting live in your name from day one.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-chapter="Promises">
-      <div class="wrap">
-{sec_head("Our promises", 'What you can <span class="dim">hold us to.</span>')}
-        <div class="vals">
-          <div data-reveal>{ico("clock")}<h3>A reply in about 10 minutes</h3><p>On working days, every message gets an answer the same or next day.</p></div>
-          <div data-reveal style="--d:.05s">{ico("shield")}<h3>The price doesn't move</h3><p>The fixed price you approved is the price you pay, unless you add scope.</p></div>
-          <div data-reveal>{ico("users")}<h3>Senior people only</h3><p>The designer and developer on your project are the ones who do the work.</p></div>
-          <div data-reveal style="--d:.05s">{ico("eye")}<h3>Progress you can see</h3><p>Real updates every 24 to 48 hours, never a silent week.</p></div>
-          <div data-reveal>{ico("check")}<h3>Done means done</h3><p>Tested on real devices, fast, accessible and ready for search before launch.</p></div>
-          <div data-reveal style="--d:.05s">{ico("heart")}<h3>30 days of free fixes</h3><p>If something breaks after launch, we fix it, no questions asked.</p></div>
-        </div>
-      </div>
-    </section>
-'''
+    import journey
+    body = journey.body()
     body += faq([
       ("Do we ever need a call?", "No. Everything works in writing. If you'd still prefer a quick call at some point, just say so, but most clients never need one."),
       ("How much of my time does it take?", "About an hour at kickoff for content and access, then 15 to 30 minutes per review round. Everything else is on us."),
@@ -309,7 +241,9 @@ def process():
       ("What happens after the 30 days?", "You can edit the site yourself in the CMS, order small tasks as needed, or stay on a monthly plan for ongoing work."),
     ])
     body += cta(p, "Start with a brief", "A few lines <br>is all it takes.")
-    page("process.html", "Process | Sorvel Studio", "How Sorvel works: a written brief, a plan in 24 hours, design in Figma, build, launch and 30 days of free fixes. No calls needed.", "process", body, p)
+    page("process.html", "Process | Sorvel Studio", "How Sorvel works: a written brief, a plan in 24 hours, design in Figma, build, launch and 30 days of free fixes. No calls needed.", "process", body, p, dock=False, extra_js=("pages", "fx", "svc", "scenes", "journey"))
+    f = ROOT + "process.html"; h = open(f).read()
+    open(f, "w").write(h.replace("</head>", '  <link rel="stylesheet" href="css/journey.css" />\n</head>', 1))
 
 # ======================= CONTACT =======================
 def plans_json():
