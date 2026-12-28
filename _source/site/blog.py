@@ -3,7 +3,7 @@ from common import *
 from blog_posts import POSTS
 
 PLAN = {"fintech-website-design": "website", "wordpress-to-webflow-migration": "migration", "migrations": "migration", "saas-website-design": "website", "webflow-agency": "website", "websites": "website",
-        "ai-mvp-cleanup": "ai-mvp-cleanup", "web-app-development": "web-app-development", "shopify-design": "shopify-design"}
+        "ai-mvp-cleanup": "ai-mvp-cleanup", "web-app-development": "web-app-development", "shopify-design": "shopify-design", "mobile-app-development": "mobile-app-development", "pitch-deck-design": "pitch-deck-design", "brand-identity": "brand"}
 
 def nice_date(d):
     return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
@@ -25,6 +25,12 @@ def inline_cta(p, post):
         t, x = "Want a second pair of eyes on your app?", "Send a link and tell us what worries you. You get a written plan with what to fix first, the timeline and a fixed price within 24 hours."
     elif svc == "web-app-development":
         t, x = "Want a number for your own app?", "Describe the one thing users should be able to do. You get a written plan with scope, timeline and a fixed price within 24 hours."
+    elif svc == "mobile-app-development":
+        t, x = "Want a number for your own app?", "Tell us the one job the app should do. You get a written plan with scope, timeline and a fixed price within 24 hours."
+    elif svc == "pitch-deck-design":
+        t, x = "Have a deck or rough notes?", "Send them as they are. You get a written plan with scope, timeline and a fixed price within 24 hours."
+    elif svc == "brand-identity":
+        t, x = "Want a number for your own brand?", "Tell us what you sell and where the brand will be used. You get a written plan with scope, timeline and a fixed price within 24 hours."
     elif svc == "shopify-design":
         t, x = "Want a number for your own store?", "Send your store or product list. You get a written plan with scope, timeline and a fixed price within 24 hours."
     else:
@@ -97,7 +103,7 @@ def post_page(post):
     secs = "\n".join(f'          <h2 id="{sid}">{h}</h2>\n{b.strip()}' for sid, h, b in post["sections"]).replace("[[cta]]", inline_cta(p, post))
     secs = render(p, secs)
     cname, calt = post["cover"]
-    credit = "" if cname in ("c-best-fintech-website-design-agencies", "c-best-saas-website-design-agencies", "c-best-agencies-to-fix-lovable-app") else CREDIT  # own work, no stock photo
+    credit = "" if cname in ("c-best-fintech-website-design-agencies", "c-best-saas-website-design-agencies", "c-best-agencies-to-fix-lovable-app", "c-mobile-app-development-cost") else CREDIT  # own work, no stock photo
     if "cover_credit" in post:
         label, url = post["cover_credit"]
         credit = f'<span class="post-fig__cr">Photo: <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{html.escape(label)}</a></span>'

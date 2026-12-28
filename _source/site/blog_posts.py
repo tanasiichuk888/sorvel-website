@@ -908,7 +908,7 @@ dict(
 ("ai-stage", "What to build at each stage", """
 <ul>
 <li><b>Pre-launch:</b> one landing page with the problem, a preview of the product and a waitlist. Fast and cheap to change.</li>
-<li><b>Seed:</b> 5 to 8 pages: home, product, use cases, pricing, about, contact, blog.</li>
+<li><b>Seed:</b> 5 to 8 pages (often next to a <a href="../blog/pitch-deck-design-cost.html">pitch deck</a>): home, product, use cases, pricing, about, contact, blog.</li>
 <li><b>Series A and later:</b> a CMS for use cases, integrations, customer stories and a changelog, built so marketing can publish without developers.</li>
 </ul>
 """),
@@ -3107,7 +3107,7 @@ dict(
                '\n'
                '<ul>\n'
                '<li><b>Number of unique templates.</b> Ten blog posts on one template cost far less than ten pages that each look different.</li>\n'
-               '<li><b>Custom design vs template.</b> A custom design costs more but fits your brand and your buyers.</li>\n'
+               '<li><b>Custom design vs template.</b> A custom design costs more but fits your brand and your buyers. No brand yet? See <a href="../blog/brand-identity-cost.html">brand identity cost</a>.</li>\n'
                '<li><b>Content.</b> Writing copy, sourcing photos and producing illustrations can add as much as the design itself.</li>\n'
                '<li><b>CMS and integrations.</b> Blogs, case studies, booking tools, CRMs and payment flows all add build and testing time.</li>\n'
                '<li><b>Animation.</b> Subtle motion is cheap; complex scroll-driven interactions are not.</li>\n'
@@ -3471,7 +3471,7 @@ dict(
                '<li>How long are bugs fixed for free after launch?</li>\n'
                '</ul>\n'
                '<p>Our answers: fixed scope and price for the first version, design included, and you own everything from day one. See <a href="../services/web-app-development.html">web app '
-               'development</a> or <a href="../pricing.html">pricing</a>.</p>\n')],
+               'development</a> or <a href="../pricing.html">pricing</a>. Need a phone app instead? See <a href="../blog/mobile-app-development-cost.html">what a mobile app costs</a>.</p>\n')],
  'faq': [('How much does a simple web app cost?',
           'A simple custom web app, such as a client portal or an internal tool with one or two user roles, usually costs $15,000 to $40,000. With Sorvel it starts at $17,500, including UX, UI '
           'design and development.'),
@@ -4025,4 +4025,570 @@ dict(
          ('How long does a cleanup take?', 'Usually one to four weeks. A rebuild often takes 10 to 20 weeks.'),
          ('Will I still be able to edit the app in Lovable?', 'Often yes, if the fixes stay inside the same project. Ask before work starts, because some teams move the code out of the builder.'),
          ('Do I keep the code?', 'You should. Red Leg Dev and Triple Minds state it on their sites. With any other team, including us, get it in the written agreement.')]},
+{'slug': 'mobile-app-development-cost',
+ 'title': 'Mobile App Development Cost in 2027: Real Prices | Sorvel',
+ 'h1': 'How much does it cost to build a mobile app in 2027?',
+ 'card': 'What a first version, a marketplace and a complex app really cost, what Apple and Google charge, and how to spend less without shipping something weak.',
+ 'desc': 'Mobile app development cost in 2027: price ranges by app type, App Store and Google Play fees, yearly running costs, and seven ways to cut the budget.',
+ 'cat': 'Pricing',
+ 'date': '2026-12-28',
+ 'svc': ('mobile-app-development', 'Mobile app development'),
+ 'cover': ('c-mobile-app-development-cost', 'Three mobile app designs by Sorvel: shopping, fitness and food delivery'),
+ 'lead': 'Ask five teams for an app price and you will get five numbers that look like they belong to different projects. Here is what drives them, what each type of app usually costs, and which '
+         'bills arrive after launch.',
+ 'sections': [('ma-short',
+               'The short answer',
+               '\n'
+               '<p>A first version of a mobile app usually costs <b>$25,000 to $80,000</b> with a professional team. A very simple app can cost $10,000 to $25,000. Marketplaces, fintech and health '
+               'apps often pass $80,000. With Sorvel, an iOS and Android app with design, back end and store release starts at <b>$24,500</b> and takes 8 to 14 weeks.</p>\n'
+               '<div class="post-note"><b>Key takeaways</b><ul>\n'
+               '<li>Features and the back end set the price. The number of screens matters much less.</li>\n'
+               '<li>One shared codebase for iOS and Android costs less than two separate apps.</li>\n'
+               '<li>On <a href="https://clutch.co/directory/mobile-application-developers/pricing" target="_blank" rel="noopener nofollow">Clutch</a>, most app projects cost $10,000 to $49,999, but '
+               'the average is $90,780, because a few large builds pull it up.</li>\n'
+               '<li>Plan for updates and hosting every year after launch.</li>\n'
+               '</ul>\n'
+               '</div>\n'),
+              ('ma-type',
+               'App cost by type',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Type of app</th><th>Typical budget</th><th>Typical time</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Simple app: content, booking or a calculator, no accounts</td><td>$10,000 to $25,000</td><td>1 to 3 months</td></tr>\n'
+               '<tr><td>First version with accounts, data and push notifications</td><td>$25,000 to $80,000</td><td>2 to 4 months</td></tr>\n'
+               '<tr><td>Shopping or delivery app with payments and order tracking</td><td>$50,000 to $120,000</td><td>3 to 6 months</td></tr>\n'
+               '<tr><td>Marketplace with two sides, chat and payouts</td><td>$60,000 to $150,000</td><td>4 to 8 months</td></tr>\n'
+               '<tr><td>Fintech or health app with strict security rules</td><td>$80,000 to $300,000</td><td>6 to 12 months</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>These are planning ranges for professional teams, based on guides published for 2027 and our own quotes. Your price depends on the exact scope, so treat them as a starting point '
+               'for a conversation, not as an offer.</p>\n'
+               '<p>Not sure you need an app at all? If people will use it mostly at a desk, a <a href="../blog/web-app-development-cost.html">web app</a> is often cheaper and faster to change.</p>\n'
+               '[[cta]]\n'),
+              ('ma-need',
+               'Do you need an app, or is a website enough?',
+               '\n'
+               '<p>An app has to earn its place on the phone. Choose an app when at least two of these are true:</p>\n'
+               '<ul>\n'
+               '<li>people will use it every week, not once a year;</li>\n'
+               '<li>it needs the camera, location, notifications or offline access;</li>\n'
+               '<li>your customers already ask for one;</li>\n'
+               '<li>the app itself is the product.</li>\n'
+               '</ul>\n'
+               '<p>Choose a website or web app when people find you through search, visit once in a while, or work at a computer. There is no download, no store review, and every change is live at '
+               'once. Many companies start with a good mobile website and build the app when regular customers appear. Our <a href="../blog/website-cost.html">website cost guide</a> shows what that '
+               'first step costs.</p>\n'),
+              ('ma-drivers',
+               'What makes an app expensive',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Decision</th><th>Cheaper choice</th><th>More expensive choice</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Platforms</td><td>One codebase for both</td><td>Separate iOS and Android apps</td></tr>\n'
+               '<tr><td>Accounts</td><td>Email or Apple and Google sign-in</td><td>Roles, teams and permissions</td></tr>\n'
+               '<tr><td>Payments</td><td>One-time purchase or simple subscription</td><td>Split payouts, refunds, several currencies</td></tr>\n'
+               '<tr><td>Data</td><td>Refreshes when opened</td><td>Live chat, tracking, offline mode</td></tr>\n'
+               '<tr><td>Integrations</td><td>One or two well-documented services</td><td>Old internal systems without good documentation</td></tr>\n'
+               '<tr><td>Design</td><td>Standard patterns, your brand</td><td>Unusual interactions and heavy animation</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>One hidden driver is the <b>admin panel</b>. Somebody on your team has to approve users, change content and answer support questions. If nobody mentions it in the quote, '
+               'ask.</p>\n'),
+              ('ma-native',
+               'Cross-platform or native?',
+               '\n'
+               '<p>For most first versions, choose <b>cross-platform</b>. Tools such as React Native and Flutter let one team build for iPhone and Android from the same code. You pay for most of the '
+               'work once and fix bugs once.</p>\n'
+               '<p>Go <b>native</b> when the app depends on the device itself: advanced camera work, augmented reality, heavy games, or deep links with watches and sensors. Expect a longer schedule, '
+               'because much of the work is done twice.</p>\n'),
+              ('ma-who',
+               'Freelancer, agency, no-code or your own team?',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Who builds it</th><th>Usual cost</th><th>Strong side</th><th>Weak side</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>You, with a no-code or AI builder</td><td>$0 to $2,000 plus your time</td><td>Fast way to test an idea</td><td>Hits limits with custom logic and heavy use</td></tr>\n'
+               '<tr><td>One freelancer</td><td>$5,000 to $40,000</td><td>Direct contact, lower price</td><td>One person rarely covers design, app, back end and testing</td></tr>\n'
+               '<tr><td>Agency or studio</td><td>$25,000 to $150,000</td><td>One team for everything, clear deadline</td><td>Costs more than a freelancer</td></tr>\n'
+               '<tr><td>Your own team</td><td>Several salaries every month</td><td>Full control, best for the long run</td><td>Slow and expensive to start</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>A sensible path for many founders is to test the idea with something simple, pay a team for the first real version, and hire developers once the app earns money.</p>\n'
+               '<p>Be careful with a price that is far below the others. It usually means that testing, the back end or the store release is missing from the list, and you will meet those costs '
+               'later.</p>\n'),
+              ('ma-example',
+               'A worked example: a booking app',
+               '\n'
+               '<p>Imagine a chain of three fitness studios. Members should book a class, pay and get a reminder. The owner wants an app for iPhone and Android.</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Part</th><th>First version</th><th>Later</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Accounts</td><td>Email, Apple and Google sign-in</td><td>Family accounts</td></tr>\n'
+               '<tr><td>Booking</td><td>Calendar, book, cancel, waiting list</td><td>Personal training packages</td></tr>\n'
+               '<tr><td>Payments</td><td>Single class and monthly plan</td><td>Gift cards</td></tr>\n'
+               '<tr><td>Messages</td><td>Push reminder two hours before</td><td>Chat with the trainer</td></tr>\n'
+               '<tr><td>Admin panel</td><td>Classes, members, payments</td><td>Detailed reports</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>The left column is a realistic first version at the lower end of the $25,000 to $80,000 range. Adding the right column before launch could double the work, and nobody knows yet '
+               'whether members want chat. That is why the second column waits.</p>\n'),
+              ('ma-time',
+               'How the time and money are split',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Stage</th><th>Share of the budget</th><th>What you get</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Scope and user flows</td><td>5% to 10%</td><td>A list of features and a map of screens</td></tr>\n'
+               '<tr><td>Design</td><td>15% to 25%</td><td>Every screen and a clickable prototype</td></tr>\n'
+               '<tr><td>App and back end</td><td>50% to 60%</td><td>Test builds on your phone</td></tr>\n'
+               '<tr><td>Testing</td><td>10% to 15%</td><td>Fixes on real devices</td></tr>\n'
+               '<tr><td>Store release</td><td>About 5%</td><td>Listings, screenshots, submission</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>These shares are a rule of thumb. If a quote gives design or testing almost nothing, ask how they plan to do it.</p>\n'),
+              ('ma-stores',
+               'What Apple and Google charge',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Fee</th><th>App Store</th><th>Google Play</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Developer account</td><td>$99 per year</td><td>$25 once</td></tr>\n'
+               '<tr><td>Share of digital sales, smaller developers</td><td>15% in the Small Business Program</td><td>10% on the first $1M a year in markets with the new fees, plus 5% if you use '
+               'Google billing; 15% elsewhere</td></tr>\n'
+               '<tr><td>Standard share</td><td>30%, or 15% for qualifying subscriptions</td><td>Depends on region and type of sale</td></tr>\n'
+               '<tr><td>Physical goods and real-world services</td><td>No commission</td><td>No commission</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Sources: <a href="https://developer.apple.com/programs/whats-included/" target="_blank" rel="noopener nofollow">Apple membership details</a> and <a '
+               'href="https://support.google.com/googleplay/android-developer/answer/16954621" target="_blank" rel="noopener nofollow">Google Play service fees</a>, checked in December 2026. Google '
+               'is rolling out its new fees region by region, so check the page for your market.</p>\n'
+               '<p>Open both accounts in your own company name. If a contractor owns the account, they also control your app.</p>\n'),
+              ('ma-running',
+               'Costs after launch',
+               '\n'
+               '<p>An app is never quite finished. Phones, systems and store rules change every year.</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Item</th><th>What to plan</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Hosting and database</td><td>$20 to $500 per month at the start, more as usage grows</td></tr>\n'
+               '<tr><td>Updates and fixes</td><td>Often 15% to 20% of the build price per year</td></tr>\n'
+               '<tr><td>Paid services: maps, SMS, email, analytics</td><td>From $0 to a few hundred dollars per month</td></tr>\n'
+               '<tr><td>Store accounts</td><td>$99 a year for Apple, $25 once for Google</td></tr>\n'
+               '</tbody></table></div>\n'),
+              ('ma-save',
+               'Seven ways to pay less for the same result',
+               '\n'
+               '<ol>\n'
+               '<li><b>Write down one job.</b> "A customer can book a visit in under a minute" is a better brief than a list of 40 features.</li>\n'
+               '<li><b>Cut the feature list in half.</b> Move everything that does not serve that job to version two.</li>\n'
+               '<li><b>Design first.</b> A clickable prototype shows problems while they are still cheap to fix.</li>\n'
+               '<li><b>Test the prototype with five people.</b> You will hear the same two or three problems again and again. Fix those before the build.</li>\n'
+               '<li><b>Use ready services</b> for sign-in, payments, chat and notifications.</li>\n'
+               '<li><b>Launch in one country and one language.</b></li>\n'
+               '<li><b>Agree on a fixed price per stage,</b> with working builds you can open on your own phone.</li>\n'
+               '</ol>\n'
+               '<p>Built a prototype with an AI tool already? It can save weeks as a reference. See what usually needs work in our <a href="../blog/lovable-app-production-ready.html">production '
+               'checklist for AI-built apps</a>.</p>\n'),
+              ('ma-ask',
+               'Questions to ask before you sign',
+               '\n'
+               '<ul>\n'
+               '<li>Who owns the code, the designs and the store accounts? It should be you.</li>\n'
+               '<li>Is the back end and the admin panel included?</li>\n'
+               '<li>How often do we get a build to try?</li>\n'
+               '<li>What happens if Apple or Google rejects the app?</li>\n'
+               '<li>How long are bugs fixed for free after launch?</li>\n'
+               '<li>What will the app cost us each month once it is live?</li>\n'
+               '</ul>\n'
+               '<p>Clear answers to these six questions tell you more than a long portfolio.</p>\n'),
+              ('ma-sorvel',
+               'What Sorvel charges',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Project</th><th>Price</th><th>Time</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>App design only, key flows</td><td>from $4,800</td><td>2 to 4 weeks</td></tr>\n'
+               '<tr><td>New app design, core flows</td><td>from $7,900</td><td>4 to 6 weeks</td></tr>\n'
+               '<tr><td>Build from your ready designs</td><td>from $17,500</td><td>6 to 10 weeks</td></tr>\n'
+               '<tr><td>New app, design and build</td><td>from $24,500</td><td>8 to 14 weeks</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Both platforms, testing and store release are included in the build prices. See <a href="../services/mobile-app-development.html">mobile app development</a> or <a '
+               'href="../services/mobile-app-design.html">app design</a>, or <a href="../pricing.html#mobile">build your own estimate</a>.</p>\n')],
+ 'faq': [('How much does it cost to build an app in 2027?',
+          'A first version with accounts, data and notifications usually costs $25,000 to $80,000 with a professional team. Simple apps start at about $10,000, and complex fintech or health apps can '
+          'pass $300,000.'),
+         ('Can I build an app for $5,000?',
+          'For $5,000 you can get the design of the key screens and a clickable prototype, or a very basic app made with a no-code tool. A custom app with accounts and a back end costs more.'),
+         ('How long does it take to build an app?', 'A focused first version usually takes 2 to 4 months. With Sorvel it is 8 to 14 weeks, including design and store release.'),
+         ('How much does it cost to put an app in the stores?', 'Apple charges $99 per year for a developer account. Google charges $25 once.'),
+         ('Is it cheaper to build for iPhone only?', 'A little. With a cross-platform build, adding Android costs far less than a second app, so most teams launch on both.'),
+         ('How much does app maintenance cost?', 'A common rule is 15% to 20% of the build price per year for updates and fixes, plus hosting and paid services.'),
+         ('Do Apple and Google take a share of my sales?',
+          'Yes, for digital goods and subscriptions sold in the app. They do not take a share of physical goods or real-world services such as deliveries and appointments.')]},
+{'slug': 'pitch-deck-design-cost',
+ 'title': 'Pitch Deck Design Cost in 2027: Prices per Deck | Sorvel',
+ 'h1': 'How much does pitch deck design cost?',
+ 'card': 'From a $15 slide to a $15,000 fundraising package: what each price buys, what to prepare, and when a template is honestly enough.',
+ 'desc': 'Pitch deck design cost in 2027: freelancer, per-slide and agency prices compared, what is included at each level, and how to prepare so you pay less.',
+ 'cat': 'Pricing',
+ 'date': '2026-12-28',
+ 'svc': ('pitch-deck-design', 'Pitch deck design'),
+ 'cover': ('c-pitch-deck-design-cost', 'A founder presenting a growth chart to investors in a meeting room'),
+ 'lead': 'You can pay for a pitch deck by the slide, by the hour or by the project, and the same 15 slides can cost $300 or $15,000. The difference is mostly about who does the thinking.',
+ 'sections': [('pd-short',
+               'The short answer',
+               '\n'
+               '<p>Pitch deck design usually costs <b>$500 to $3,000 with a freelancer</b> and <b>$3,000 to $15,000 with a specialist agency</b>. Per-slide services start at about $16 a slide and '
+               'only restyle what you send. With Sorvel, a redesign of an existing deck starts at <b>$1,900</b>, and a new investor deck with story and design starts at <b>$2,900</b>.</p>\n'
+               '<div class="post-note"><b>Key takeaways</b><ul>\n'
+               '<li>Design only is cheap. Story plus design costs more and usually helps more.</li>\n'
+               '<li>Investors read quickly: <a href="https://www.docsend.com/blog/seed-pitch-deck-best-practices/" target="_blank" rel="noopener nofollow">DocSend</a> found an average of 3 minutes '
+               'and 44 seconds on a seed deck.</li>\n'
+               '<li>Always ask for an editable file. You will change the numbers many times.</li>\n'
+               '<li>For a first friendly conversation, a clean template can be enough.</li>\n'
+               '</ul>\n'
+               '</div>\n'),
+              ('pd-table',
+               'Pitch deck prices compared',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Who does it</th><th>Typical price</th><th>Who writes the story</th><th>Good for</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>You, with a template</td><td>$0 to $50 a month</td><td>You</td><td>First talks, very early ideas</td></tr>\n'
+               '<tr><td>Per-slide service</td><td>About $16 to $66 a slide</td><td>You</td><td>A quick visual clean-up</td></tr>\n'
+               '<tr><td>Freelance designer</td><td>$500 to $3,000 a deck</td><td>Usually you</td><td>A finished story that looks weak</td></tr>\n'
+               '<tr><td>Studio with fixed prices</td><td>$1,500 to $5,000 a deck</td><td>Shared</td><td>Pre-seed to Series A</td></tr>\n'
+               '<tr><td>Specialist agency</td><td>$3,000 to $15,000 a deck</td><td>They do, with you</td><td>Larger rounds, complex stories</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Ranges come from prices that deck designers and agencies published in 2026. Rush work, long appendices and custom illustrations cost extra almost everywhere.</p>\n'
+               '[[cta]]\n'),
+              ('pd-drivers',
+               'What you are really paying for',
+               '\n'
+               '<ul>\n'
+               '<li><b>The order of ideas.</b> Somebody has to decide what goes first and what goes out. This is the hardest part.</li>\n'
+               '<li><b>Charts.</b> A good chart makes one point. Turning a spreadsheet into that chart takes time.</li>\n'
+               '<li><b>Product pictures.</b> Clean screens and simple diagrams explain faster than screenshots full of small text.</li>\n'
+               '<li><b>Versions.</b> The deck you email and the deck you present are not the same. The first must work without you in the room.</li>\n'
+               '<li><b>Speed.</b> A deck needed by Friday costs more than a deck needed next month.</li>\n'
+               '</ul>\n'
+               '<p>So when two quotes are far apart, compare the first item. One of them probably expects you to bring a finished story.</p>\n'),
+              ('pd-slides',
+               'Which slides you need',
+               '\n'
+               '<p>Most investor decks have 12 to 20 slides. This order works for most startups:</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Slide</th><th>The question it answers</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Cover</td><td>What do you do, in one line?</td></tr>\n'
+               '<tr><td>Problem</td><td>Who has it, and how much does it hurt?</td></tr>\n'
+               '<tr><td>Solution</td><td>What changes for them?</td></tr>\n'
+               '<tr><td>Product</td><td>What does it look like in use?</td></tr>\n'
+               '<tr><td>Traction</td><td>What proof do you have already?</td></tr>\n'
+               '<tr><td>Market</td><td>How big can it get, realistically?</td></tr>\n'
+               '<tr><td>Business model</td><td>Who pays, how much and how often?</td></tr>\n'
+               '<tr><td>Competition</td><td>Why you and not the others?</td></tr>\n'
+               '<tr><td>Go to market</td><td>How will you reach the next customers?</td></tr>\n'
+               '<tr><td>Team</td><td>Why are you the right people?</td></tr>\n'
+               '<tr><td>Financials</td><td>What do the next 18 to 24 months look like?</td></tr>\n'
+               '<tr><td>Ask</td><td>How much do you need, and for what?</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>If you have strong traction, move it closer to the front. Good news should not wait until slide nine.</p>\n'),
+              ('pd-slide',
+               'What a good slide looks like',
+               '\n'
+               '<p>Take a traction slide. Here is the same information, done badly and done well:</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th></th><th>Weak version</th><th>Strong version</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Headline</td><td>"Traction"</td><td>"Paying customers doubled in six months"</td></tr>\n'
+               '<tr><td>Chart</td><td>Five lines, two axes, a legend</td><td>One line with the start and end labelled</td></tr>\n'
+               '<tr><td>Text</td><td>A paragraph about the market</td><td>One sentence on why it grew</td></tr>\n'
+               '<tr><td>Source</td><td>Missing</td><td>Small note: billing data, November 2026</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>The strong version costs no more to design. It costs more thinking, because somebody had to decide what the slide proves. Try this test on your own deck: read only the headlines '
+               'from first to last. If they tell the whole story, the structure is good. If they read like a table of contents, start there before paying anyone for design.</p>\n'),
+              ('pd-save',
+               'How to prepare and pay less',
+               '\n'
+               '<ol>\n'
+               '<li><b>Write the story as 12 sentences,</b> one per slide. Do this before you open any design tool.</li>\n'
+               '<li><b>Collect your numbers in one sheet,</b> with dates and sources. Investors will ask.</li>\n'
+               '<li><b>Send three decks you like</b> and say what you like about each one.</li>\n'
+               '<li><b>Name one person who decides.</b> Five people editing slides at once is a sure way to miss a deadline.</li>\n'
+               '<li><b>Book two weeks before your first meeting,</b> not two days.</li>\n'
+               '</ol>\n'),
+              ('pd-template',
+               'When a template is enough',
+               '\n'
+               '<p>Save the money if you are still testing the idea, talking to friends, or changing the business model every week. A plain deck with a clear story beats a beautiful deck with a '
+               'vague one.</p>\n'
+               '<p>Pay for design when one of these is true:</p>\n'
+               '<ul>\n'
+               '<li>You are starting a real round and will send the deck to people who do not know you.</li>\n'
+               '<li>Your product is hard to explain in words.</li>\n'
+               '<li>The deck looks older or smaller than the company does.</li>\n'
+               '<li>Your sales team uses the same slides every day.</li>\n'
+               '</ul>\n'),
+              ('pd-send',
+               'The deck you send and the deck you present',
+               '\n'
+               '<p>One file cannot do both jobs well, so decide which one you need first.</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th></th><th>Deck you send</th><th>Deck you present</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Read by</td><td>Somebody alone, on a phone or laptop</td><td>A room or a video call</td></tr>\n'
+               '<tr><td>Text</td><td>Short sentences that explain</td><td>A few words, you do the talking</td></tr>\n'
+               '<tr><td>Slides</td><td>12 to 20, with an appendix</td><td>10 to 15</td></tr>\n'
+               '<tr><td>Numbers</td><td>Sources and dates on the slide</td><td>Only the ones you want to discuss</td></tr>\n'
+               '<tr><td>Format</td><td>PDF or link</td><td>PowerPoint, Keynote or Google Slides</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>If the budget covers one version, make the deck you send. It travels without you and gets forwarded to people you have never met. A presenting version is easy to cut from it '
+               'later.</p>\n'),
+              ('pd-examples',
+               'Three founders, three budgets',
+               '\n'
+               '<p>These examples are invented, but the situations are common.</p>\n'
+               '<ul>\n'
+               '<li><b>Anna has an idea and no customers yet.</b> She writes 12 sentences, uses a clean template and spends nothing but two evenings. Right choice: the story will change ten '
+               'times.</li>\n'
+               '<li><b>Ben has paying customers and is raising a first round.</b> The facts are strong, the slides look like a school project. A redesign for about $2,000, or a new deck with story '
+               'for about $3,000, makes sense here.</li>\n'
+               '<li><b>Carla runs a company with 60 people and is raising a large round.</b> The deck needs a financial model, several versions and quick changes for weeks. A specialist agency for '
+               '$10,000 or more is reasonable.</li>\n'
+               '</ul>\n'
+               '<p>Compare the price with the size of the round. Spending $3,000 on the document that opens every conversation about a $1 million raise is modest. Spending it before you know what '
+               'you sell is not.</p>\n'),
+              ('pd-ask',
+               'Questions to ask a pitch deck designer',
+               '\n'
+               '<ul>\n'
+               '<li>Do you help with the story, or only with the look?</li>\n'
+               '<li>Can I see a full deck, not only the three best slides?</li>\n'
+               '<li>Which program will I get the file in, and can my team edit the charts?</li>\n'
+               '<li>How many rounds of changes are included?</li>\n'
+               '<li>What happens if we add five slides halfway?</li>\n'
+               '<li>Will you keep our numbers confidential? Can we sign an NDA?</li>\n'
+               '</ul>\n'
+               '<p>Pay attention to the questions they ask you, too. A good designer wants to know who will read the deck and what you want them to do next.</p>\n'),
+              ('pd-sales',
+               'Sales decks cost less to own than you think',
+               '\n'
+               '<p>A sales deck is used every week, so it earns its price back faster than an investor deck. The structure is different: start with the customer and their problem, show the result, '
+               'then explain how it works and what it costs.</p>\n'
+               '<p>Ask for a master file with locked logos, colours and fonts, plus ready slides your team can mix. Then every salesperson can build a version for one customer in ten minutes, and it '
+               'still looks like your company.</p>\n'),
+              ('pd-mistakes',
+               'Five expensive mistakes',
+               '\n'
+               '<ul>\n'
+               '<li><b>Too much text.</b> If a slide needs a minute of reading, it will be skipped.</li>\n'
+               '<li><b>Charts without a message.</b> The headline should say what the chart proves.</li>\n'
+               '<li><b>Numbers that do not match</b> between slides, or between the deck and the model.</li>\n'
+               '<li><b>A market slide that claims everybody.</b> A smaller, believable number is stronger.</li>\n'
+               '<li><b>A locked file.</b> If only the designer can edit it, every small change becomes a bill.</li>\n'
+               '</ul>\n'),
+              ('pd-sorvel',
+               'What Sorvel charges',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Project</th><th>Price</th><th>Time</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Redesign of an existing deck</td><td>from $1,900</td><td>1 week</td></tr>\n'
+               '<tr><td>New investor deck, story and design</td><td>from $2,900</td><td>1 to 2 weeks</td></tr>\n'
+               '<tr><td>Investor and sales deck system</td><td>Fixed quote</td><td>2 to 3 weeks</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>You get 12 to 20 slides in Figma, Google Slides, Keynote or PowerPoint, with a master template your team can edit. We rewrite the copy from your notes and never invent numbers. '
+               'See <a href="../services/pitch-deck-design.html">pitch deck design</a>.</p>\n'
+               '<p>Raising soon? Investors usually open your site right after the deck. Our guide to <a href="../blog/website-design-for-ai-startups.html">startup website design</a> shows what they '
+               'look for, and <a href="../blog/brand-identity-cost.html">brand identity cost</a> helps if the logo needs work too.</p>\n')],
+ 'faq': [('How much does a pitch deck cost?',
+          'Freelancers usually charge $500 to $3,000 a deck, and specialist agencies $3,000 to $15,000. With Sorvel, a redesign starts at $1,900 and a new deck with story and design at $2,900.'),
+         ('How much does pitch deck design cost per slide?', 'Per-slide services charge about $16 to $66 a slide and work with the text you send. Freelancers often charge $50 to $150 a slide.'),
+         ('How many slides should a pitch deck have?', 'Most investor decks have 12 to 20 slides. Keep the main story in the first ten and put details in an appendix.'),
+         ('How long does it take to design a pitch deck?', 'One to two weeks is normal for 12 to 20 slides. Restyling a finished deck can be faster.'),
+         ('Does the designer write the content?', 'Some do and some do not, so ask. Sorvel shapes the story and rewrites the copy from your notes and data.'),
+         ('Which format is best: PowerPoint, Google Slides or Figma?', 'Choose the tool your team already uses, because you will edit the deck often. Send investors a PDF or a link.'),
+         ('Can AI design a pitch deck?', 'AI tools are useful for a first draft. They do not know which of your facts matters most, so the story and the numbers still need a careful person.')]},
+{'slug': 'brand-identity-cost',
+ 'title': 'Brand Identity Cost in 2027: Logo to Full Brand | Sorvel',
+ 'h1': 'How much does a brand identity cost?',
+ 'card': 'Logo only, starter identity or full system: what each one costs, what you should receive, and how to avoid paying twice.',
+ 'desc': 'Brand identity cost in 2027: logo, starter kit and full brand system prices, what files you should get, trademark fees, and when a rebrand is worth it.',
+ 'cat': 'Pricing',
+ 'date': '2026-12-28',
+ 'svc': ('brand-identity', 'Brand identity'),
+ 'cover': ('c-brand-identity-cost', 'Colour palette book, markers and design tools on a white desk'),
+ 'lead': 'A logo can cost $249 and a brand can cost $80,000, and both sellers will call it branding. This guide separates the levels, so you can buy the one you need and skip the rest.',
+ 'sections': [('bi-short',
+               'The short answer',
+               '\n'
+               '<p>For a new business, a logo alone usually costs <b>$300 to $3,000</b>. A starter identity with logo, colours, fonts and a short guide costs <b>$1,500 to $8,000</b>. A full identity '
+               'system costs <b>$5,000 to $25,000</b>, and strategy-led rebrands from large agencies go far beyond that. With Sorvel, a brand identity starts at <b>$3,900</b> and takes 2 to 4 '
+               'weeks.</p>\n'
+               '<div class="post-note"><b>Key takeaways</b><ul>\n'
+               '<li>You pay for decisions and rules, not for the drawing of a logo.</li>\n'
+               '<li>Most young companies need the middle level: a starter identity with clear rules.</li>\n'
+               '<li>Designing the brand and the website together saves money and looks better.</li>\n'
+               '<li>Check that you receive source files and full ownership.</li>\n'
+               '</ul>\n'
+               '</div>\n'),
+              ('bi-table',
+               'Prices by level',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Level</th><th>Typical price</th><th>Typical time</th><th>Who needs it</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Logo from a contest or marketplace</td><td>From $249</td><td>About a week</td><td>A side project or a test</td></tr>\n'
+               '<tr><td>Logo from a designer</td><td>$300 to $3,000</td><td>1 to 3 weeks</td><td>A small local business</td></tr>\n'
+               '<tr><td>Starter identity</td><td>$1,500 to $8,000</td><td>2 to 4 weeks</td><td>A new company before launch</td></tr>\n'
+               '<tr><td>Full identity system</td><td>$5,000 to $25,000</td><td>4 to 8 weeks</td><td>A growing company with a team</td></tr>\n'
+               '<tr><td>Strategy-led rebrand</td><td>$25,000 and up</td><td>2 to 6 months</td><td>An established company changing direction</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>The lowest price is the logo price listed by <a href="https://99designs.com/brand-identity-pack" target="_blank" rel="noopener nofollow">99designs</a> in December 2026. The other '
+               'ranges come from guides that designers and agencies published in 2026.</p>\n'
+               '[[cta]]\n'),
+              ('bi-words',
+               'Logo, brand identity, brand strategy: what is what?',
+               '\n'
+               '<p>Sellers mix these words, so check what is behind them before you compare prices.</p>\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Word</th><th>What it means</th><th>The question it answers</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Logo</td><td>One mark or wordmark</td><td>How do people recognise us?</td></tr>\n'
+               '<tr><td>Brand identity</td><td>Logo, colours, fonts, layout rules, templates</td><td>How do we look the same everywhere?</td></tr>\n'
+               '<tr><td>Brand strategy</td><td>Audience, position, promise, tone of voice</td><td>Why should people choose us?</td></tr>\n'
+               '<tr><td>Rebrand</td><td>A change to some or all of these</td><td>What should people think of us now?</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>A young company rarely needs a long strategy project. It does need one clear page: who you serve, what you do better, and how you want to sound. If you can write that page '
+               'yourself, you save money, and the designer starts from facts instead of guesses.</p>\n'),
+              ('bi-get',
+               'What you should receive',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Item</th><th>Starter identity</th><th>Full system</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Main logo and a small version</td><td>Yes</td><td>Yes</td></tr>\n'
+               '<tr><td>Colours with exact codes</td><td>Yes</td><td>Yes, with roles and contrast rules</td></tr>\n'
+               '<tr><td>Fonts and text styles</td><td>Yes</td><td>Yes, for web, print and slides</td></tr>\n'
+               '<tr><td>Guidelines</td><td>Short, a few pages</td><td>Detailed, with examples</td></tr>\n'
+               '<tr><td>Templates</td><td>One or two</td><td>Social posts, deck, documents</td></tr>\n'
+               '<tr><td>Icons, patterns or photo style</td><td>Sometimes</td><td>Yes</td></tr>\n'
+               '<tr><td>Source files</td><td>Yes</td><td>Yes</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Ask for the logo in SVG and PDF, not only PNG. Vector files stay sharp on a favicon and on a truck.</p>\n'),
+              ('bi-drivers',
+               'Why quotes differ so much',
+               '\n'
+               '<ul>\n'
+               '<li><b>Research.</b> Looking at competitors and talking to customers takes days, not hours.</li>\n'
+               '<li><b>Number of directions.</b> Two considered directions beat ten quick ones, but some sellers charge by quantity.</li>\n'
+               '<li><b>Number of uses.</b> A brand for a website is smaller than a brand for packaging, uniforms and shops.</li>\n'
+               '<li><b>People who approve.</b> A founder decides in a day. A committee needs weeks, and those weeks cost money.</li>\n'
+               '<li><b>Naming.</b> Finding and checking a name is a separate project in most studios.</li>\n'
+               '</ul>\n'),
+              ('bi-who',
+               'Freelancer, studio or large agency?',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Who</th><th>Usual price for an identity</th><th>Strong side</th><th>Weak side</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Marketplace or contest</td><td>$250 to $600</td><td>Cheap and quick</td><td>Little research, similar ideas appear elsewhere</td></tr>\n'
+               '<tr><td>Freelance designer</td><td>$1,500 to $5,000</td><td>Personal, flexible</td><td>Depends on one calendar</td></tr>\n'
+               '<tr><td>Studio</td><td>$5,000 to $20,000</td><td>System thinking, more uses covered</td><td>Longer schedule</td></tr>\n'
+               '<tr><td>Large agency</td><td>$20,000 to $100,000 and more</td><td>Strategy, research, rollout</td><td>Too much process for a young company</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>Look at how a past brand works two years later, not only at the presentation. If the client still uses it properly, the rules were clear.</p>\n'),
+              ('bi-process',
+               'What happens week by week',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Week</th><th>What happens</th><th>What we need from you</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>1</td><td>A look at your market and competitors, first directions</td><td>An hour for questions, examples you like and dislike</td></tr>\n'
+               '<tr><td>2</td><td>Two directions shown on real items</td><td>One clear choice, not a mix of both</td></tr>\n'
+               '<tr><td>3</td><td>The chosen direction refined: logo, colours, fonts</td><td>Quick feedback from one person</td></tr>\n'
+               '<tr><td>4</td><td>Guidelines, templates and final files</td><td>A final check</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>This is how a starter identity runs with us. The usual cause of delay is feedback from many people at different times. Choose one person who decides, and let the others advise '
+               'that person.</p>\n'),
+              ('bi-examples',
+               'Three budgets, three sensible choices',
+               '\n'
+               '<p>The companies are invented, the choices are real ones.</p>\n'
+               '<ul>\n'
+               '<li><b>A new bakery with $1,000.</b> A simple wordmark from a local designer, two colours and one good font. Spend the rest on photos and the shop sign.</li>\n'
+               '<li><b>A software startup with $10,000.</b> A starter identity and a small website made together. Both will be seen by the first customers and investors in the same week.</li>\n'
+               '<li><b>A company of 80 people with three product lines.</b> A full system for $20,000 or more, because sales, product and support all create material every day and need the same '
+               'rules.</li>\n'
+               '</ul>\n'
+               '<p>Notice that the size of the company matters less than the number of people who will use the brand. More hands need clearer rules.</p>\n'),
+              ('bi-extra',
+               'Costs people forget',
+               '\n'
+               '<div class="post-table"><table>\n'
+               '<thead><tr><th>Item</th><th>What to plan</th></tr></thead>\n'
+               '<tbody>\n'
+               '<tr><td>Trademark application in the US</td><td>$350 per class for a base application, before any lawyer</td></tr>\n'
+               '<tr><td>Font licences</td><td>Free for many good fonts, up to hundreds of dollars a year for others</td></tr>\n'
+               '<tr><td>Photos</td><td>Stock from a few dollars, or your own shoot</td></tr>\n'
+               '<tr><td>Changing everything over</td><td>Website, signs, packaging, email signatures, social profiles</td></tr>\n'
+               '</tbody></table></div>\n'
+               '<p>The trademark fee is from the <a href="https://www.uspto.gov/trademarks/trademark-fee-information" target="_blank" rel="noopener nofollow">USPTO fee page</a>, checked in December '
+               '2026. Other countries have their own fees. Search for similar names before you pay for design, because a name conflict can force you to start again. For legal questions, speak to a '
+               'trademark lawyer.</p>\n'),
+              ('bi-together',
+               'Brand and website: together or separate?',
+               '\n'
+               '<p>Do them together if you can. The website is the first place where the brand has to work: small screens, buttons, forms, long text. Problems with a colour or a font show up there '
+               'within a day.</p>\n'
+               '<p>If the budget only allows one now, use this rule:</p>\n'
+               '<ul>\n'
+               '<li><b>Website first</b> if you already have customers and simply look dated online. See <a href="../blog/website-cost.html">website cost</a>.</li>\n'
+               '<li><b>Brand first</b> if you have no name recognition yet and everything still needs to be made.</li>\n'
+               '<li><b>One landing page plus a starter identity</b> if you need to launch this month. See <a href="../blog/landing-page-cost.html">landing page cost</a>.</li>\n'
+               '</ul>\n'),
+              ('bi-rebrand',
+               'Is it time for a rebrand?',
+               '\n'
+               '<p>Not every tired logo needs replacing. Often better type, fewer colours and clear rules are enough. Consider a real rebrand when:</p>\n'
+               '<ul>\n'
+               '<li>you sell something different from what the name or look suggests;</li>\n'
+               '<li>you are often confused with another company;</li>\n'
+               '<li>two companies have merged;</li>\n'
+               '<li>customers trust the product but are surprised by how the brand looks.</li>\n'
+               '</ul>\n'
+               '<p>If none of these is true, ask for a <b>brand refresh</b>. It costs less and keeps the recognition you already earned.</p>\n'),
+              ('bi-cheap',
+               'When cheap branding becomes expensive',
+               '\n'
+               '<p>A cheap logo is fine if you know what it is: a placeholder. It becomes expensive in three situations.</p>\n'
+               '<ul>\n'
+               '<li><b>You print it everywhere.</b> Changing a logo on a website takes minutes. Changing it on vans, packaging and uniforms takes a real budget.</li>\n'
+               '<li><b>You cannot protect it.</b> A symbol from a stock library may belong to anyone, so you may not be able to register it.</li>\n'
+               '<li><b>Every new item is invented again.</b> Without rules, each flyer, slide and post becomes a small design project. The hours add up quietly.</li>\n'
+               '</ul>\n'
+               '<p>A good middle way is to buy fewer items and better rules. One logo, three colours, one font family and five pages of guidance will carry a young company for years.</p>\n'),
+              ('bi-check',
+               'Checklist before you pay',
+               '\n'
+               '<ol>\n'
+               '<li>See the logo in real places: phone, dark background, one colour, very small.</li>\n'
+               '<li>Get the ownership of the final design in writing.</li>\n'
+               '<li>Ask which fonts need a licence and who pays for it.</li>\n'
+               '<li>Ask how many rounds of changes are included.</li>\n'
+               '<li>Make sure somebody on your team can use the files without the designer.</li>\n'
+               '</ol>\n'),
+              ('bi-sorvel',
+               'What Sorvel charges',
+               '\n'
+               '<p>A <a href="../services/brand-identity.html">brand identity</a> with Sorvel starts at <b>$3,900</b> and takes 2 to 4 weeks. It includes two directions, the final logo, colours, '
+               'fonts, guidelines, templates and organised source files in your own Figma. Websites start at $4,900, and you can add both in our <a href="../pricing.html#brand">price '
+               'estimator</a>.</p>\n'
+               '<p>Raising money at the same time? The deck can be made from the same system. See <a href="../blog/pitch-deck-design-cost.html">pitch deck design cost</a>.</p>\n')],
+ 'faq': [('How much does a brand identity cost for a small business?',
+          'A starter identity with logo, colours, fonts and a short guide usually costs $1,500 to $8,000. With Sorvel, it starts at $3,900 and takes 2 to 4 weeks.'),
+         ('How much should a logo cost?', 'A designer usually charges $300 to $3,000 for a logo. Marketplaces start at about $249, but you get less research and fewer rules for using it.'),
+         ('What is the difference between a logo and a brand identity?',
+          'A logo is one mark. A brand identity also includes colours, fonts, layout rules and examples, so everything you make looks like it comes from the same company.'),
+         ('How long does branding take?', 'A starter identity takes 2 to 4 weeks. A full system takes 4 to 8 weeks, and a large rebrand can take several months.'),
+         ('Can I use an AI logo?',
+          'For a quick test, yes. Before you build a business on it, check that nobody uses something similar and ask a lawyer about ownership, because rules for AI-made images differ by country.'),
+         ('How much does it cost to trademark a logo?', 'In the US, the base application fee is $350 per class of goods or services as of December 2026. Legal help costs extra.'),
+         ('Should I do the brand or the website first?', 'Together is best. If you must choose, start with the website when you already have customers, and with the brand when you are new.')]},
 ]
